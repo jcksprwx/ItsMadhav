@@ -47,7 +47,12 @@ If you navigate through the preferences menu in BleachBit, you will find options
 
 These hidden scripts target obscure software packages, development environments, legacy gaming platforms, and deep system logs that standard scans completely bypass. 
 
-| Cleaning Category | Default Status | Advanced / Hidden Status | Risk Level | | :--- | :--- | :--- | :--- | | **Web Browsers** | Cleans standard cache & history | Purges deep session databases & extensions | Medium | | **System Logs** | Removes basic temp files | Clears event logs, memory dumps, installer traces | Low | | **Third-Party Apps** | Basic app cache cleaning | Deep application state tracking & log purging | Medium-High | | **Development Tools** | Ignored entirely | Clears local compiler caches, build logs, and emulators | Low |
+| Cleaning Category | Default Status | Advanced / Hidden Status | Risk Level |
+| :--- | :--- | :--- | :--- |
+| **Web Browsers** | Cleans standard cache & history | Purges deep session databases & extensions | Medium |
+| **System Logs** | Removes basic temp files | Clears event logs, memory dumps, installer traces | Low |
+| **Third-Party Apps** | Basic app cache cleaning | Deep application state tracking & log purging | Medium-High |
+| **Development Tools** | Ignored entirely | Clears local compiler caches, build logs, and emulators | Low |
 
 Unlocking these additional definitions requires loading supplementary cleaner files into your local directory. Once imported, your scanning interface populates with hundreds of new checkboxes, giving you granular control over virtually every file written to your storage drives.
 

@@ -43,7 +43,12 @@ In these hybrid systems, researchers typically cultivate human or rodent brain c
 
 For decades, roboticists have relied on software simulations to train agents using reinforcement learning. While effective, virtual environments often fail to capture the chaotic, unpredictable nature of the physical world. Biological computing bypasses this limitation by leveraging actual neural tissue that has evolved over millions of years to interact with physical realities.
 
-| Feature | Silicon Computing (AI) | Biological Computing (Wetware) | | :--- | :--- | :--- | | **Primary Medium** | Silicon semiconductors & transistors | Living neurons & synaptic pathways | | **Energy Efficiency** | High power draw, requires cooling | Extremely energy efficient (brain operates on ~20 watts) | | **Adaptability** | Requires retraining on massive datasets | Dynamic plasticity; learns and rewires continuously | | **Information Processing**| Binary logic (0s and 1s) | Complex electrochemical signaling and chemical gradients |
+| Feature | Silicon Computing (AI) | Biological Computing (Wetware) |
+| :--- | :--- | :--- |
+| **Primary Medium** | Silicon semiconductors & transistors | Living neurons & synaptic pathways |
+| **Energy Efficiency** | High power draw, requires cooling | Extremely energy efficient (brain operates on ~20 watts) |
+| **Adaptability** | Requires retraining on massive datasets | Dynamic plasticity; learns and rewires continuously |
+| **Information Processing** | Binary logic (0s and 1s) | Complex electrochemical signaling and chemical gradients |
 
 When integrated with mobility hardware—such as a multi-legged robot dog—the living neural network acts as a primitive decision-making core. As the robot navigates an environment, sensors translate physical obstacles or terrain features into electrical pulses sent to the neurons. The neural network processes these signals through its natural synaptic firing patterns. The resulting output currents are then translated into movement commands, guiding the robot to turn, avoid barriers, or alter its gait.
 

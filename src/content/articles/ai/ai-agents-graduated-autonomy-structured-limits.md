@@ -44,7 +44,12 @@ Instead of an all-or-nothing permission toggle, graduated autonomy breaks workfl
 
 ### The Four Tiers of AI Autonomy
 
-| Tier Level | Operational Scope | Human Oversight Required | Typical Use Cases | | :--- | :--- | :--- | :--- | | **Tier 0: Restricted** | Read-only access; text generation and analysis | Continuous human review of outputs | Drafting emails, summarizing documents, brainstorming ideas | | **Tier 1: Assisted** | Local execution with sandbox isolation | Approval required before any external action | Generating code snippets, organizing local files, testing in isolated environments | | **Tier 2: Supervised** | Multi-step workflows affecting external services | Notification and async checkpoint approval | Automated patch generation, routine data entry, customer support triage | | **Tier 3: Autonomous** | Continuous end-to-end execution across production systems | Post-execution auditing and emergency kill switches | Routine system monitoring, automated log analysis, redundant failover management |
+| Tier Level | Operational Scope | Human Oversight Required | Typical Use Cases |
+| :--- | :--- | :--- | :--- |
+| **Tier 0: Restricted** | Read-only access; text generation and analysis | Continuous human review of outputs | Drafting emails, summarizing documents, brainstorming ideas |
+| **Tier 1: Assisted** | Local execution with sandbox isolation | Approval required before any external action | Generating code snippets, organizing local files, testing in isolated environments |
+| **Tier 2: Supervised** | Multi-step workflows affecting external services | Notification and async checkpoint approval | Automated patch generation, routine data entry, customer support triage |
+| **Tier 3: Autonomous** | Continuous end-to-end execution across production systems | Post-execution auditing and emergency kill switches | Routine system monitoring, automated log analysis, redundant failover management |
 
 ## Why Unlimited Authority Fails
 

@@ -680,6 +680,13 @@ function stripExternalLinks(markdown) {
   return markdown.replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, '$1');
 }
 
+function normalizeMarkdownTables(markdown) {
+  // Split collapsed single-line Markdown tables where rows are joined as "| |"
+  return markdown
+    .replace(/\|\s+\|(?=\s*(?::?-{2,}:?|\S))/g, '|\n|')
+    .replace(/^(\s*\|[^\n]*)\s+(##+\s+)/gm, '$1\n\n$2');
+}
+
 async function main() {
   if (!GEMINI_API_KEY && !dryRun) {
     console.error('Missing GEMINI_API_KEY environment variable. Add it in GitHub Repository Secrets.');
@@ -731,7 +738,7 @@ async function main() {
         const existing = bySlug.get(targetSlug);
         const origData = existing.data;
 
-        const cleanedBody = stripExternalLinks(String(draft.markdownBody || '').trim());
+        const cleanedBody = normalizeMarkdownTables(stripExternalLinks(String(draft.markdownBody || '').trim()));
         const safeTitle = String(draft.title || existing.title).slice(0, 118).trim();
         const safeDesc = String(draft.description || existing.description).slice(0, 215).trim();
         const safeType = ['news', 'guide', 'tutorial', 'article'].includes(draft.articleType)
@@ -791,7 +798,7 @@ ${cleanedBody}
       }
 
       const imgs = await saveArticleImages(slug, category, draft.imageQuery || category.name);
-      const cleanedBody = stripExternalLinks(String(draft.markdownBody || '').trim());
+      const cleanedBody = normalizeMarkdownTables(stripExternalLinks(String(draft.markdownBody || '').trim()));
       const bodyWithRefImg = injectBodyReferenceImage(
         cleanedBody,
         imgs.bodyImage,
