@@ -528,7 +528,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
     try {
       const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&size=large&aspect_ratio=wide&page_size=10`;
       const res = await fetch(ovUrl, {
-        headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
+        headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; admin@itsmadhav.in)' },
         signal: AbortSignal.timeout(12000),
       });
       if (res.ok) {
@@ -539,7 +539,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
           if (!item.url || (item.width && item.width < 800)) continue;
           try {
             const imgRes = await fetch(item.url, {
-              headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
+              headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; admin@itsmadhav.in)' },
               signal: AbortSignal.timeout(12000),
             });
             const ct = imgRes.headers.get('content-type') || '';
@@ -570,7 +570,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
     try {
       const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
       const res = await fetch(wikiUrl, {
-        headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
+        headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; admin@itsmadhav.in)' },
         signal: AbortSignal.timeout(12000),
       });
       if (res.ok) {
@@ -586,7 +586,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
           if (!/(public domain|cc0|cc by)/i.test(license)) continue;
           const imgUrl = info.thumburl || info.url;
           const imgRes = await fetch(imgUrl, {
-            headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
+            headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; admin@itsmadhav.in)' },
             signal: AbortSignal.timeout(15000),
           });
           if (imgRes.ok) {

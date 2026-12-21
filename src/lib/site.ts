@@ -46,7 +46,7 @@ export const siteConfig: SiteConfig = {
   locale: 'en_US',
   language: 'en',
   defaultAuthor: 'Madhav',
-  contactEmailPlaceholder: 'editorial@itsmadhav.in (placeholder — update before launch)',
+  contactEmailPlaceholder: 'admin@itsmadhav.in',
   social: {
     github: '',
     x: 'https://x.com/itsmadhav',
