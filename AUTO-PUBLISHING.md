@@ -10,7 +10,7 @@ Go to your GitHub repo → **Settings → Secrets and variables → Actions → 
 
 - **`GEMINI_API_KEY`** *(required)* — Your API key from [Google AI Studio](https://aistudio.google.com/).
 - **`PEXELS_API_KEY`** *(optional)* — Free API key from [Pexels](https://www.pexels.com/api/) for high-resolution stock photos. If omitted, the script automatically uses **Wikimedia Commons** (Public Domain / CC-BY) with a branded Sharp SVG→WebP fallback.
-- **`GEMINI_MODEL`** *(optional)* — Defaults to `gemini-2.5-flash`.
+- **`GEMINI_MODEL`** *(optional)* — Defaults to `gemini-3.5-flash-lite`.
 
 ## 2. Enable Pull Request Creation Permission
 

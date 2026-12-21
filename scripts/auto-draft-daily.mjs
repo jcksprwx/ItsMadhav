@@ -13,7 +13,7 @@ fs.mkdirSync(THUMB_DIR, { recursive: true });
 fs.mkdirSync(BODY_IMG_DIR, { recursive: true });
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const PEXELS_API_KEY = process.env.PEXELS_API_KEY || '';
 
 const args = process.argv.slice(2);
@@ -73,7 +73,7 @@ const CATEGORIES = [
   {
     slug: 'how-to',
     name: 'How-To & Tutorials',
-    feedUrl: 'https://news.google.com/rss/search?q=how+to+guide+tutorial+Windows+Android+tech+when:3d&hl=en-US&gl=US&ceid=US:en',
+    feedUrl: 'https://news.google.com/rss/search?q=how+to+guide+Windows+OR+Android+tips+when:7d&hl=en-US&gl=US&ceid=US:en',
     accent: '#fbbf24',
     bg1: '#231607',
     bg2: '#92400e',
