@@ -16,7 +16,6 @@ describe.skipIf(!hasDist)('production build output verification', () => {
       'rss.xml',
       'atom.xml',
       'sitemap.xml',
-      'sitemap-index.xml',
       'robots.txt',
       '_headers',
       '_redirects',

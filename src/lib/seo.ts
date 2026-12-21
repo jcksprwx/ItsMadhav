@@ -88,7 +88,7 @@ export function buildArticleJsonLd(input: ArticleSchemaInput) {
     ? input.image.startsWith('http')
       ? input.image
       : `${siteConfig.url}${input.image}`
-    : `${siteConfig.url}/images/og-default.svg`;
+    : `${siteConfig.url}/images/og-default.png`;
 
   return {
     '@context': 'https://schema.org',

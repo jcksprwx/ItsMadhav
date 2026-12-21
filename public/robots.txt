@@ -4,6 +4,5 @@ Allow: /
 # Disallow search query parameter crawl traps
 Disallow: /search?
 
-# Sitemaps
+# Sitemap
 Sitemap: https://itsmadhav.in/sitemap.xml
-Sitemap: https://itsmadhav.in/sitemap-index.xml
