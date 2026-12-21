@@ -68,53 +68,26 @@ const ICONS: Record<string, string> = {
 
 <header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg)]/88 backdrop-blur-lg">
   <div class="container-editorial flex h-[var(--header-height)] items-center justify-between gap-3">
-    <!-- Brand + Live Animated Signal -->
-    <div class="flex shrink-0 items-center gap-3">
-      <a href="/" class="group flex shrink-0 items-center gap-2.5" aria-label="ItsMadhav home">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 40 40"
-          fill="none"
-          class="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105"
-          aria-hidden="true"
-        >
-          <rect width="40" height="40" rx="10" class="fill-[var(--color-invert-bg)]" />
-          <path
-            d="M8.5 30V10h4.6L20 21.6 26.9 10h4.6v20h-4.3V17.8L21.8 26.4h-3.6l-5.4-8.6V30H8.5z"
-            class="fill-[var(--color-invert-fg)]"
-          />
-          <rect x="8.5" y="10" width="4.6" height="4.2" rx="1" fill="#2563eb" />
-        </svg>
-        <span class="font-display text-lg font-extrabold tracking-tight text-[var(--color-text-strong)]">
-          Its<span class="text-[var(--color-accent)]">Madhav</span>
-        </span>
-      </a>
-
-      <!-- Live Animated Editorial Signal -->
-      <a
-        href="/topics"
-        class="live-signal-pill group hidden lg:inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)]/95 px-2.5 py-1 shadow-[var(--shadow-xs)] transition-all duration-200 hover:border-blue-500/40 hover:shadow-[0_0_16px_rgba(37,99,235,0.14)]"
-        aria-label="Live updates — browse latest topics"
-        title="Live Tech Pulse — view latest stories"
+    <!-- Brand -->
+    <a href="/" class="group flex shrink-0 items-center gap-2.5" aria-label="ItsMadhav home">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 40 40"
+        fill="none"
+        class="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105"
+        aria-hidden="true"
       >
-        <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-          <span class="live-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-        </span>
-
-        <span class="live-wave flex h-3.5 items-end gap-[2px]" aria-hidden="true">
-          <span class="live-bar live-bar-1"></span>
-          <span class="live-bar live-bar-2"></span>
-          <span class="live-bar live-bar-3"></span>
-          <span class="live-bar live-bar-4"></span>
-          <span class="live-bar live-bar-5"></span>
-        </span>
-
-        <span class="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-secondary)] transition-colors group-hover:text-[var(--color-accent)]">
-          Live
-        </span>
-      </a>
-    </div>
+        <rect width="40" height="40" rx="10" class="fill-[var(--color-invert-bg)]" />
+        <path
+          d="M8.5 30V10h4.6L20 21.6 26.9 10h4.6v20h-4.3V17.8L21.8 26.4h-3.6l-5.4-8.6V30H8.5z"
+          class="fill-[var(--color-invert-fg)]"
+        />
+        <rect x="8.5" y="10" width="4.6" height="4.2" rx="1" fill="#2563eb" />
+      </svg>
+      <span class="font-display text-lg font-extrabold tracking-tight text-[var(--color-text-strong)]">
+        Its<span class="text-[var(--color-accent)]">Madhav</span>
+      </span>
+    </a>
 
     <!-- Elevated Desktop Navigation Pill -->
     <nav
@@ -438,84 +411,3 @@ const ICONS: Record<string, string> = {
   closeBtn?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
 </script>
-
-<style>
-  .live-signal-pill {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .live-signal-pill::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      110deg,
-      transparent 20%,
-      rgba(37, 99, 235, 0.12) 48%,
-      rgba(56, 189, 248, 0.16) 52%,
-      transparent 80%
-    );
-    transform: translateX(-120%);
-    animation: liveSheen 4.2s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  .live-ping {
-    animation: livePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
-  .live-bar {
-    display: block;
-    width: 2.5px;
-    border-radius: 9999px;
-    background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
-    height: 4px;
-    animation: liveWave 1.15s ease-in-out infinite;
-  }
-
-  .live-bar-1 { animation-delay: 0s; height: 5px; }
-  .live-bar-2 { animation-delay: 0.16s; height: 10px; }
-  .live-bar-3 { animation-delay: 0.32s; height: 13px; }
-  .live-bar-4 { animation-delay: 0.48s; height: 9px; }
-  .live-bar-5 { animation-delay: 0.64s; height: 6px; }
-
-  @keyframes liveWave {
-    0%, 100% {
-      transform: scaleY(0.38);
-      opacity: 0.72;
-    }
-    50% {
-      transform: scaleY(1);
-      opacity: 1;
-    }
-  }
-
-  @keyframes livePing {
-    0% {
-      transform: scale(1);
-      opacity: 0.75;
-    }
-    75%, 100% {
-      transform: scale(2.35);
-      opacity: 0;
-    }
-  }
-
-  @keyframes liveSheen {
-    0%, 55% {
-      transform: translateX(-120%);
-    }
-    100% {
-      transform: translateX(140%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .live-bar,
-    .live-ping,
-    .live-signal-pill::after {
-      animation: none !important;
-    }
-  }
-</style>
