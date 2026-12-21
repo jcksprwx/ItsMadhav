@@ -235,6 +235,19 @@
   color: var(--color-text);
 }
 
+/* Editorial Drop Cap on the opening paragraph of every article */
+#article-body.article-prose > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.35rem;
+  font-weight: 800;
+  line-height: 0.86;
+  padding-top: 0.08em;
+  padding-right: 0.55rem;
+  padding-bottom: 0.04em;
+  color: var(--color-accent);
+}
+
 .article-prose strong {
   color: var(--color-text-strong);
   font-weight: 600;
