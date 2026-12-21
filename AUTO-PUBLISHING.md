@@ -9,8 +9,9 @@ ItsMadhav includes an optional **Pull Request–based** automation workflow that
 Go to your GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**:
 
 - **`GEMINI_API_KEY`** *(required)* — Your API key from [Google AI Studio](https://aistudio.google.com/).
-- **`PIXABAY_API_KEY`** *(optional, recommended)* — Free API key from [Pixabay](https://pixabay.com/api/docs/) for crisp landscape photos.
-- **`PEXELS_API_KEY`** *(optional)* — API key from Pexels (currently paused for new keys). If neither key is set, the script automatically uses **Openverse** + **Wikimedia Commons** (Public Domain / CC-BY) with a branded Sharp SVG→WebP fallback.
+- **`UNSPLASH_ACCESS_KEY`** *(optional, recommended #1)* — Access Key from [Unsplash Developers](https://unsplash.com/developers) for crisp editorial photos.
+- **`PIXABAY_API_KEY`** *(optional, recommended #2)* — Free API key from [Pixabay](https://pixabay.com/api/docs/) for crisp landscape photos.
+- **`PEXELS_API_KEY`** *(optional)* — API key from Pexels (currently paused for new keys). If none of these keys are set, the script automatically uses **Openverse** + **Wikimedia Commons** (Public Domain / CC-BY) with a branded Sharp SVG→WebP fallback.
 - **`GEMINI_MODEL`** *(optional)* — Defaults to `gemini-3.5-flash-lite`.
 
 ## 2. Enable Pull Request Creation Permission

@@ -16,6 +16,7 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const PEXELS_API_KEY = process.env.PEXELS_API_KEY || '';
 const PIXABAY_API_KEY = process.env.PIXABAY_API_KEY || '';
+const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY || '';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -363,7 +364,42 @@ async function fetchStockPhotoBuffer(query, categoryName) {
     categoryName.split(/[&,]/)[0].trim(),
   ].filter((q, i, arr) => q && q.length >= 3 && arr.indexOf(q) === i);
 
-  // 0. Try Pixabay API if key is configured (crisp, non-copyrighted stock photos)
+  // 0a. Try Unsplash API if access key is configured (editorial-grade landscape photography)
+  if (UNSPLASH_ACCESS_KEY) {
+    for (const q of queries) {
+      try {
+        const uUrl = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&orientation=landscape&per_page=5`;
+        const res = await fetch(uUrl, {
+          headers: {
+            Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}`,
+            'Accept-Version': 'v1',
+          },
+          signal: AbortSignal.timeout(12000),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const photo = json.results?.[0];
+          const imgUrl = photo?.urls?.regular || photo?.urls?.full;
+          if (imgUrl) {
+            const imgRes = await fetch(imgUrl, { signal: AbortSignal.timeout(15000) });
+            if (imgRes.ok) {
+              console.log(`  Image source: Unsplash ("${q}")`);
+              return {
+                buffer: Buffer.from(await imgRes.arrayBuffer()),
+                caption: `Photo by ${photo.user?.name || 'Unsplash contributor'} on Unsplash`,
+              };
+            }
+          }
+        } else {
+          console.warn(`  Unsplash HTTP ${res.status} for "${q}"`);
+        }
+      } catch (e) {
+        console.warn(`  Unsplash lookup failed for "${q}":`, e.message);
+      }
+    }
+  }
+
+  // 0b. Try Pixabay API if key is configured (crisp, non-copyrighted stock photos)
   if (PIXABAY_API_KEY) {
     for (const q of queries) {
       try {
