@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import {
   type ArticleMeta,
   assertUniqueSlugs,
+  countWords,
   getArticleSlugFromId,
   getEffectiveReadingTime,
   isArticlePublished,
@@ -13,6 +14,7 @@ export type ArticleEntry = CollectionEntry<'articles'>;
 export interface EnrichedArticle extends ArticleMeta {
   entry: ArticleEntry;
   readingTimeLabel: string;
+  wordCount: number;
 }
 
 export async function getAllPublishedArticles(now: Date = new Date()): Promise<EnrichedArticle[]> {
@@ -43,6 +45,7 @@ export async function getAllPublishedArticles(now: Date = new Date()): Promise<E
       canonicalURL: entry.data.canonicalURL,
       readingTime: entry.data.readingTime,
       readingTimeLabel: getEffectiveReadingTime({ readingTime: entry.data.readingTime, body }),
+      wordCount: countWords(body),
       body,
       entry,
     };

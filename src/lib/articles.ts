@@ -22,14 +22,19 @@ export interface ArticleMeta {
   body?: string;
 }
 
-export function calculateReadingTime(text: string, wordsPerMinute = 220): string {
-  if (!text || !text.trim()) return '1 min read';
+export function countWords(text: string): number {
+  if (!text || !text.trim()) return 0;
   const cleaned = text
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/`[^`]*`/g, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/[#*_~>\-\[\]()!]/g, ' ');
-  const words = cleaned.trim().split(/\s+/).filter(Boolean).length;
+    .replace(/[#*_~>\-\[\]()!|]/g, ' ');
+  return cleaned.trim().split(/\s+/).filter(Boolean).length;
+}
+
+export function calculateReadingTime(text: string, wordsPerMinute = 220): string {
+  const words = countWords(text);
+  if (words === 0) return '1 min read';
   const minutes = Math.max(1, Math.ceil(words / wordsPerMinute));
   return `${minutes} min read`;
 }
