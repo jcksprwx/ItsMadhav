@@ -7,10 +7,6 @@ interface PagefindResultItem {
   meta: {
     title?: string;
     category?: string;
-    image?: string;
-  };
-  filters?: {
-    category?: string[];
   };
 }
 
@@ -24,6 +20,16 @@ interface PagefindApi {
   }>;
 }
 
+interface JsonSearchEntry {
+  title: string;
+  description: string;
+  category: string;
+  tags: string[];
+  url: string;
+  date: string;
+  readingTime: string;
+}
+
 declare global {
   interface Window {
     pagefind?: PagefindApi;
@@ -34,13 +40,38 @@ interface SearchModalProps {
   categories?: string[];
 }
 
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function highlightText(text: string, query: string): string {
+  const safe = escapeHtml(text);
+  const q = query.trim();
+  if (!q) return safe;
+  try {
+    const regex = new RegExp(`(${escapeRegExp(escapeHtml(q))})`, 'gi');
+    return safe.replace(regex, '<mark>$1</mark>');
+  } catch {
+    return safe;
+  }
+}
+
 export default function SearchModal({ categories = [] }: SearchModalProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [results, setResults] = useState<PagefindResultItem[]>([]);
   const [loading, setLoading] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
+  const [engineLabel, setEngineLabel] = useState<'Pagefind' | 'Instant Search'>('Instant Search');
+  const jsonIndexRef = useRef<JsonSearchEntry[] | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -71,6 +102,31 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
     return undefined;
   }, [open]);
 
+  const searchJsonFallback = async (trimmed: string, category: string): Promise<PagefindResultItem[]> => {
+    if (!jsonIndexRef.current) {
+      const res = await fetch('/search-index.json');
+      if (!res.ok) return [];
+      jsonIndexRef.current = (await res.json()) as JsonSearchEntry[];
+    }
+    const q = trimmed.toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+    return jsonIndexRef.current
+      .filter((entry) => {
+        if (category !== 'All' && entry.category !== category) return false;
+        const haystack = `${entry.title} ${entry.description} ${entry.category} ${entry.tags.join(' ')}`.toLowerCase();
+        return terms.every((term) => haystack.includes(term));
+      })
+      .slice(0, 10)
+      .map((entry) => ({
+        url: entry.url,
+        excerpt: highlightText(entry.description, trimmed),
+        meta: {
+          title: entry.title,
+          category: entry.category,
+        },
+      }));
+  };
+
   useEffect(() => {
     if (!open) return;
     const trimmed = query.trim();
@@ -94,22 +150,29 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
         const options =
           activeCategory !== 'All' ? { filters: { category: activeCategory } } : undefined;
         const response = await window.pagefind.search(trimmed, options);
-        const top = await Promise.all(response.results.slice(0, 8).map((r) => r.data()));
+        const top = await Promise.all(response.results.slice(0, 10).map((r) => r.data()));
         if (!cancelled) {
           setResults(top);
-          setUnavailable(false);
+          setEngineLabel('Pagefind');
+          return;
         }
       } catch {
-        if (!cancelled) {
-          setUnavailable(true);
-          setResults([]);
+        // Fallback seamlessly to static JSON index (works everywhere incl. strict CSP & dev mode)
+        try {
+          const fallbackResults = await searchJsonFallback(trimmed, activeCategory);
+          if (!cancelled) {
+            setResults(fallbackResults);
+            setEngineLabel('Instant Search');
+          }
+        } catch {
+          if (!cancelled) setResults([]);
         }
       } finally {
         if (!cancelled) setLoading(false);
       }
     };
 
-    const debounce = setTimeout(runSearch, 180);
+    const debounce = setTimeout(runSearch, 140);
     return () => {
       cancelled = true;
       clearTimeout(debounce);
@@ -154,13 +217,26 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
               <input
                 ref={inputRef}
                 id="modal-search-input"
-                type="search"
+                type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search articles, Android, Windows, AI..."
                 className="w-full bg-transparent text-base text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
                 autoComplete="off"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    inputRef.current?.focus();
+                  }}
+                  aria-label="Clear search query"
+                  className="text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
@@ -175,13 +251,13 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
             </div>
 
             {categories.length > 0 && (
-              <div className="flex gap-1.5 overflow-x-auto border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2.5">
+              <div className="flex flex-wrap gap-1.5 border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2.5">
                 {['All', ...categories].map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                       activeCategory === cat
                         ? 'bg-[var(--color-accent-bright)] text-white'
                         : 'border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text)]'
@@ -193,7 +269,7 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
               </div>
             )}
 
-            <div className="max-h-[60vh] overflow-y-auto p-4">
+            <div className="max-h-[55vh] overflow-y-auto p-4">
               {!query.trim() && (
                 <div className="py-8 text-center text-sm text-[var(--color-text-muted)]">
                   <p className="font-medium text-[var(--color-text-secondary)]">
@@ -221,15 +297,9 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
                 <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">Searching…</p>
               )}
 
-              {!loading && unavailable && query.trim() && (
-                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-4 text-sm text-[var(--color-text-secondary)]">
-                  Run <code className="rounded bg-[var(--color-bg-muted)] px-1.5 py-0.5 font-mono text-xs">npm run build</code> to generate the Pagefind search index.
-                </div>
-              )}
-
-              {!loading && !unavailable && query.trim() && results.length === 0 && (
+              {!loading && query.trim() && results.length === 0 && (
                 <div className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-                  No results found for “{query}”.
+                  No results found for “{query}”. Try broader keywords or select “All”.
                 </div>
               )}
 
@@ -241,6 +311,11 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
                         href={item.url}
                         className="group block rounded-xl p-3.5 transition-colors hover:bg-[var(--color-bg-subtle)]"
                       >
+                        {item.meta?.category && (
+                          <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-accent)]">
+                            {item.meta.category}
+                          </div>
+                        )}
                         <div className="flex items-start justify-between gap-2">
                           <h3 className="font-display text-base font-semibold text-[var(--color-text-strong)] group-hover:text-[var(--color-accent)]">
                             {item.meta?.title || item.url}
@@ -261,7 +336,7 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
             </div>
 
             <div className="flex items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2.5 text-xs text-[var(--color-text-muted)]">
-              <span>Powered by Pagefind</span>
+              <span>Powered by {engineLabel}</span>
               <a
                 href={`/search${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`}
                 className="font-semibold text-[var(--color-accent)] hover:underline"

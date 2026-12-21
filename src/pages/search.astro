@@ -120,16 +120,47 @@ const categoryNames = CATEGORIES.map((c) => c.name);
       }
 
       status.textContent = 'Searching…';
+      let items: PagefindResultData[] = [];
       const pf = await loadPagefind();
-      if (!pf) {
-        status.textContent = 'Search index is generated on production build (run npm run build).';
-        resultsList.innerHTML = '';
-        return;
+      if (pf) {
+        try {
+          const opts = activeCategory !== 'All' ? { filters: { category: activeCategory } } : undefined;
+          const response = await pf.search(q, opts);
+          items = await Promise.all(response.results.slice(0, 20).map((r) => r.data()));
+        } catch {
+          items = [];
+        }
       }
 
-      const opts = activeCategory !== 'All' ? { filters: { category: activeCategory } } : undefined;
-      const response = await pf.search(q, opts);
-      const items = await Promise.all(response.results.slice(0, 20).map((r) => r.data()));
+      if (items.length === 0) {
+        // Fallback to static JSON index
+        try {
+          const res = await fetch('/search-index.json');
+          if (res.ok) {
+            const all = (await res.json()) as Array<{
+              title: string;
+              description: string;
+              category: string;
+              tags: string[];
+              url: string;
+            }>;
+            const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+            items = all
+              .filter((e) => {
+                if (activeCategory !== 'All' && e.category !== activeCategory) return false;
+                const hay = `${e.title} ${e.description} ${e.category} ${e.tags.join(' ')}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .map((e) => ({
+                url: e.url,
+                excerpt: escapeHtml(e.description),
+                meta: { title: e.title, category: e.category },
+              }));
+          }
+        } catch {
+          // Ignore fallback errors
+        }
+      }
 
       if (items.length === 0) {
         status.textContent = `No results found for "${q}". Try broader terms or select "All" categories.`;
