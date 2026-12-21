@@ -65,7 +65,7 @@ export const siteConfig: SiteConfig = {
     categoryId: env.PUBLIC_GISCUS_CATEGORY_ID || '',
   },
   ads: {
-    clientId: env.PUBLIC_ADSENSE_CLIENT_ID || '',
+    clientId: env.PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-2583189647218158',
   },
   verification: {
     google: env.PUBLIC_GSC_VERIFICATION || '',

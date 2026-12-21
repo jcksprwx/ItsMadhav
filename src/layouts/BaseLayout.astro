@@ -127,6 +127,18 @@ const baseSchemas: Array<Record<string, unknown>> = [
       })();
     </script>
 
+    <!-- Google AdSense (loaded when client ID is configured) -->
+    {
+      siteConfig.ads.clientId && (
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.ads.clientId}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+
     <!-- Optional Cloudflare Web Analytics (only loaded when token configured) -->
     {
       siteConfig.analytics.cloudflareToken && (
