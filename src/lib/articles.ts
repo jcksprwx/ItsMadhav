@@ -131,3 +131,9 @@ export function assertUniqueSlugs(articles: Array<{ slug: string; id: string }>)
 export function getArticleUrl(slug: string): string {
   return `/articles/${slug}`;
 }
+
+export function withImageVersion(src: string | undefined, version = '2'): string {
+  if (!src) return '';
+  if (src.startsWith('http://') || src.startsWith('https://')) return src;
+  return src.includes('?') ? src : `${src}?v=${version}`;
+}

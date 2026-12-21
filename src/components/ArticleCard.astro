@@ -1,6 +1,6 @@
 ---
 import type { EnrichedArticle } from '@/lib/content';
-import { formatDate, getArticleUrl } from '@/lib/articles';
+import { formatDate, getArticleUrl, withImageVersion } from '@/lib/articles';
 import { getCategoryByName, getCategorySlug } from '@/lib/categories';
 
 interface Props {
@@ -15,7 +15,7 @@ const url = getArticleUrl(article.slug);
 const cat = getCategoryByName(article.category);
 const catSlug = getCategorySlug(article.category);
 const accent = cat?.accentColor || 'var(--color-accent-bright)';
-const cover = article.thumbnail || article.coverImage || `/images/covers/${catSlug}.svg`;
+const cover = withImageVersion(article.thumbnail || article.coverImage || `/images/covers/${catSlug}.svg`);
 const alt = article.coverImageAlt || `${article.title} cover illustration`;
 ---
 
