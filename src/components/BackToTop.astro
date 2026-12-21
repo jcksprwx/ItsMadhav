@@ -1,0 +1,38 @@
+---
+---
+
+<button
+  type="button"
+  id="back-to-top"
+  aria-label="Scroll back to top"
+  title="Back to top"
+  class="pointer-events-none fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 translate-y-4 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] text-[var(--color-text-strong)] opacity-0 shadow-[var(--shadow-md)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-bright)] hover:text-white active:scale-95 cursor-pointer"
+>
+  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5" />
+    <path d="M5 12l7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById('back-to-top');
+  if (btn) {
+    const toggle = () => {
+      const show = window.scrollY > 320;
+      btn.classList.toggle('opacity-0', !show);
+      btn.classList.toggle('translate-y-4', !show);
+      btn.classList.toggle('pointer-events-none', !show);
+      btn.classList.toggle('opacity-100', show);
+      btn.classList.toggle('translate-y-0', show);
+      btn.classList.toggle('pointer-events-auto', show);
+    };
+
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+
+    btn.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+</script>
