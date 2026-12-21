@@ -17,12 +17,17 @@ articleType: "news"
 coverImage: "/images/articles/windows-11-file-explorer-quiet-changes.webp"
 thumbnail: "/images/articles/thumbnails/windows-11-file-explorer-quiet-changes.webp"
 coverImageAlt: "A wireless notebook mouse made by Microsoft, highlighting the middle-click scroll wheel shortcut in Windows 11 File Explorer"
-coverImageCaption: "Photo: Evan-Amos (Public Domain via Wikimedia Commons), cropped for ItsMadhav"
+coverImageCaption: "Photo by StartupStockPhotos via Pixabay"
 ---
 
 Not every Windows 11 improvement arrives with a headline announcement. Over the course of 2026, Microsoft has quietly rolled out a handful of practical quality-of-life tweaks to File Explorer that are easy to miss unless you stumble across them.
 
 Here are the most useful changes highlighted in the report—and how to try them on your PC right now.
+
+
+![Windows 11 File Explorer Quietly Picked Up Useful Shortcuts, Including a Middle-Click Tab Trick reference image](/images/articles/body/windows-11-file-explorer-quiet-changes-ref.webp)
+*Photo by lilo401 via Pixabay*
+
 
 ## 1. Middle-Click Address Bar Folders to Open in a New Tab
 

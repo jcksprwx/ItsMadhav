@@ -17,10 +17,15 @@ articleType: "news"
 coverImage: "/images/articles/integrated-graphics-upscaling-and-pc-gaming-2026.webp"
 thumbnail: "/images/articles/thumbnails/integrated-graphics-upscaling-and-pc-gaming-2026.webp"
 coverImageAlt: "Minimalist purple geometric bars representing frame rate and integrated GPU performance"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by StockSnap via Pixabay"
 ---
 
 While traditional desktop GPU launches have been quiet closing out 2026, mobile chips, software upscaling, and memory pricing are quietly reshaping how budget and portable PC gaming works heading into **CES 2027**.
+
+
+![Integrated Graphics and NPU Upscaling Are Changing Budget PC Gaming reference image](/images/articles/body/integrated-graphics-upscaling-and-pc-gaming-2026-ref.webp)
+*Photo by VanDulti via Pixabay*
+
 
 ## Integrated Graphics Are Closing the Gap
 

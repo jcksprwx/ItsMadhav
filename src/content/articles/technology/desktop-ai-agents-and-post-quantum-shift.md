@@ -17,12 +17,17 @@ articleType: "news"
 coverImage: "/images/articles/desktop-ai-agents-and-post-quantum-shift.webp"
 thumbnail: "/images/articles/thumbnails/desktop-ai-agents-and-post-quantum-shift.webp"
 coverImageAlt: "Minimalist concentric blue orbital rings representing major technology shifts"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by Pexels via Pixabay"
 ---
 
 December 2026 is closing out with a clear message across the tech industry: artificial intelligence is no longer just a browser tab, and the infrastructure required to run and secure it is changing fast.
 
 Three major threads stand out as the year wraps up.
+
+
+![The Desktop AI Agent Race and the Push Toward Post-Quantum Security reference image](/images/articles/body/desktop-ai-agents-and-post-quantum-shift-ref.webp)
+*Photo by Ylanite via Pixabay*
+
 
 ## Desktop AI Workspaces Are Moving Inside Operating Systems
 

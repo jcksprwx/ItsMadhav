@@ -17,7 +17,7 @@ articleType: "news"
 coverImage: "/images/articles/steam-machine-512gb-vs-2tb-value-breakdown.webp"
 thumbnail: "/images/articles/thumbnails/steam-machine-512gb-vs-2tb-value-breakdown.webp"
 coverImageAlt: "Modern gaming hardware arranged neatly on a desk"
-coverImageCaption: "Photo: Evan-Amos (Public domain via Wikimedia Commons)"
+coverImageCaption: "Photo by deni_eliash via Pixabay"
 ---
 
 The discussion surrounding living-room PC hardware has shifted dramatically with the return of dedicated living-room systems. When evaluating current options, prospective buyers often face a familiar dilemma: should you opt for the entry-level configuration, or stretch your budget for the maximum storage tier? With current pricing positioning the base 512GB configuration at a baseline entry cost and the top-tier 2TB model commanding a notable premium, understanding where your money goes is more important than ever.
@@ -25,8 +25,13 @@ The discussion surrounding living-room PC hardware has shifted dramatically with
 Choosing between these storage configurations is not just about raw gigabytes. It involves examining installation footprints, load times, upgrade paths, and how modern game sizes interact with fixed storage pools. Let us break down the specs, practical considerations, and long-term value of choosing between the 512GB and 2TB Steam Machine variants.
 
 
-![Modern gaming hardware arranged neatly on a desk](/images/articles/body/steam-machine-512gb-vs-2tb-value-breakdown-ref.webp)
-*Evaluating internal storage tiers helps balance upfront hardware costs with long-term convenience.*
+
+
+
+
+![Steam Machine Value Breakdown: Is the 2TB Model Worth the Upgrade Over the 512GB Version? reference image](/images/articles/body/steam-machine-512gb-vs-2tb-value-breakdown-ref.webp)
+*Photo by zs18384022951 via Pixabay*
+
 
 ## Understanding the Storage Divide: 512GB vs. 2TB
 

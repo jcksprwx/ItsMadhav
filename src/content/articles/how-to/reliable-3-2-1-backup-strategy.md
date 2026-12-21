@@ -16,10 +16,15 @@ articleType: "tutorial"
 coverImage: "/images/articles/reliable-3-2-1-backup-strategy.webp"
 thumbnail: "/images/articles/thumbnails/reliable-3-2-1-backup-strategy.webp"
 coverImageAlt: "Exposed internal laptop hard disk drive platters and read/write arm symbolizing local data backup storage"
-coverImageCaption: "Photo: Evan-Amos via Wikimedia Commons (CC BY-SA 3.0), cropped & color-graded for ItsMadhav"
+coverImageCaption: "Photo by olkbp via Pixabay"
 ---
 
 Hardware fails, laptops get lost, and accidental deletions happen at the worst possible moment. The **3-2-1 backup rule** is a simple, battle-tested framework that protects important files without expensive enterprise gear.
+
+
+![How to Set Up a Reliable 3-2-1 Backup Strategy for Personal Devices reference image](/images/articles/body/reliable-3-2-1-backup-strategy-ref.webp)
+*Photo by viarami via Pixabay*
+
 
 ## What 3-2-1 Means
 

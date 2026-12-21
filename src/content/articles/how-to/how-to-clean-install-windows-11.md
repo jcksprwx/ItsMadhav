@@ -17,7 +17,7 @@ articleType: "guide"
 coverImage: "/images/articles/how-to-clean-install-windows-11.webp"
 thumbnail: "/images/articles/thumbnails/how-to-clean-install-windows-11.webp"
 coverImageAlt: "A clean modern computer setup showing a Windows desktop"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by Firmbee via Pixabay"
 ---
 
 Over time, personal computers tend to collect digital clutter. Background apps, leftover files from uninstalled programs, and accumulated updates can gradually slow down even the most powerful hardware. If your system feels sluggish, unstable, or crowded with unwanted software, the absolute best way to restore it to factory-fresh speed is by performing a clean installation of Windows 11.
@@ -25,8 +25,13 @@ Over time, personal computers tend to collect digital clutter. Background apps, 
 Unlike simply resetting your computer through standard settings, a clean install completely wipes your primary drive and installs a fresh, uncorrupted copy of the operating system. While it requires a bit of preparation—such as backing up your important files—the process is surprisingly straightforward. In this guide, I will walk you through everything you need to know to safely wipe your drive and set up Windows 11 from scratch.
 
 
-![A clean modern computer setup showing a Windows desktop](/images/articles/body/how-to-clean-install-windows-11-ref.webp)
-*A fresh Windows 11 installation gives your PC a clean slate and peak performance.*
+
+
+
+
+![How to Clean Install Windows 11: A Beginner's Step-by-Step Guide reference image](/images/articles/body/how-to-clean-install-windows-11-ref.webp)
+*Photo by LUM3N via Pixabay*
+
 
 ## Step 1: Back Up Your Important Data
 

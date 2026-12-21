@@ -17,7 +17,7 @@ articleType: "tutorial"
 coverImage: "/images/articles/open-shell-windows-11-restore-classic-start-menu.webp"
 thumbnail: "/images/articles/thumbnails/open-shell-windows-11-restore-classic-start-menu.webp"
 coverImageAlt: "A desktop screen showing a customized Windows 11 taskbar and start menu layout."
-coverImageCaption: "Photo: Volkan Olmez (CC0 via stocksnap)"
+coverImageCaption: "Photo by Pexels via Pixabay"
 ---
 
 Windows 11 brought a fresh coat of paint to Microsoft's flagship operating system, but its reimagined Start menu divided opinion. While some users appreciate the modern, centered design and recommended sections, others miss the speed, density, and structure of classic layouts found in Windows 7 or Windows 10. 
@@ -25,8 +25,13 @@ Windows 11 brought a fresh coat of paint to Microsoft's flagship operating syste
 Fortunately, you don't have to choose between modern system updates and your preferred workflow. Open-Shell—a continuation of the beloved classic shell projects—lets you run a traditional, highly customizable start menu on Windows 11 without disabling or breaking Microsoft's underlying interface.
 
 
-![A desktop screen showing a customized Windows 11 taskbar and start menu layout.](/images/articles/body/open-shell-windows-11-restore-classic-start-menu-ref.webp)
-*Open-Shell allows users to customize their Windows 11 workflow with classic start menu designs.*
+
+
+
+
+![How to Use Open-Shell on Windows 11 to Restore the Classic Start Menu reference image](/images/articles/body/open-shell-windows-11-restore-classic-start-menu-ref.webp)
+*Photo by lilo401 via Pixabay*
+
 
 ## Why Use Open-Shell on Windows 11?
 

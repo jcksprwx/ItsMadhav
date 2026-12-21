@@ -20,12 +20,17 @@ articleType: "news"
 coverImage: "/images/articles/rise-of-custom-open-source-licenses-restricting-ai-training.webp"
 thumbnail: "/images/articles/thumbnails/rise-of-custom-open-source-licenses-restricting-ai-training.webp"
 coverImageAlt: "Lines of source code displayed brightly on a computer monitor"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by Boskampi via Pixabay"
 ---
 
 The traditional landscape of open-source software licensing is undergoing a profound transformation. For decades, permissive licenses like MIT, Apache 2.0, and BSD allowed anyone to inspect, modify, and reuse code with minimal restrictions. However, the rapid expansion of automated artificial intelligence model training has altered the equation. Today, a growing segment of the developer community is pushing back against mass code harvesting, introducing custom licensing terms specifically designed to restrict AI scraping and automated ingestion.
 
 This movement has moved past theoretical discussions into widespread adoption. Thousands of public repositories on platforms like GitHub now feature specialized addendums or entirely novel license variants aimed at safeguarding intellectual property from unauthorized machine learning training pipelines.
+
+
+![The Rise of Custom Open-Source Licenses: Restricting AI Scraping and Claude Training reference image](/images/articles/body/rise-of-custom-open-source-licenses-restricting-ai-training-ref.webp)
+*Photo by StockSnap via Pixabay*
+
 
 ## The Shift Toward Restrictive AI Clauses
 

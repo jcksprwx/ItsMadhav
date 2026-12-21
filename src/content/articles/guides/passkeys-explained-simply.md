@@ -16,10 +16,15 @@ articleType: "guide"
 coverImage: "/images/articles/passkeys-explained-simply.webp"
 thumbnail: "/images/articles/thumbnails/passkeys-explained-simply.webp"
 coverImageAlt: "Modern smartphone beside a sleek metallic hardware security key on a dark slate surface with blue rim lighting"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by sasint via Pixabay"
 ---
 
 Passkeys are gradually replacing passwords across major email, banking, and developer platforms. Instead of inventing and remembering a string of characters, your device uses cryptography to prove you are the account owner.
+
+
+![Passkeys Explained: How Passwordless Login Works in Everyday Apps reference image](/images/articles/body/passkeys-explained-simply-ref.webp)
+*Photo by gosiak1980 via Pixabay*
+
 
 ## How a Passkey Works
 

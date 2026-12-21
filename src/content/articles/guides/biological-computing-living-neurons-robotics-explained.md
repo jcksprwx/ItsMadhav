@@ -17,7 +17,7 @@ articleType: "guide"
 coverImage: "/images/articles/biological-computing-living-neurons-robotics-explained.webp"
 thumbnail: "/images/articles/thumbnails/biological-computing-living-neurons-robotics-explained.webp"
 coverImageAlt: "Microscope view of cultivated neurons growing in a laboratory dish"
-coverImageCaption: "Photo: CatBS (CC BY-SA 4.0 via Wikimedia Commons)"
+coverImageCaption: "Photo by finelightarts via Pixabay"
 ---
 
 The boundaries between biology and machine learning are shifting faster than many anticipated. While traditional computing relies entirely on silicon semiconductors, electricity, and binary logic, a fascinating field known as biological computing is stepping out of science fiction and into active research laboratories. Recent breakthroughs have demonstrated living human neurons successfully interfacing with hardware, steering robot dogs, and processing complex spatial data without relying on traditional simulation loops.
@@ -25,8 +25,13 @@ The boundaries between biology and machine learning are shifting faster than man
 Understanding this emerging frontier helps demystify how wetware computing differs from digital silicon, why scientists are pairing live neural tissue with robotics, and what this means for the future of information processing.
 
 
-![Microscope view of cultivated neurons growing in a laboratory dish](/images/articles/body/biological-computing-living-neurons-robotics-explained-ref.webp)
-*Living human neurons grown in vitro are increasingly interfaced with microelectrode arrays to process information outside standard silicon chips.*
+
+
+
+
+![Biological Computing Explained: How Living Neurons Are Navigating Machines reference image](/images/articles/body/biological-computing-living-neurons-robotics-explained-ref.webp)
+*Photo by nanoslavic via Pixabay*
+
 
 ## What Is Biological Computing?
 

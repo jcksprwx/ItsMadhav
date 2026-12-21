@@ -17,10 +17,15 @@ articleType: "guide"
 coverImage: "/images/articles/post-quantum-cryptography-guide-explained.webp"
 thumbnail: "/images/articles/thumbnails/post-quantum-cryptography-guide-explained.webp"
 coverImageAlt: "Minimalist geometric blue lattice polygon representing post-quantum cryptography"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by sweetlouise via Pixabay"
 ---
 
 Most encryption protecting websites, VPNs, and software updates relies on math problems—like factoring huge numbers—that today's computers cannot break quickly. Future large-scale quantum computers could solve those exact problems using Shor's algorithm, which is why **post-quantum cryptography (PQC)** has moved from research labs into real-world roadmaps.
+
+
+![Post-Quantum Cryptography Explained: Why ML-KEM and Hybrid TLS Matter Now reference image](/images/articles/body/post-quantum-cryptography-guide-explained-ref.webp)
+*Photo by nanoslavic via Pixabay*
+
 
 ## Why It Matters Today: Harvest Now, Decrypt Later
 

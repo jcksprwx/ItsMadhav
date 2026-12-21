@@ -17,7 +17,7 @@ articleType: "guide"
 coverImage: "/images/articles/streamlining-windows-11-declutter-disable-ai-reclaim-os.webp"
 thumbnail: "/images/articles/thumbnails/streamlining-windows-11-declutter-disable-ai-reclaim-os.webp"
 coverImageAlt: "A clean Windows 11 desktop running efficiently with minimal distractions"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by donterase via Pixabay"
 ---
 
 Over the past few years, Windows 11 has evolved into a feature-rich operating system, but that evolution has also brought plenty of clutter. Between heavily promoted AI assistants, sponsored app suggestions, and deep system integrations, many users find that their operating system feels more like a billboard than a personal workspace. If you just want a clean, fast computing experience that stays out of your way, dealing with these default settings can feel exhausting.
@@ -25,8 +25,13 @@ Over the past few years, Windows 11 has evolved into a feature-rich operating sy
 Fortunately, you don't have to accept a bloated operating system as your daily reality. Whether you want to remove unwanted AI elements, streamline your workflow, or simply stop background services from eating up your RAM, Windows 11 still offers plenty of ways to take back control. In this guide, authored by Madhav for ItsMadhav, we will walk through practical steps to declutter your system and turn Windows 11 back into a lean, efficient tool.
 
 
-![A clean Windows 11 desktop running efficiently with minimal distractions](/images/articles/body/streamlining-windows-11-declutter-disable-ai-reclaim-os-ref.webp)
-*Streamlining your operating system helps you focus on what truly matters.*
+
+
+
+
+![Streamlining Windows 11: How to Declutter, Disable AI, and Reclaim Your OS reference image](/images/articles/body/streamlining-windows-11-declutter-disable-ai-reclaim-os-ref.webp)
+*Photo by lilo401 via Pixabay*
+
 
 ## Identifying the Bloat: What Is Slowing Down Your Workflow?
 

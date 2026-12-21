@@ -17,10 +17,15 @@ articleType: "guide"
 coverImage: "/images/articles/rising-memory-costs-and-2026-hardware-trends.webp"
 thumbnail: "/images/articles/thumbnails/rising-memory-costs-and-2026-hardware-trends.webp"
 coverImageAlt: "Minimalist violet semiconductor chip graphic representing smartphone and laptop memory hardware"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by Pexels via Pixabay"
 ---
 
 Hardware buyers shopping at the end of 2026 are noticing an unusual dynamic: phones and laptops are getting smarter and more capable, yet entry prices across several tiers feel noticeably firmer than in prior years.
+
+
+![Why Rising Memory Costs Are Reshaping Smartphones and Laptops reference image](/images/articles/body/rising-memory-costs-and-2026-hardware-trends-ref.webp)
+*Photo by fancycrave1 via Pixabay*
+
 
 ## The Memory Price Squeeze
 

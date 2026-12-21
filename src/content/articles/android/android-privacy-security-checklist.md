@@ -16,12 +16,17 @@ articleType: "tutorial"
 coverImage: "/images/articles/android-privacy-security-checklist.webp"
 thumbnail: "/images/articles/thumbnails/android-privacy-security-checklist.webp"
 coverImageAlt: "Modern bezel-less smartphone on a dark slate desk with emerald ambient lighting and a reflected padlock silhouette"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by TheDigitalWay via Pixabay"
 ---
 
 Modern Android ships with strong built-in privacy and security controls, but default settings are tuned for convenience. Spending ten minutes reviewing a few key toggles can meaningfully reduce unnecessary data sharing and protect your account if a device is lost.
 
 Exact menu names vary slightly between Google Pixel, Samsung Galaxy, and other Android skins, though the underlying controls live in **Settings → Security & privacy**.
+
+
+![Android Privacy and Security Settings Worth Reviewing Right Now reference image](/images/articles/body/android-privacy-security-checklist-ref.webp)
+*Photo by Pexels via Pixabay*
+
 
 ## 1. Audit High-Risk App Permissions
 

@@ -17,10 +17,15 @@ articleType: "guide"
 coverImage: "/images/articles/microsoft-todo-planner-shift-and-modern-task-apps.webp"
 thumbnail: "/images/articles/thumbnails/microsoft-todo-planner-shift-and-modern-task-apps.webp"
 coverImageAlt: "Layered teal interface cards representing focused productivity software applications"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by jamesmarkosborne via Pixabay"
 ---
 
 After years of sprawling "all-in-one" workspace apps trying to do everything at once, software users in late 2026 are quietly swinging back toward **one sharp tool per job**.
+
+
+![How Productivity Workflows Are Shifting Toward Focused Apps and Faster Task Tools reference image](/images/articles/body/microsoft-todo-planner-shift-and-modern-task-apps-ref.webp)
+*Photo by fancycrave1 via Pixabay*
+
 
 ## Navigating Task App Transitions
 

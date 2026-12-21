@@ -16,10 +16,15 @@ articleType: "tutorial"
 coverImage: "/images/articles/publishing-with-git-and-markdown.webp"
 thumbnail: "/images/articles/thumbnails/publishing-with-git-and-markdown.webp"
 coverImageAlt: "Branching translucent metallic lines resembling Git commit branches alongside glowing abstract document cards"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by Pexels via Pixabay"
 ---
 
 Not every publication needs a heavy database, plugin marketplace, or fragile admin dashboard. Storing articles as plain **Markdown** files inside a **Git** repository turns publishing into a clean, auditable workflow.
+
+
+![A Practical Guide to Publishing Content with Git and Markdown reference image](/images/articles/body/publishing-with-git-and-markdown-ref.webp)
+*Photo by googlerankfaster via Pixabay*
+
 
 ## Key Advantages of Git-Based Publishing
 

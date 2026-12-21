@@ -17,10 +17,15 @@ articleType: "news"
 coverImage: "/images/articles/december-2026-android-feature-drop-highlights.webp"
 thumbnail: "/images/articles/thumbnails/december-2026-android-feature-drop-highlights.webp"
 coverImageAlt: "Minimalist green rounded capsules representing Android ecosystem features"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by hawkHD via Pixabay"
 ---
 
 Google's **December 2026 Android update** brings a mix of ecosystem-wide convenience tools, AI upgrades, and important security fixes—expanding beyond Pixel phones to a broader range of Android devices.
+
+
+![Android December 2026 Update: Tap to Share, Gemini in Android Auto, and Security Fixes reference image](/images/articles/body/december-2026-android-feature-drop-highlights-ref.webp)
+*Photo by tranmautritam via Pixabay*
+
 
 ## Headline Features in the December Drop
 

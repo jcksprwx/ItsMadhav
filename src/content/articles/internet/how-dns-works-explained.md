@@ -16,10 +16,15 @@ articleType: "guide"
 coverImage: "/images/articles/how-dns-works-explained.webp"
 thumbnail: "/images/articles/thumbnails/how-dns-works-explained.webp"
 coverImageAlt: "Rack of network switches and ethernet cables representing internet DNS routing infrastructure"
-coverImageCaption: "Photo: ShakataGaNai via Wikimedia Commons (CC BY-SA 3.0), cropped & color-graded for ItsMadhav"
+coverImageCaption: "Photo by Firmbee via Pixabay"
 ---
 
 Every time you type a web address like `itsmadhav.in`, your device has to translate that human-friendly name into a numeric IP address before it can connect to a server. That lookup system is the **Domain Name System (DNS)**.
+
+
+![How DNS Works: From Typing a Domain Name to Loading a Web Page reference image](/images/articles/body/how-dns-works-explained-ref.webp)
+*Photo by geralt via Pixabay*
+
 
 ## The Four-Step Lookup
 

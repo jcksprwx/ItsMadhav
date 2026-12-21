@@ -16,10 +16,15 @@ articleType: "guide"
 coverImage: "/images/articles/choosing-cross-platform-productivity-software.webp"
 thumbnail: "/images/articles/thumbnails/choosing-cross-platform-productivity-software.webp"
 coverImageAlt: "Overhead flat-lay studio photo of an unbranded laptop, tablet with stylus, and smartphone on a neutral limestone desk"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by StockSnap via Pixabay"
 ---
 
 Switching computers or phones is easy—until years of notes, bookmarks, or documents are trapped inside a proprietary app format. Before adopting a new tool for long-term work, a quick portability check saves hours of frustration later.
+
+
+![Choosing Cross-Platform Productivity Software Without Lock-In reference image](/images/articles/body/choosing-cross-platform-productivity-software-ref.webp)
+*Photo by olkbp via Pixabay*
+
 
 ## Prefer Standard, Exportable Formats
 

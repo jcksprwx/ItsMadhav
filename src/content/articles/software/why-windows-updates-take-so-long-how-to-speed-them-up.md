@@ -17,7 +17,7 @@ articleType: "guide"
 coverImage: "/images/articles/why-windows-updates-take-so-long-how-to-speed-them-up.webp"
 thumbnail: "/images/articles/thumbnails/why-windows-updates-take-so-long-how-to-speed-them-up.webp"
 coverImageAlt: "A modern laptop screen displaying a software update progress bar"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by StartupStockPhotos via Pixabay"
 ---
 
 If you have ever sat staring at a glowing screen, watching a percentage counter creep from 30% to 31% over the span of twenty minutes, you know the unique frustration of a Windows update. It always seems to happen right when you need your computer the most—whether you are rushing to join a morning video call or trying to finish a report before a deadline. We have all muttered under our breaths, wondering why modern computers with lightning-fast solid-state drives still struggle to install software patches efficiently.
@@ -25,8 +25,13 @@ If you have ever sat staring at a glowing screen, watching a percentage counter 
 Here at ItsMadhav, I often get questions about why these background maintenance tasks demand so much time and patience. The truth is that updating an operating system is much like renovating a house while you are still living inside it. Behind the friendly desktop interface, complex safety checks, file replacements, and security integrations are constantly happening. Fortunately, understanding the mechanics of these updates allows you to take control and significantly reduce the time you spend waiting on your PC.
 
 
-![A modern laptop screen displaying a software update progress bar](/images/articles/body/why-windows-updates-take-so-long-how-to-speed-them-up-ref.webp)
-*Understanding what happens behind the scenes during a Windows update can help you troubleshoot slowdowns.*
+
+
+
+
+![Why Windows Updates Take So Long and How to Speed Them Up reference image](/images/articles/body/why-windows-updates-take-so-long-how-to-speed-them-up-ref.webp)
+*Photo by Monoar_CGI_Artist via Pixabay*
+
 
 ## What Actually Happens During a Windows Update?
 

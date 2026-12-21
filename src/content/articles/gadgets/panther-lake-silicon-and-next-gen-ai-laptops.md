@@ -17,7 +17,7 @@ articleType: "news"
 coverImage: "/images/articles/panther-lake-silicon-and-next-gen-ai-laptops.webp"
 thumbnail: "/images/articles/thumbnails/panther-lake-silicon-and-next-gen-ai-laptops.webp"
 coverImageAlt: "Close up view of advanced semiconductor silicon and computer hardware components"
-coverImageCaption: "Photo: Shixart1985 (BY via wikimedia)"
+coverImageCaption: "Photo by janeb13 via Pixabay"
 ---
 
 The laptop market is on the verge of another significant hardware evolution. As manufacturers look ahead to upcoming product cycles, attention has shifted firmly toward new architectures designed to balance raw compute performance with specialized on-device intelligence. At the heart of this shift is next-generation silicon, headlined by upcoming platforms like Panther Lake, which promise to redefine what ultra-portable machines can achieve without sacrificing battery life.
@@ -25,8 +25,13 @@ The laptop market is on the verge of another significant hardware evolution. As 
 For years, buying a laptop meant making a compromise. You could choose a featherlight chassis that barely lasted a full workday under heavy tasks, or you could carry a heavier workstation capable of sustained number-crunching. Recent hardware trends have begun to close that gap, and the introduction of advanced low-power core layouts combined with massive leaps in neural processing units (NPUs) aims to make high-performance portability the standard rather than the exception.
 
 
-![Close up view of advanced semiconductor silicon and computer hardware components](/images/articles/body/panther-lake-silicon-and-next-gen-ai-laptops-ref.webp)
-*Advanced silicon chips are laying the foundation for faster, more power-efficient on-device artificial intelligence processing.*
+
+
+
+
+![Next-Gen AI Laptops: What Panther Lake Silicon Means for Portable Computing reference image](/images/articles/body/panther-lake-silicon-and-next-gen-ai-laptops-ref.webp)
+*Photo by saleh_alknani via Pixabay*
+
 
 ## The Shift Toward Specialized AI Silicon in Laptops
 

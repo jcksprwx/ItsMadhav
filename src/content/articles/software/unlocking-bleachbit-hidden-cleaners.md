@@ -17,7 +17,7 @@ articleType: "tutorial"
 coverImage: "/images/articles/unlocking-bleachbit-hidden-cleaners.webp"
 thumbnail: "/images/articles/thumbnails/unlocking-bleachbit-hidden-cleaners.webp"
 coverImageAlt: "A computer screen displaying system optimization and disk cleaner application settings"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by yeiferr via Pixabay"
 ---
 
 When it comes to keeping a computer running smoothly, standard maintenance tools only scratch the surface. Many users turn to open-source system cleaners to clear out temporary files, cache, and system bloat. Among these utilities, BleachBit stands out as a powerful, privacy-focused alternative to commercial system cleaners. However, out of the box, standard scans only address a fraction of what the software is truly capable of doing.
@@ -25,8 +25,13 @@ When it comes to keeping a computer running smoothly, standard maintenance tools
 Tucked away deep within its configuration files are thousands of hidden cleaners. These specialized routines are disabled by default for safety reasons, designed to target application-specific caches, logs, and residual data that regular sweeps ignore. Understanding how these hidden cleaners work—and how to safely enable them—can dramatically change how you manage system clutter.
 
 
-![A computer screen displaying system optimization and disk cleaner application settings](/images/articles/body/unlocking-bleachbit-hidden-cleaners-ref.webp)
-*Exploring advanced cleaning configurations to reclaim unused storage space.*
+
+
+
+
+![Unlocking BleachBit's Hidden Cleaners: What's Disabled by Default and Why reference image](/images/articles/body/unlocking-bleachbit-hidden-cleaners-ref.webp)
+*Photo by olkbp via Pixabay*
+
 
 ## Why Most Cleaners Play It Safe
 

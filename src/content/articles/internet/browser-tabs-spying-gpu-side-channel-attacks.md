@@ -17,7 +17,7 @@ articleType: "news"
 coverImage: "/images/articles/browser-tabs-spying-gpu-side-channel-attacks.webp"
 thumbnail: "/images/articles/thumbnails/browser-tabs-spying-gpu-side-channel-attacks.webp"
 coverImageAlt: "Close-up of modern computer graphics hardware components"
-coverImageCaption: "Photo: Maersk Line (CC BY-SA 2.0 via Wikimedia Commons)"
+coverImageCaption: "Photo by 377053 via Pixabay"
 ---
 
 Modern web browsers are engineering marvels designed to keep our digital lives organized and secure. We routinely open dozens of tabs simultaneously—streaming music in one, checking bank accounts in another, and browsing social media in a third. Under the hood, browsers use multi-process architectures to isolate these tabs from one another, ensuring that a crash or a rogue script in one tab cannot access the memory or data of another.
@@ -25,8 +25,13 @@ Modern web browsers are engineering marvels designed to keep our digital lives o
 However, a growing body of security research demonstrates that complete isolation is harder to achieve than we thought. Recent academic findings reveal that background browser tabs can covertly monitor what you are doing in active tabs by exploiting shared graphics hardware. Known as GPU-based side-channel attacks, this technique bypasses traditional browser sandboxing by leveraging the one resource almost all tabs share: the graphics processing unit.
 
 
-![Close-up of modern computer graphics hardware components](/images/articles/body/browser-tabs-spying-gpu-side-channel-attacks-ref.webp)
-*Graphics processing units share hardware resources across browser tabs, opening up unexpected side-channel attack vectors.*
+
+
+
+
+![How Your Browser Tabs Can Spy on Each Other Through the GPU reference image](/images/articles/body/browser-tabs-spying-gpu-side-channel-attacks-ref.webp)
+*Photo by TheDigitalArtist via Pixabay*
+
 
 ## Understanding the GPU Side-Channel Threat
 

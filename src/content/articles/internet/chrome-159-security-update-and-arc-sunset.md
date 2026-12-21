@@ -17,10 +17,15 @@ articleType: "news"
 coverImage: "/images/articles/chrome-159-security-update-and-arc-sunset.webp"
 thumbnail: "/images/articles/thumbnails/chrome-159-security-update-and-arc-sunset.webp"
 coverImageAlt: "Flowing cyan light waves representing web browsers and internet updates"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by Firmbee via Pixabay"
 ---
 
 Web browsers do more heavy lifting than almost any other app on your device, which makes December 2026's security updates, platform transitions, and privacy debates worth paying attention to.
+
+
+![Big Browser Shifts: Chrome 159 Security Fixes and the Arc Desktop Transition reference image](/images/articles/body/chrome-159-security-update-and-arc-sunset-ref.webp)
+*Photo by geralt via Pixabay*
+
 
 ## Chrome 159 Ships a Major Security Patch
 

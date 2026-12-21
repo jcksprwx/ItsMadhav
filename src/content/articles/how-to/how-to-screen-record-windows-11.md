@@ -17,7 +17,7 @@ articleType: "tutorial"
 coverImage: "/images/articles/how-to-screen-record-windows-11.webp"
 thumbnail: "/images/articles/thumbnails/how-to-screen-record-windows-11.webp"
 coverImageAlt: "A modern laptop displaying screen recording controls on Windows 11"
-coverImageCaption: "Photo: National Aeronautics and Space Administration. Lyn (Public domain via Wikimedia Commons)"
+coverImageCaption: "Photo by StockSnap via Pixabay"
 ---
 
 Whether you are putting together a software tutorial, recording a quick bug report for your IT team, or capturing a memorable video call, knowing how to record your screen on Windows 11 is an essential skill. Fortunately, Microsoft has built robust screen capture features directly into the operating system, eliminating the old requirement of immediately downloading sketchy third-party software just to grab a video.
@@ -25,8 +25,13 @@ Whether you are putting together a software tutorial, recording a quick bug repo
 In this guide, we will walk through the best native methods for capturing your Windows 11 screen, along with trusted free third-party apps when you need advanced editing, custom frame rates, or audio mixing.
 
 
-![A modern laptop displaying screen recording controls on Windows 11](/images/articles/body/how-to-screen-record-windows-11-ref.webp)
-*Windows 11 offers multiple native options and free utility apps to capture your desktop activity clearly.*
+
+
+
+
+![How to Screen Record on Windows 11: Built-In Tools and Best Free Apps reference image](/images/articles/body/how-to-screen-record-windows-11-ref.webp)
+*Photo by USA-Reiseblogger via Pixabay*
+
 
 ## Method 1: Using the Built-In Snipping Tool (Best for General Use)
 

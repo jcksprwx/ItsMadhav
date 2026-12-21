@@ -17,12 +17,17 @@ articleType: "guide"
 coverImage: "/images/articles/how-modern-os-updates-work.webp"
 thumbnail: "/images/articles/thumbnails/how-modern-os-updates-work.webp"
 coverImageAlt: "Minimalist metallic laptop on a dark desk displaying a glowing blue security shield and update ring"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by JoshuaWoroniecki via Pixabay"
 ---
 
 Keeping a phone, laptop, or desktop up to date is one of the highest-impact steps you can take for reliability and security. Yet software updates often feel confusing because manufacturers bundle feature changes, bug fixes, and security patches together.
 
 This guide breaks down how modern operating system updates work, why updates arrive in waves, and how to read a release cycle without getting lost in jargon.
+
+
+![How Modern Operating Systems Handle Security Updates and Patching reference image](/images/articles/body/how-modern-os-updates-work-ref.webp)
+*Photo by olkbp via Pixabay*
+
 
 ## The Three Types of Software Updates
 

@@ -16,12 +16,17 @@ articleType: "guide"
 coverImage: "/images/articles/understanding-large-language-models.webp"
 thumbnail: "/images/articles/thumbnails/understanding-large-language-models.webp"
 coverImageAlt: "Ordered translucent glass blocks connected by glowing indigo-blue optical filaments representing language model tokens"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by BrianPenny via Pixabay"
 ---
 
 Large language models (LLMs) are now built into search engines, code editors, writing apps, and operating systems. Despite how fluent their answers sound, they work very differently from human reasoning or traditional databases.
 
 Understanding the basic mechanics helps you get far better results—and avoid trusting outputs that look confident but are wrong.
+
+
+![Understanding Large Language Models Without the Hype reference image](/images/articles/body/understanding-large-language-models-ref.webp)
+*Photo by Pexels via Pixabay*
+
 
 ## Tokens, Not Words
 

@@ -17,10 +17,15 @@ articleType: "news"
 coverImage: "/images/articles/agentic-ai-persistent-workflows-and-security.webp"
 thumbnail: "/images/articles/thumbnails/agentic-ai-persistent-workflows-and-security.webp"
 coverImageAlt: "Connected glowing indigo nodes representing persistent AI agent networks"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by geralt via Pixabay"
 ---
 
 Artificial intelligence development in December 2026 is focused on **persistence and autonomy**. Instead of responding to one prompt at a time, newer models and developer APIs are built to plan, execute, and monitor multi-step tasks across much longer timeframes.
+
+
+![Agentic AI Goes Persistent: Longer Workflows Bring New Security Challenges reference image](/images/articles/body/agentic-ai-persistent-workflows-and-security-ref.webp)
+*Photo by anaterate via Pixabay*
+
 
 ## Longer-Running Models and Computer Use
 

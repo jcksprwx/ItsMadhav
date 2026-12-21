@@ -16,10 +16,15 @@ articleType: "guide"
 coverImage: "/images/articles/laptop-display-panel-buying-guide.webp"
 thumbnail: "/images/articles/thumbnails/laptop-display-panel-buying-guide.webp"
 coverImageAlt: "Close-up studio photo of a thin-bezel laptop screen displaying deep blacks, electric violet, and cyan gradients"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by bossytutu via Pixabay"
 ---
 
 When comparing laptops, marketing spec sheets often highlight huge numbers that do not tell the whole story. A sharp, comfortable display depends on the balance between panel type, brightness, aspect ratio, and battery trade-offs.
+
+
+![How to Choose a Laptop Display: IPS, OLED, Refresh Rate, and Resolution Explained reference image](/images/articles/body/laptop-display-panel-buying-guide-ref.webp)
+*Photo by Firmbee via Pixabay*
+
 
 ## IPS vs. OLED Panels
 

@@ -17,10 +17,15 @@ articleType: "news"
 coverImage: "/images/articles/windows-11-legacy-bios-phaseout-and-december-fixes.webp"
 thumbnail: "/images/articles/thumbnails/windows-11-legacy-bios-phaseout-and-december-fixes.webp"
 coverImageAlt: "Minimalist sky-blue geometric window panes representing Windows 11 system updates"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by StartupStockPhotos via Pixabay"
 ---
 
 December 2026 has been a busy patching month for **Windows 11**, combining urgent security fixes, a fast follow-up patch for Bluetooth calling, and an important firmware milestone for Insider testers.
+
+
+![Windows 11 December 2026 Updates: Out-of-Band Fixes and the Shift Away From Legacy BIOS reference image](/images/articles/body/windows-11-legacy-bios-phaseout-and-december-fixes-ref.webp)
+*Photo by Firmbee via Pixabay*
+
 
 ## December Security Patches and the Bluetooth Fix
 

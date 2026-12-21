@@ -17,12 +17,17 @@ articleType: "tutorial"
 coverImage: "/images/articles/how-to-run-background-ai-workflows-safely.webp"
 thumbnail: "/images/articles/thumbnails/how-to-run-background-ai-workflows-safely.webp"
 coverImageAlt: "Ascending amber workflow blocks representing safe step-by-step AI automation"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by Pexels via Pixabay"
 ---
 
 Background AI assistants and workflow automations save hours when they summarize incoming notes, organize tasks, or draft morning briefings. The catch is that giving an automated workflow broad access to your accounts creates real risk if something misfires.
 
 Follow this practical checklist before turning on any recurring AI workflow.
+
+
+![How to Set Up Automated AI Workflows Safely Without Exposing Your Accounts reference image](/images/articles/body/how-to-run-background-ai-workflows-safely-ref.webp)
+*Photo by StockSnap via Pixabay*
+
 
 ## Step 1: Start With Read-Only Permissions
 

@@ -16,10 +16,15 @@ articleType: "guide"
 coverImage: "/images/articles/spotting-phishing-and-fake-updates.webp"
 thumbnail: "/images/articles/thumbnails/spotting-phishing-and-fake-updates.webp"
 coverImageAlt: "Translucent dark glass envelope illuminated by a subtle crimson-and-blue optical scanner beam representing phishing detection"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by TheDigitalArtist via Pixabay"
 ---
 
 Most everyday account compromises do not start with Hollywood-style hacking—they start with a rushed click on a convincing message. Learning a few repeatable checks neutralizes the vast majority of phishing attempts.
+
+
+![Spotting Phishing Emails, Fake Updates, and Account Takeover Tricks reference image](/images/articles/body/spotting-phishing-and-fake-updates-ref.webp)
+*Photo by cliff1126 via Pixabay*
+
 
 ## Common Warning Signs
 

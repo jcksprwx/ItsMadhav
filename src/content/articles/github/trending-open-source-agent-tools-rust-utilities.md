@@ -17,10 +17,15 @@ articleType: "guide"
 coverImage: "/images/articles/trending-open-source-agent-tools-rust-utilities.webp"
 thumbnail: "/images/articles/thumbnails/trending-open-source-agent-tools-rust-utilities.webp"
 coverImageAlt: "Minimalist branching silver Git commit lines representing open source repository activity"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by lawrence_monk via Pixabay"
 ---
 
 Browse trending GitHub repositories in December 2026 and two clear patterns jump out immediately: developers are building **guardrails and orchestration around AI agents**, and **Rust** continues powering ultra-fast desktop utilities.
+
+
+![Open Source Momentum: Multi-Agent Runners, Rust Desktop Tools, and Code-to-Video Engines reference image](/images/articles/body/trending-open-source-agent-tools-rust-utilities-ref.webp)
+*Photo by This_is_Engineering via Pixabay*
+
 
 ## Key Open-Source Themes This Month
 

@@ -16,12 +16,17 @@ articleType: "tutorial"
 coverImage: "/images/articles/keep-windows-11-fast-and-stable.webp"
 thumbnail: "/images/articles/thumbnails/keep-windows-11-fast-and-stable.webp"
 coverImageAlt: "Clean minimalist desktop workspace with a widescreen monitor displaying calm sky-blue abstract geometry"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Photo by StockSnap via Pixabay"
 ---
 
 Most Windows 11 slowdowns do not require registry hacks or aggressive "debloater" scripts. Over time, background startup apps, full drives, and pending updates account for the majority of sluggish behavior.
 
 These safe, built-in steps keep a PC responsive without breaking Windows Update or core services.
+
+
+![How to Keep Windows 11 Fast, Clean, and Stable Over Time reference image](/images/articles/body/keep-windows-11-fast-and-stable-ref.webp)
+*Photo by Riekus via Pixabay*
+
 
 ## Trim Unnecessary Startup Apps
 
