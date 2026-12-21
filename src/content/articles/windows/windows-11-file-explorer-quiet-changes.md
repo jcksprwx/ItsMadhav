@@ -1,6 +1,6 @@
 ---
 title: "Windows 11 File Explorer Quietly Picked Up Useful Shortcuts, Including a Middle-Click Tab Trick"
-description: "A quick rundown of low-profile File Explorer improvements spotted by Windows Latest—from middle-clicking the address bar to cleaner file sizes and faster ISO mounting."
+description: "A quick rundown of low-profile Windows 11 File Explorer improvements—from middle-clicking the address bar to cleaner file sizes and faster ISO mounting."
 category: "Windows"
 tags:
   - Windows 11
@@ -20,7 +20,7 @@ coverImageAlt: "A wireless notebook mouse made by Microsoft, highlighting the mi
 coverImageCaption: "Photo: Evan-Amos (Public Domain via Wikimedia Commons), cropped for ItsMadhav"
 ---
 
-Not every Windows 11 improvement arrives with a headline announcement. According to a December 2026 roundup by [Windows Latest](https://www.windowslatest.com/2026/12/21/windows-11s-file-explorer-quietly-changed-in-15-ways-this-year-and-the-best-one-is-a-middle-click-trick-i-found-by-accident/), Microsoft has quietly rolled out a handful of practical quality-of-life tweaks to File Explorer that are easy to miss unless you stumble across them.
+Not every Windows 11 improvement arrives with a headline announcement. Over the course of 2026, Microsoft has quietly rolled out a handful of practical quality-of-life tweaks to File Explorer that are easy to miss unless you stumble across them.
 
 Here are the most useful changes highlighted in the report—and how to try them on your PC right now.
 
@@ -40,7 +40,7 @@ File Explorer's size formatting has shifted toward cleaner units for larger file
 
 ## 4. Restored Preview Pane Support for Downloaded Files
 
-Earlier security restrictions prevented many files downloaded from the internet—such as PDFs—from rendering in the File Explorer **Preview pane** until you manually unblocked them in file properties. As reported by Windows Latest, Microsoft rolled out fixes restoring automatic previews for supported non-HTML documents while keeping potentially risky HTML files blocked.
+Earlier security restrictions prevented many files downloaded from the internet—such as PDFs—from rendering in the File Explorer **Preview pane** until you manually unblocked them in file properties. Microsoft has since rolled out fixes restoring automatic previews for supported non-HTML documents while keeping potentially risky HTML files blocked.
 
 ## 5. Faster Disk Image (`.ISO`) Mounting
 
@@ -56,4 +56,4 @@ Mounting `.ISO` files directly from File Explorer's toolbar or context menu has 
 | Restored Preview pane for PDFs | Previews downloaded docs without extra unblocking steps |
 | Faster `.ISO` mounting | Quicker access to local disk images |
 
-> **Source note:** This summary highlights changes reported by [Windows Latest](https://www.windowslatest.com/2026/12/21/windows-11s-file-explorer-quietly-changed-in-15-ways-this-year-and-the-best-one-is-a-middle-click-trick-i-found-by-accident/) on December 21, 2026. Availability can vary depending on your Windows 11 build and staged rollout status. Check **Settings → Windows Update** if a shortcut does not appear on your PC yet.
+> **Note:** Availability of these File Explorer tweaks can vary depending on your Windows 11 build and staged rollout status. Check **Settings → Windows Update** if a shortcut does not appear on your PC yet.
