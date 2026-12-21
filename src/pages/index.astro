@@ -16,9 +16,9 @@ import { siteConfig } from '@/lib/site';
 
 const allArticles = await getAllPublishedArticles();
 const breakingArticle = getBreakingArticle(allArticles);
-const featured = getFeaturedArticles(allArticles, 4);
+const featured = getFeaturedArticles(allArticles, 5);
 const leadArticle = featured[0];
-const supportingArticles = featured.slice(1, 4);
+const supportingArticles = featured.slice(1, 5);
 const trending = getTrendingArticles(allArticles, 5);
 const latestArticles = allArticles.slice(0, 6);
 
@@ -91,7 +91,7 @@ const tickerArticles = allArticles.slice(0, 12);
                 <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
               </a>
             </div>
-            <div class="flex flex-1 flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3.5">
               {supportingArticles.map((story) => (
                 <FeaturedArticle article={story} primary={false} />
               ))}
