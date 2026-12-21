@@ -85,13 +85,13 @@ export interface AuthorProfile {
 export const AUTHORS: Record<string, AuthorProfile> = {
   Madhav: {
     name: 'Madhav',
-    role: 'Founder, Author & Site Manager',
+    role: 'Author',
     bio: 'Madhav writes, fact-checks, publishes articles, and manages ItsMadhav—covering Android, Windows, AI, software workflows, cybersecurity, web engineering, and open-source tools.',
     url: '/about',
   },
   'ItsMadhav Editorial Team': {
     name: 'Madhav',
-    role: 'Founder, Author & Site Manager',
+    role: 'Author',
     bio: 'Madhav writes, fact-checks, publishes articles, and manages ItsMadhav—covering Android, Windows, AI, software workflows, cybersecurity, web engineering, and open-source tools.',
     url: '/about',
   },
