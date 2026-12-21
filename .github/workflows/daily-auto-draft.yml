@@ -1,4 +1,4 @@
-name: Daily Auto-Draft (12 Categories PR)
+name: Daily Auto-Publish (12 Categories)
 
 on:
   schedule:
@@ -14,11 +14,10 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
-  draft-and-open-pr:
-    name: Generate 12 Daily Drafts & Open PR
+  publish-daily-articles:
+    name: Generate & Publish 12 Daily Articles
     runs-on: ubuntu-latest
 
     steps:
@@ -37,7 +36,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate daily articles and WebP images via Gemini
+      - name: Generate daily articles and distinct WebP images
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
@@ -58,25 +57,16 @@ jobs:
           npm run build
           npm test
 
-      - name: Commit draft branch and open Pull Request for review
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit and push directly to main
         run: |
           DATE=$(date -u +%Y-%m-%d)
-          BRANCH="daily-drafts/${DATE}"
-          git config user.name "ItsMadhav Auto-Draft Bot"
+          git config user.name "ItsMadhav Auto-Publish Bot"
           git config user.email "bot@itsmadhav.in"
-          git checkout -B "$BRANCH"
           git add src/content/articles public/images/articles
           if git diff --cached --quiet; then
-            echo "No new articles to commit."
+            echo "No new articles or updates to publish today."
             exit 0
           fi
-          git commit -m "Daily drafts (${DATE}): 12 category articles for review"
-          git push -f origin "$BRANCH"
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "Daily Drafts (${DATE}) — Review & Merge to Publish" \
-            --body "Automated daily draft batch generated with Gemini API across categories (1 article per category). All validation, type checks, production build, Pagefind index, and tests passed. Review the articles and images below, then click **Merge pull request** to publish live via Cloudflare Pages." \
-            || echo "PR already exists for $BRANCH"
+          git commit -m "Auto-publish daily articles (${DATE})"
+          git pull --rebase origin main
+          git push origin main

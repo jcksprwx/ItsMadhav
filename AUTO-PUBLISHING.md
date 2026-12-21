@@ -1,8 +1,6 @@
-# Automated Daily Drafts (GitHub Actions + Gemini API)
+# Automated Daily Publishing (GitHub Actions + Gemini API)
 
-ItsMadhav includes an optional **Pull Request–based** automation workflow that generates **12 detailed articles per day (1 per category)** using the **Gemini API**, pairs each post with **non-copyrighted WebP cover, thumbnail, and in-body reference images**, validates the build, and opens a **Pull Request for Madhav to review and merge**.
-
-> Nothing publishes directly to `main` without your approval. Merge the PR to publish live on Cloudflare Pages.
+ItsMadhav includes an automated workflow that generates or updates up to **12 detailed articles per day (1 per category)** using the **Gemini API**, pairs each new post with **two separate non-copyrighted WebP photos** (cover/thumbnail + different in-body reference photo), validates the build, and **commits & pushes directly to `main`** so Cloudflare Pages deploys automatically.
 
 ## 1. Add GitHub Secrets
 
@@ -14,37 +12,29 @@ Go to your GitHub repo → **Settings → Secrets and variables → Actions → 
 - **`PEXELS_API_KEY`** *(optional)* — API key from Pexels (currently paused for new keys). If none of these keys are set, the script automatically uses **Openverse** + **Wikimedia Commons** (Public Domain / CC-BY) with a branded Sharp SVG→WebP fallback.
 - **`GEMINI_MODEL`** *(optional)* — Defaults to `gemini-3.5-flash-lite`.
 
-## 2. Enable Pull Request Creation Permission
+## 2. Enable Write Permission
 
 Go to **Settings → Actions → General → Workflow permissions**:
 - Select **Read and write permissions**
-- Check **Allow GitHub Actions to create and approve pull requests**
 - Click **Save**
 
 ## 3. Schedule & Manual Runs
 
 - **Automatic schedule:** Daily at `03:30 UTC` (**09:00 AM IST**).
-- **Manual run:** Go to the **Actions** tab → **Daily Auto-Draft (12 Categories PR)** → **Run workflow**. You can leave `category` blank for all 12 categories, or pass a single slug like `android` or `windows`.
+- **Manual run:** Go to the **Actions** tab → **Daily Auto-Publish (12 Categories)** → **Run workflow**. Leave `category` blank for all 12 categories, or pass a single slug like `android` or `windows`.
 
-## 4. Test Locally (Dry Run)
+## 4. Duplicate Prevention & Updates
 
-Check RSS fetching without calling Gemini or writing files:
+- Existing published articles are checked before writing each post.
+- **Create:** Only genuinely new topics (also verified against existing slugs and title similarity).
+- **Update:** If a trending topic adds meaningful new information to an existing post, the existing file is updated **in place** (`updatedAt` refreshed, URL slug & images preserved).
+- **Skip:** Already covered with no significant new data.
 
-```bash
-node scripts/auto-draft-daily.mjs --dry-run
-```
+## 5. Distinct Non-Copyrighted Images
 
-Or test one category locally with your key:
+Every new post fetches **two different photos** (deduplicated across the entire run):
+- Cover (`1200×675` WebP): `public/images/articles/<slug>.webp`
+- Thumbnail (`640×360` WebP): `public/images/articles/thumbnails/<slug>.webp`
+- Separate in-body reference photo (`1000×562` WebP): `public/images/articles/body/<slug>-ref.webp`
 
-```bash
-GEMINI_API_KEY=your_key_here node scripts/auto-draft-daily.mjs --category windows
-```
-
-## Image Licensing Safety
-
-- Only uses **Pexels** (when `PEXELS_API_KEY` is set), **Wikimedia Commons** (strictly filtered to Public Domain / CC0 / CC-BY), or original Sharp-generated SVG→WebP covers.
-- **Never** pulls images from Pinterest or unlicensed websites.
-- Automatically generates all 3 sizes:
-  - Cover: `public/images/articles/<slug>.webp` (`1200×675`)
-  - Thumbnail: `public/images/articles/thumbnails/<slug>.webp` (`640×360`)
-  - In-body reference image: `public/images/articles/body/<slug>-ref.webp` (`1000×562`)
+**Never** pulls images from Pinterest or unlicensed websites.
