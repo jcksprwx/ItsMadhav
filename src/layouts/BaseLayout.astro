@@ -24,6 +24,7 @@ interface Props {
   noindex?: boolean;
   jsonLd?: Array<Record<string, unknown>>;
   breakingArticle?: EnrichedArticle;
+  breakingArticles?: EnrichedArticle[];
   showBreaking?: boolean;
 }
 
@@ -39,6 +40,7 @@ const {
   noindex = false,
   jsonLd = [],
   breakingArticle,
+  breakingArticles = [],
   showBreaking = false,
 } = Astro.props;
 
@@ -140,8 +142,8 @@ const baseSchemas: Array<Record<string, unknown>> = [
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    {showBreaking && siteConfig.showBreakingStrip && breakingArticle && (
-      <BreakingStrip article={breakingArticle} />
+    {showBreaking && siteConfig.showBreakingStrip && (breakingArticles.length > 0 || breakingArticle) && (
+      <BreakingStrip articles={breakingArticles} article={breakingArticle} />
     )}
     <Header />
     <main id="main-content" tabindex="-1">

@@ -3,41 +3,80 @@ import type { EnrichedArticle } from '@/lib/content';
 import { getArticleUrl } from '@/lib/articles';
 
 interface Props {
+  articles?: EnrichedArticle[];
   article?: EnrichedArticle;
 }
 
-const { article } = Astro.props;
+const { articles = [], article } = Astro.props;
+const items = articles.length > 0 ? articles.slice(0, 12) : article ? [article] : [];
 ---
 
 {
-  article && (
+  items.length > 0 && (
     <div
       id="breaking-strip"
-      data-breaking-slug={article.slug}
       class="border-b border-[var(--color-border)] bg-[var(--color-accent-soft)]"
       role="region"
-      aria-label="Featured story"
+      aria-label="Latest headlines"
     >
       <div class="container-editorial flex items-center justify-between gap-3 py-2 text-xs sm:text-sm">
-        <div class="flex min-w-0 items-center gap-2.5">
+        <div class="flex min-w-0 flex-1 items-center gap-2.5">
           <span class="shrink-0 rounded-full bg-[var(--color-accent-bright)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             New
           </span>
-          <a
-            href={getArticleUrl(article.slug)}
-            class="truncate font-medium text-[var(--color-text-strong)] transition-colors hover:text-[var(--color-accent)]"
-          >
-            {article.title}
-          </a>
+
+          <div class="relative min-w-0 flex-1 overflow-hidden h-5 flex items-center" id="breaking-ticker-viewport">
+            {items.map((item, idx) => (
+              <a
+                href={getArticleUrl(item.slug)}
+                data-ticker-item
+                data-index={idx}
+                aria-hidden={idx === 0 ? 'false' : 'true'}
+                tabindex={idx === 0 ? 0 : -1}
+                class:list={[
+                  'absolute inset-x-0 truncate font-medium text-[var(--color-text-strong)] transition-all duration-500 hover:text-[var(--color-accent)]',
+                  idx === 0 ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-2 pointer-events-none',
+                ]}
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
         </div>
-        <button
-          type="button"
-          id="dismiss-breaking"
-          aria-label="Dismiss announcement"
-          class="shrink-0 rounded-md px-1.5 py-0.5 text-xs text-[var(--color-text-muted)] hover:bg-black/5 hover:text-[var(--color-text)] cursor-pointer"
-        >
-          ✕
-        </button>
+
+        <div class="flex shrink-0 items-center gap-1.5">
+          {items.length > 1 && (
+            <div class="hidden items-center gap-1 sm:flex">
+              <span id="ticker-counter" class="mr-1 font-mono text-[10px] text-[var(--color-text-muted)]">
+                1/{items.length}
+              </span>
+              <button
+                type="button"
+                id="ticker-prev"
+                aria-label="Previous latest post"
+                class="inline-flex h-5 w-5 items-center justify-center rounded text-xs text-[var(--color-text-muted)] hover:bg-black/5 hover:text-[var(--color-text-strong)] cursor-pointer"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                id="ticker-next"
+                aria-label="Next latest post"
+                class="inline-flex h-5 w-5 items-center justify-center rounded text-xs text-[var(--color-text-muted)] hover:bg-black/5 hover:text-[var(--color-text-strong)] cursor-pointer"
+              >
+                ›
+              </button>
+            </div>
+          )}
+          <button
+            type="button"
+            id="dismiss-breaking"
+            aria-label="Dismiss announcement bar"
+            class="rounded-md px-1.5 py-0.5 text-xs text-[var(--color-text-muted)] hover:bg-black/5 hover:text-[var(--color-text-strong)] cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
       </div>
     </div>
   )
@@ -46,22 +85,66 @@ const { article } = Astro.props;
 <script>
   const strip = document.getElementById('breaking-strip');
   const dismiss = document.getElementById('dismiss-breaking');
+  const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-ticker-item]'));
+  const counter = document.getElementById('ticker-counter');
+  const prevBtn = document.getElementById('ticker-prev');
+  const nextBtn = document.getElementById('ticker-next');
+
   if (strip) {
-    const slug = strip.getAttribute('data-breaking-slug') || '';
     try {
-      if (sessionStorage.getItem(`dismiss-breaking-${slug}`) === '1') {
+      if (sessionStorage.getItem('dismiss-breaking-loop') === '1') {
         strip.classList.add('hidden');
       }
     } catch {
       // Ignore storage errors
     }
+
     dismiss?.addEventListener('click', () => {
       strip.classList.add('hidden');
       try {
-        sessionStorage.setItem(`dismiss-breaking-${slug}`, '1');
+        sessionStorage.setItem('dismiss-breaking-loop', '1');
       } catch {
         // Ignore
       }
     });
+
+    if (items.length > 1) {
+      let current = 0;
+      let paused = false;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const showIndex = (nextIdx: number) => {
+        const target = (nextIdx + items.length) % items.length;
+        items.forEach((el, idx) => {
+          const active = idx === target;
+          el.classList.toggle('opacity-100', active);
+          el.classList.toggle('translate-y-0', active);
+          el.classList.toggle('pointer-events-auto', active);
+          el.classList.toggle('opacity-0', !active);
+          el.classList.toggle('translate-y-2', !active);
+          el.classList.toggle('pointer-events-none', !active);
+          el.setAttribute('aria-hidden', String(!active));
+          el.tabIndex = active ? 0 : -1;
+        });
+        current = target;
+        if (counter) counter.textContent = `${current + 1}/${items.length}`;
+      };
+
+      prevBtn?.addEventListener('click', () => showIndex(current - 1));
+      nextBtn?.addEventListener('click', () => showIndex(current + 1));
+
+      strip.addEventListener('mouseenter', () => { paused = true; });
+      strip.addEventListener('mouseleave', () => { paused = false; });
+      strip.addEventListener('focusin', () => { paused = true; });
+      strip.addEventListener('focusout', () => { paused = false; });
+
+      if (!reducedMotion) {
+        setInterval(() => {
+          if (!paused && !strip.classList.contains('hidden')) {
+            showIndex(current + 1);
+          }
+        }, 4500);
+      }
+    }
   }
 </script>

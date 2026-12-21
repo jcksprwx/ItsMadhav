@@ -33,12 +33,14 @@ for (const article of allArticles) {
   existing.push(article);
   articlesByCategory.set(slug, existing);
 }
+const tickerArticles = allArticles.slice(0, 12);
 ---
 
 <BaseLayout
   title={`${siteConfig.name} — ${siteConfig.tagline}`}
   description={siteConfig.description}
   breakingArticle={breakingArticle}
+  breakingArticles={tickerArticles}
   showBreaking={true}
 >
   <div class="container-editorial py-8 sm:py-12">
