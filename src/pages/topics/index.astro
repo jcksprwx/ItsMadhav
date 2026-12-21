@@ -13,14 +13,14 @@ const pageArticles = allArticles.slice(0, perPage);
 const jsonLd = [
   buildBreadcrumbJsonLd([
     { name: 'Home', url: '/' },
-    { name: 'Latest News & Articles', url: '/news' },
+    { name: 'All Topics & Articles', url: '/topics' },
   ]),
 ];
 ---
 
 <BaseLayout
-  title="Latest News & Articles — ItsMadhav"
-  description="Browse the latest published technology articles, guides, explainers, and tutorials on ItsMadhav."
+  title="All Topics & Articles — ItsMadhav"
+  description="Browse all published technology articles, guides, explainers, and tutorials on ItsMadhav."
   jsonLd={jsonLd}
 >
   <div class="container-editorial py-10 sm:py-14">
@@ -28,7 +28,7 @@ const jsonLd = [
       <p class="section-kicker">Archive</p>
       <div class="mt-2 flex flex-wrap items-baseline justify-between gap-3">
         <h1 class="font-display text-[clamp(2rem,1.6rem+1.8vw,3rem)] font-medium tracking-[-0.03em]">
-          Latest News &amp; Articles
+          All Topics &amp; Articles
         </h1>
         <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)]">
           {allArticles.length} published
@@ -51,7 +51,7 @@ const jsonLd = [
           Page 1 of {totalPages}
         </span>
         <a
-          href="/news/2"
+          href="/topics/2"
           class="rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] px-4 py-2 text-sm font-semibold text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
         >
           Next →

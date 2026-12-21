@@ -31,19 +31,19 @@ interface Props {
 }
 
 const { pageNumber, totalPages, articles } = Astro.props;
-const prevUrl = pageNumber === 2 ? '/news' : `/news/${pageNumber - 1}`;
-const nextUrl = pageNumber < totalPages ? `/news/${pageNumber + 1}` : null;
+const prevUrl = pageNumber === 2 ? '/topics' : `/topics/${pageNumber - 1}`;
+const nextUrl = pageNumber < totalPages ? `/topics/${pageNumber + 1}` : null;
 ---
 
 <BaseLayout
-  title={`Latest Articles — Page ${pageNumber}`}
+  title={`All Topics — Page ${pageNumber}`}
   description={`Archive page ${pageNumber} of technology articles and guides on ItsMadhav.`}
 >
   <div class="container-editorial py-10 sm:py-14">
     <header class="border-b border-[var(--color-border)] pb-8">
       <p class="section-kicker">Archive · Page {pageNumber}</p>
       <h1 class="mt-2 font-display text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
-        Latest News &amp; Articles
+        All Topics &amp; Articles
       </h1>
     </header>
 

@@ -10,4 +10,6 @@
 /corrections /corrections-policy 301
 /rss /rss.xml 301
 /feed /rss.xml 301
+/news /topics 301
+/news/* /topics/:splat 301
 /sitemap-index.xml /sitemap.xml 301

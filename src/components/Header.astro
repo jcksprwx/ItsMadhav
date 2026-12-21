@@ -6,7 +6,7 @@ import SearchModal from './SearchModal';
 const currentPath = Astro.url.pathname;
 const primaryCategories = [
   { label: 'Home', href: '/' },
-  { label: 'News', href: '/news' },
+  { label: 'Topics', href: '/topics' },
   { label: 'Android', href: '/category/android' },
   { label: 'Windows', href: '/category/windows' },
   { label: 'AI', href: '/category/ai' },
@@ -171,7 +171,7 @@ function isActive(href: string): boolean {
     <nav class="flex-1 overflow-y-auto px-4 py-4" aria-label="Mobile menu links">
       <div class="space-y-1">
         <a href="/" class="block rounded-lg px-3 py-2 text-sm font-semibold text-[var(--color-text-strong)] hover:bg-[var(--color-bg-subtle)]">Home</a>
-        <a href="/news" class="block rounded-lg px-3 py-2 text-sm font-semibold text-[var(--color-text-strong)] hover:bg-[var(--color-bg-subtle)]">Latest News</a>
+        <a href="/topics" class="block rounded-lg px-3 py-2 text-sm font-semibold text-[var(--color-text-strong)] hover:bg-[var(--color-bg-subtle)]">All Topics</a>
         <a href="/search" class="block rounded-lg px-3 py-2 text-sm font-semibold text-[var(--color-text-strong)] hover:bg-[var(--color-bg-subtle)]">Search</a>
       </div>
 

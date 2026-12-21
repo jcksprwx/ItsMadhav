@@ -54,7 +54,7 @@ const tickerArticles = allArticles.slice(0, 12);
         <div class="flex flex-col gap-4 lg:col-span-5">
           <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
             <h2 class="section-kicker text-[var(--color-text-strong)]">Editor's Picks</h2>
-            <a href="/news" class="text-xs font-semibold text-[var(--color-accent)] hover:underline">
+            <a href="/topics" class="text-xs font-semibold text-[var(--color-accent)] hover:underline">
               View all →
             </a>
           </div>
@@ -79,7 +79,7 @@ const tickerArticles = allArticles.slice(0, 12);
               Latest Articles
             </h2>
           </div>
-          <a href="/news" class="text-sm font-semibold text-[var(--color-accent)] hover:underline">
+          <a href="/topics" class="text-sm font-semibold text-[var(--color-accent)] hover:underline">
             Browse all ({allArticles.length}) →
           </a>
         </div>
@@ -92,7 +92,7 @@ const tickerArticles = allArticles.slice(0, 12);
 
         {allArticles.length > 6 && (
           <div class="mt-8">
-            <a href="/news" class="btn-outline">
+            <a href="/topics" class="btn-outline">
               View more articles →
             </a>
           </div>

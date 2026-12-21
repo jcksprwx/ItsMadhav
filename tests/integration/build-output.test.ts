@@ -10,12 +10,14 @@ describe.skipIf(!hasDist)('production build output verification', () => {
   it('generates homepage, feeds, sitemap, search, and security config files', () => {
     const requiredFiles = [
       'index.html',
-      'news/index.html',
+      'topics/index.html',
       'search/index.html',
       'category/index.html',
       'rss.xml',
       'atom.xml',
       'sitemap.xml',
+      'sitemap-pages.xml',
+      'sitemap-posts-2026-12.xml',
       'robots.txt',
       '_headers',
       '_redirects',
@@ -58,14 +60,18 @@ describe.skipIf(!hasDist)('production build output verification', () => {
 
     const rss = fs.readFileSync(path.join(DIST_DIR, 'rss.xml'), 'utf8');
     const atom = fs.readFileSync(path.join(DIST_DIR, 'atom.xml'), 'utf8');
-    const sitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+    const sitemapIndex = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+    const decPostsSitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap-posts-2026-12.xml'), 'utf8');
     expect(rss).not.toContain('draft-example-android-update');
     expect(rss).not.toContain('future-scheduled-editorial-note');
     expect(atom).not.toContain('draft-example-android-update');
     expect(atom).not.toContain('future-scheduled-editorial-note');
-    expect(sitemap).not.toContain('draft-example-android-update');
-    expect(sitemap).not.toContain('future-scheduled-editorial-note');
-    expect(sitemap).toContain('https://itsmadhav.in/articles/how-modern-os-updates-work');
+    expect(sitemapIndex).toContain('https://itsmadhav.in/sitemap-pages.xml');
+    expect(sitemapIndex).toContain('https://itsmadhav.in/sitemap-posts-2026-12.xml');
+    expect(sitemapIndex).not.toContain('2099-01');
+    expect(decPostsSitemap).not.toContain('draft-example-android-update');
+    expect(decPostsSitemap).not.toContain('future-scheduled-editorial-note');
+    expect(decPostsSitemap).toContain('https://itsmadhav.in/articles/how-modern-os-updates-work');
   });
 
   it('includes valid SEO tags and JSON-LD on homepage and article pages', () => {
