@@ -270,7 +270,6 @@ async function fetchTrendingHeadlines(feedUrl) {
 }
 
 async function generateArticleWithGemini(category, headlines, existingInCategory, allExistingTitles) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
   const today = new Date().toISOString().split('T')[0];
 
   const existingSummary = existingInCategory
@@ -317,27 +316,81 @@ Return STRICT JSON matching this exact shape:
   "markdownBody": "Full Markdown body"
 }`;
 
-  let res;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.55,
-          responseMimeType: 'application/json',
-        },
-      }),
-      signal: AbortSignal.timeout(90000),
-    });
-    if (res.ok || (res.status !== 503 && res.status !== 429) || attempt === 2) break;
-    await new Promise((r) => setTimeout(r, 3500));
+  const fallbackModels = [
+    GEMINI_MODEL,
+    'gemini-3.5-flash',
+    'gemini-3-flash-preview',
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash',
+  ].filter((m, i, arr) => m && arr.indexOf(m) === i);
+
+  let res = null;
+  let lastErrText = '';
+  const backoffMs = [5000, 10000, 20000, 30000];
+
+  outer: for (const model of fallbackModels) {
+    const modelEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+    const maxAttempts = model === GEMINI_MODEL ? 5 : 2;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        res = await fetch(modelEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.55,
+              responseMimeType: 'application/json',
+            },
+          }),
+          signal: AbortSignal.timeout(90000),
+        });
+
+        if (res.ok) {
+          if (attempt > 1 || model !== GEMINI_MODEL) {
+            console.log(`  Gemini succeeded with model "${model}" on attempt ${attempt}.`);
+          }
+          break outer;
+        }
+
+        lastErrText = await res.text();
+        const isRetryable = res.status === 503 || res.status === 429 || res.status === 500 || res.status === 504;
+        const isMissingModel = res.status === 404;
+
+        if (isMissingModel) {
+          console.warn(`  Model "${model}" unavailable (HTTP 404); trying next fallback model...`);
+          break;
+        }
+
+        if (isRetryable && attempt < maxAttempts) {
+          const wait = backoffMs[Math.min(attempt - 1, backoffMs.length - 1)];
+          console.warn(`  Gemini HTTP ${res.status} on "${model}" (attempt ${attempt}/${maxAttempts}). Retrying in ${wait / 1000}s...`);
+          await new Promise((r) => setTimeout(r, wait));
+          continue;
+        }
+
+        if (isRetryable) {
+          console.warn(`  Model "${model}" still returning HTTP ${res.status}; trying next fallback model...`);
+          break;
+        }
+
+        // Non-retryable error (e.g., invalid key 401/403 or bad request 400)
+        throw new Error(`Gemini API HTTP ${res.status}: ${lastErrText.slice(0, 300)}`);
+      } catch (err) {
+        if (err instanceof Error && err.message.startsWith('Gemini API HTTP ')) throw err;
+        lastErrText = err instanceof Error ? err.message : String(err);
+        if (attempt < maxAttempts) {
+          const wait = backoffMs[Math.min(attempt - 1, backoffMs.length - 1)];
+          console.warn(`  Network/timeout error on "${model}" (attempt ${attempt}/${maxAttempts}): ${lastErrText}. Retrying in ${wait / 1000}s...`);
+          await new Promise((r) => setTimeout(r, wait));
+        }
+      }
+    }
   }
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API HTTP ${res.status}: ${errText.slice(0, 300)}`);
+  if (!res || !res.ok) {
+    throw new Error(`Gemini API unavailable across all fallback models: ${lastErrText.slice(0, 300)}`);
   }
 
   const data = await res.json();
