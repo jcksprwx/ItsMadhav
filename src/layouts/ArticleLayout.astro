@@ -6,7 +6,7 @@ import GiscusComments from '@/components/GiscusComments.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import type { EnrichedArticle } from '@/lib/content';
 import { formatDate, getArticleUrl, withImageVersion } from '@/lib/articles';
-import { getCategoryByName, getCategorySlug } from '@/lib/categories';
+import { CATEGORIES, getCategoryByName, getCategorySlug } from '@/lib/categories';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo';
 import { getAuthorProfile, siteConfig } from '@/lib/site';
 
@@ -90,93 +90,94 @@ const jsonLd = [
       </ol>
     </nav>
 
-    <!-- Article Header -->
-    <header class="max-w-4xl">
-      <div class="flex flex-wrap items-center gap-2.5 text-xs">
-        <a
-          href={`/category/${catSlug}`}
-          class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-soft)] px-3 py-1 font-semibold text-[var(--color-accent-text)] hover:opacity-90"
-        >
-          <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${accent};`} aria-hidden="true" />
-          {article.category}
-        </a>
-        <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-0.5 font-medium capitalize text-[var(--color-text-secondary)]">
-          {article.articleType}
-        </span>
-      </div>
-
-      <h1 class="mt-4 font-display text-[clamp(1.95rem,1.5rem+2vw,3rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[var(--color-text-strong)]">
-        {article.title}
-      </h1>
-
-      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-text-secondary)] sm:text-[1.2rem]">
-        {article.description}
-      </p>
-
-      <!-- Clean Byline Strip -->
-      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-[var(--color-border)] py-3.5 text-sm">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-invert-bg)] text-xs font-bold text-[var(--color-invert-fg)]" aria-hidden="true">
-            {author.name.charAt(0)}
-          </span>
-          <div class="leading-tight">
-            <a href={author.url} class="font-semibold text-[var(--color-text-strong)] hover:text-[var(--color-accent)]">
-              {author.name}
+    <!-- Full-Height 12-Column Editorial Grid (Eliminates Blank Right Space) -->
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Main Article Column -->
+      <div class="min-w-0 lg:col-span-8">
+        <!-- Article Header -->
+        <header class="animate-enter">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <a
+              href={`/category/${catSlug}`}
+              class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-soft)] px-3 py-1 font-semibold text-[var(--color-accent-text)] hover:opacity-90"
+            >
+              <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${accent};`} aria-hidden="true" />
+              {article.category}
             </a>
-            <p class="text-[11px] text-[var(--color-text-muted)]">{author.role}</p>
+            <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-0.5 font-medium capitalize text-[var(--color-text-secondary)]">
+              {article.articleType}
+            </span>
           </div>
-        </div>
 
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--color-text-muted)] sm:text-sm">
-          <span>
-            <time datetime={article.publishedAt.toISOString()} class="font-medium text-[var(--color-text-secondary)]">
-              {formatDate(article.publishedAt, 'long')}
-            </time>
-          </span>
-          {showUpdated && article.updatedAt && (
-            <>
-              <span aria-hidden="true">·</span>
+          <h1 class="mt-4 font-display text-[clamp(1.9rem,1.5rem+1.8vw,2.75rem)] font-extrabold leading-[1.13] tracking-[-0.03em] text-[var(--color-text-strong)]">
+            {article.title}
+          </h1>
+
+          <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-secondary)] sm:text-[1.15rem]">
+            {article.description}
+          </p>
+
+          <!-- Clean Byline Strip -->
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-[var(--color-border)] py-3.5 text-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-invert-bg)] text-xs font-bold text-[var(--color-invert-fg)]" aria-hidden="true">
+                {author.name.charAt(0)}
+              </span>
+              <div class="leading-tight">
+                <a href={author.url} class="font-semibold text-[var(--color-text-strong)] hover:text-[var(--color-accent)]">
+                  {author.name}
+                </a>
+                <p class="text-[11px] text-[var(--color-text-muted)]">{author.role}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--color-text-muted)] sm:text-sm">
               <span>
-                Updated{' '}
-                <time datetime={article.updatedAt.toISOString()} class="font-medium text-[var(--color-text-secondary)]">
-                  {formatDate(article.updatedAt, 'long')}
+                <time datetime={article.publishedAt.toISOString()} class="font-medium text-[var(--color-text-secondary)]">
+                  {formatDate(article.publishedAt, 'long')}
                 </time>
               </span>
-            </>
+              {showUpdated && article.updatedAt && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    Updated{' '}
+                    <time datetime={article.updatedAt.toISOString()} class="font-medium text-[var(--color-text-secondary)]">
+                      {formatDate(article.updatedAt, 'long')}
+                    </time>
+                  </span>
+                </>
+              )}
+              <span aria-hidden="true">·</span>
+              <span>{article.readingTimeLabel}</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Featured Cover Image -->
+        <figure class="animate-enter delay-1 mt-6">
+          <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-[var(--shadow-sm)]">
+            <img
+              src={cover}
+              alt={coverAlt}
+              width="1200"
+              height="675"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              class="aspect-[16/9] max-h-[380px] w-full object-cover"
+            />
+          </div>
+          {article.coverImageCaption && (
+            <figcaption class="mt-2.5 text-xs italic text-[var(--color-text-muted)]">
+              {article.coverImageCaption}
+            </figcaption>
           )}
-          <span aria-hidden="true">·</span>
-          <span>{article.readingTimeLabel}</span>
-        </div>
-      </div>
-    </header>
+        </figure>
 
-    <!-- Featured Cover Image -->
-    <figure class="mt-6 max-w-2xl">
-      <div class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-[var(--shadow-xs)]">
-        <img
-          src={cover}
-          alt={coverAlt}
-          width="1200"
-          height="675"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-          class="aspect-[16/9] max-h-[340px] w-full object-cover"
-        />
-      </div>
-      {article.coverImageCaption && (
-        <figcaption class="mt-2 text-xs italic text-[var(--color-text-muted)]">
-          {article.coverImageCaption}
-        </figcaption>
-      )}
-    </figure>
-
-    <!-- Main Reading Area + Sticky TOC Sidebar -->
-    <div class="mt-10 grid gap-12 lg:grid-cols-12">
-      <div class="min-w-0 lg:col-span-8">
         <!-- Mobile Collapsible TOC -->
         {headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0 && (
-          <details class="mb-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 lg:hidden" data-pagefind-ignore>
+          <details class="mt-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 lg:hidden" data-pagefind-ignore>
             <summary class="cursor-pointer font-display text-sm font-semibold text-[var(--color-text-strong)]">
               On this page
             </summary>
@@ -194,7 +195,8 @@ const jsonLd = [
           </details>
         )}
 
-        <div class="article-prose" id="article-body">
+        <!-- Article Content -->
+        <div class="article-prose mt-8" id="article-body">
           <slot />
         </div>
 
@@ -203,7 +205,7 @@ const jsonLd = [
         <!-- Tags & Share Card -->
         <div class="mt-12 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5 sm:p-6" data-pagefind-ignore>
           {article.tags.length > 0 && (
-            <div class="flex flex-wrap items-center gap-2 pb-4 border-b border-[var(--color-border)]">
+            <div class="flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-4">
               <span class="mr-1 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Topics:</span>
               {article.tags.map((tag) => (
                 <a
@@ -237,7 +239,7 @@ const jsonLd = [
               </a>
               <button
                 type="button"
-                id="copy-article-link"
+                data-copy-link
                 data-url={articleUrl}
                 class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] cursor-pointer"
               >
@@ -264,25 +266,107 @@ const jsonLd = [
         <GiscusComments />
       </div>
 
-      <!-- Sticky Desktop Sidebar -->
+      <!-- Rich Sticky Right Sidebar (Visible From Top of Article) -->
       <aside class="hidden lg:block lg:col-span-4" data-pagefind-ignore>
-        <div class="sticky top-[calc(var(--header-height)+1.5rem)] space-y-5">
+        <div class="animate-enter delay-2 sticky top-[calc(var(--header-height)+1.5rem)] space-y-5">
+          <!-- Reading Progress & Quick Share Card -->
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 shadow-[var(--shadow-xs)]">
+            <div class="flex items-center justify-between">
+              <span class="section-kicker text-[var(--color-text-muted)]">Reading Progress</span>
+              <span id="sidebar-progress-pct" class="font-mono text-xs font-bold text-[var(--color-accent)]">0%</span>
+            </div>
+            <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-bg-subtle)]">
+              <div
+                id="sidebar-progress-bar"
+                class="h-full w-0 rounded-full bg-gradient-to-r from-[var(--color-accent-bright)] to-sky-400 transition-[width] duration-100"
+              ></div>
+            </div>
+            <div class="mt-4 flex items-center gap-2">
+              <a
+                href={`https://x.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] py-1.5 text-center text-xs font-semibold text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+              >
+                Share on X
+              </a>
+              <button
+                type="button"
+                data-copy-link
+                data-url={articleUrl}
+                class="flex-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] py-1.5 text-center text-xs font-semibold text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] cursor-pointer"
+              >
+                Copy link
+              </button>
+            </div>
+          </div>
+
+          <!-- Table of Contents -->
           <TableOfContents headings={headings} />
 
+          <!-- Up Next / Related Picks right inside sidebar -->
+          {relatedArticles.length > 0 && (
+            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 shadow-[var(--shadow-xs)]">
+              <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+                <h2 class="section-kicker text-[var(--color-text-strong)]">Up Next</h2>
+                <a href={`/category/${catSlug}`} class="text-[11px] font-semibold text-[var(--color-accent)] hover:underline">
+                  More →
+                </a>
+              </div>
+              <div class="mt-4 space-y-4">
+                {relatedArticles.slice(0, 3).map((item) => {
+                  const rSlug = getCategorySlug(item.category);
+                  const rThumb = withImageVersion(item.thumbnail || item.coverImage || `/images/covers/${rSlug}.svg`);
+                  return (
+                    <a href={getArticleUrl(item.slug)} class="group flex items-center gap-3">
+                      <div class="h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+                        <img
+                          src={rThumb}
+                          alt={item.coverImageAlt || item.title}
+                          width="160"
+                          height="112"
+                          loading="lazy"
+                          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <h3 class="line-clamp-2 font-display text-[13px] font-semibold leading-snug text-[var(--color-text-strong)] transition-colors group-hover:text-[var(--color-accent)]">
+                          {item.title}
+                        </h3>
+                        <p class="mt-0.5 text-[11px] text-[var(--color-text-muted)]">{item.readingTimeLabel}</p>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <!-- Explore Desks -->
           <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5">
-            <h2 class="section-kicker text-[var(--color-text-muted)]">About ItsMadhav</h2>
-            <p class="mt-2 text-xs leading-relaxed text-[var(--color-text-secondary)]">
-              Clear, well-organized guides and technology updates written and managed by Madhav.
-            </p>
-            <a href="/editorial-policy" class="mt-3 inline-block text-xs font-semibold text-[var(--color-accent)] hover:underline">
-              Editorial standards →
-            </a>
+            <h2 class="section-kicker text-[var(--color-text-muted)]">Explore Topics</h2>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {CATEGORIES.slice(0, 8).map((c) => (
+                <a
+                  href={`/category/${c.slug}`}
+                  class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${c.accentColor};`} aria-hidden="true" />
+                  {c.shortName}
+                </a>
+              ))}
+            </div>
+            <div class="mt-4 border-t border-[var(--color-border)] pt-3">
+              <a href="/editorial-policy" class="text-xs font-semibold text-[var(--color-accent)] hover:underline">
+                Editorial standards →
+              </a>
+            </div>
           </div>
         </div>
       </aside>
     </div>
 
-    <!-- Related Articles -->
+    <!-- Bottom Related Articles Grid -->
     {relatedArticles.length > 0 && (
       <section class="mt-20 border-t border-[var(--color-border)] pt-12" aria-labelledby="related-heading" data-pagefind-ignore>
         <div class="flex flex-wrap items-end justify-between gap-3">
@@ -307,33 +391,42 @@ const jsonLd = [
 
   <script>
     const progress = document.getElementById('reading-progress');
+    const sideBar = document.getElementById('sidebar-progress-bar');
+    const sidePct = document.getElementById('sidebar-progress-pct');
     const bodyEl = document.getElementById('article-body');
-    if (progress && bodyEl) {
+
+    if (bodyEl) {
       const updateProgress = () => {
         const rect = bodyEl.getBoundingClientRect();
         const total = bodyEl.offsetHeight - window.innerHeight * 0.45;
         const scrolled = -rect.top;
         const pct = Math.min(100, Math.max(0, total > 0 ? (scrolled / total) * 100 : 100));
-        progress.style.width = `${pct}%`;
-        progress.setAttribute('aria-valuenow', String(Math.round(pct)));
+        const rounded = Math.round(pct);
+        if (progress) {
+          progress.style.width = `${pct}%`;
+          progress.setAttribute('aria-valuenow', String(rounded));
+        }
+        if (sideBar) sideBar.style.width = `${pct}%`;
+        if (sidePct) sidePct.textContent = `${rounded}%`;
       };
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
     }
 
-    const copyBtn = document.getElementById('copy-article-link');
-    copyBtn?.addEventListener('click', async () => {
-      const url = copyBtn.getAttribute('data-url') || window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
-        const orig = copyBtn.textContent;
-        copyBtn.textContent = 'Copied!';
-        setTimeout(() => {
-          copyBtn.textContent = orig;
-        }, 1800);
-      } catch {
-        copyBtn.textContent = 'Copy failed';
-      }
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-url') || window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1800);
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+      });
     });
   </script>
 </BaseLayout>
