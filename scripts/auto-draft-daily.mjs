@@ -143,24 +143,95 @@ function yamlStr(str) {
   return JSON.stringify(String(str).replace(/\r?\n/g, ' ').trim());
 }
 
-function collectExistingTitlesAndSlugs() {
-  const titles = [];
+function parseSimpleFrontmatter(raw) {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) return { data: {}, body: raw };
+  const data = {};
+  let currentArrayKey = null;
+  for (const line of match[1].split(/\r?\n/)) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    if (currentArrayKey && /^\s*-\s+/.test(line)) {
+      data[currentArrayKey].push(line.replace(/^\s*-\s+/, '').trim().replace(/^["']|["']$/g, ''));
+      continue;
+    }
+    const kv = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
+    if (kv) {
+      const key = kv[1];
+      const val = kv[2].trim();
+      if (val === '') {
+        data[key] = [];
+        currentArrayKey = key;
+      } else {
+        currentArrayKey = null;
+        const clean = val.replace(/^["']|["']$/g, '');
+        if (clean === 'true') data[key] = true;
+        else if (clean === 'false') data[key] = false;
+        else data[key] = clean;
+      }
+    }
+  }
+  return { data, body: match[2].trim() };
+}
+
+function tokenizeTitle(str) {
+  const stop = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'your', 'about', 'what', 'when', 'how', 'why', 'are', 'new', 'more', 'all']);
+  return new Set(
+    String(str)
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !stop.has(w))
+  );
+}
+
+function isNearDuplicateTitle(candidateTitle, existingTitles, threshold = 0.62) {
+  const candTokens = tokenizeTitle(candidateTitle);
+  if (candTokens.size === 0) return null;
+  for (const existing of existingTitles) {
+    const exTokens = tokenizeTitle(existing);
+    if (exTokens.size === 0) continue;
+    let overlap = 0;
+    for (const t of candTokens) if (exTokens.has(t)) overlap++;
+    const union = new Set([...candTokens, ...exTokens]).size;
+    if (union > 0 && overlap / union >= threshold) {
+      return existing;
+    }
+  }
+  return null;
+}
+
+function collectExistingArticles() {
+  const articles = [];
   const slugs = new Set();
+  const bySlug = new Map();
   function walk(dir) {
     if (!fs.existsSync(dir)) return;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
       else if (/\.(md|mdx)$/i.test(entry.name)) {
-        slugs.add(path.basename(entry.name, path.extname(entry.name)).toLowerCase());
+        const slug = path.basename(entry.name, path.extname(entry.name)).toLowerCase();
         const raw = fs.readFileSync(full, 'utf8');
-        const m = raw.match(/^title:\s*(.+)$/m);
-        if (m) titles.push(m[1].replace(/^["']|["']$/g, '').trim());
+        const { data, body } = parseSimpleFrontmatter(raw);
+        if (data.draft === true) continue;
+        const info = {
+          slug,
+          filePath: full,
+          title: String(data.title || slug),
+          description: String(data.description || ''),
+          category: String(data.category || ''),
+          tags: Array.isArray(data.tags) ? data.tags : [],
+          data,
+          body,
+        };
+        slugs.add(slug);
+        bySlug.set(slug, info);
+        articles.push(info);
       }
     }
   }
   walk(ARTICLES_DIR);
-  return { titles, slugs };
+  return { articles, slugs, bySlug, titles: articles.map((a) => a.title) };
 }
 
 async function fetchTrendingHeadlines(feedUrl) {
@@ -196,39 +267,52 @@ async function fetchTrendingHeadlines(feedUrl) {
   }
 }
 
-async function generateArticleWithGemini(category, headlines, existingTitles) {
+async function generateArticleWithGemini(category, headlines, existingInCategory, allExistingTitles) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
   const today = new Date().toISOString().split('T')[0];
 
-  const prompt = `You are writing an original, detailed, easy-to-understand technology article for ItsMadhav (https://itsmadhav.in), authored by Madhav.
+  const existingSummary = existingInCategory
+    .map((a) => `- slug: "${a.slug}" | title: "${a.title}" | summary: "${a.description}"`)
+    .join('\n');
+
+  const prompt = `You are the editor for ItsMadhav (https://itsmadhav.in), authored by Madhav.
 Date: ${today}
 Category: ${category.name}
 
 Recent trending headlines in this category (use ONLY as topic inspiration — do NOT copy sentences, do NOT fabricate quotes, specs, or unverified numbers, and do NOT include ANY external URLs or links in the article body):
 ${headlines.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}
 
-Avoid duplicating these already-published titles:
-${existingTitles.slice(-20).map((t) => `- ${t}`).join('\n')}
+Existing published articles in "${category.name}":
+${existingSummary || '(none yet)'}
 
-Write ONE thorough, well-structured, beginner-friendly article (roughly 850 to 1,150 words).
-Formatting requirements:
-- NO H1 heading in markdownBody (the layout renders the title).
+Other recent titles across the site (never duplicate these either):
+${allExistingTitles.slice(-25).map((t) => `- ${t}`).join('\n')}
+
+CRITICAL DEDUPLICATION RULES:
+1. Choose "action": "create" ONLY if the best trending topic is genuinely NEW and not already covered above.
+2. Choose "action": "update" if the best trending topic clearly expands on or updates an existing article in "${category.name}" with meaningful NEW data/developments. Set "targetSlug" to that exact existing slug, keep its existing focus, and return the refreshed, expanded full Markdown body (incorporating the new update cleanly under an updated section).
+3. Choose "action": "skip" if every trending headline is already well covered with NO significant new information.
+
+When action is "create" or "update":
+- Write a thorough, easy-to-understand article (roughly 850 to 1,150 words).
+- NO H1 heading in markdownBody (layout renders title).
 - NO external links or source URLs anywhere in markdownBody.
-- Start with a crisp, engaging 2-paragraph introduction.
-- Include at least 4 clear H2 sections (##), a short comparison/summary Markdown table OR numbered steps, practical takeaways, and a brief ## Frequently Asked Questions section with 2–3 ### questions.
-- Explain technical ideas simply in plain English.
+- Clear ## H2 sections, a helpful comparison/summary table or numbered steps, practical takeaways, and a brief ## Frequently Asked Questions section with 2–3 ### questions.
 
 Return STRICT JSON matching this exact shape:
 {
+  "action": "create" | "update" | "skip",
+  "targetSlug": "existing-slug-when-updating-else-empty-string",
+  "reason": "Short 1-sentence reason for create/update/skip",
   "title": "Clear, engaging title (15-95 chars)",
   "description": "Concise 1-2 sentence meta description (70-180 chars)",
   "slug": "lowercase-hyphenated-url-slug",
   "tags": ["Tag1", "Tag2", "Tag3", "Tag4"],
   "articleType": "news" | "guide" | "tutorial",
-  "imageQuery": "2-4 simple English words for searching a free stock photo (e.g., modern laptop desk)",
+  "imageQuery": "2-4 simple English words for searching a free stock photo",
   "bodyImageAlt": "Descriptive alt text for the reference image inside the article",
   "bodyImageCaption": "Short caption describing what the image illustrates",
-  "markdownBody": "Full Markdown body with headings, paragraphs, lists, table, and FAQ"
+  "markdownBody": "Full Markdown body"
 }`;
 
   const res = await fetch(endpoint, {
@@ -398,14 +482,17 @@ async function main() {
   }
 
   const today = new Date().toISOString().split('T')[0];
-  const { titles: existingTitles, slugs: existingSlugs } = collectExistingTitlesAndSlugs();
+  const { articles: existingArticles, slugs: existingSlugs, bySlug, titles: existingTitles } = collectExistingArticles();
   const createdFiles = [];
+  const updatedFiles = [];
+  const skippedCategories = [];
 
   for (const category of targets) {
     console.log(`\n=== ${category.name} (${category.slug}) ===`);
     const headlines = await fetchTrendingHeadlines(category.feedUrl);
     if (headlines.length === 0) {
       console.warn(`No RSS headlines fetched for ${category.slug}; skipping.`);
+      skippedCategories.push(`${category.slug} (no RSS headlines)`);
       continue;
     }
     console.log(`Fetched ${headlines.length} trending headline(s). Top: "${headlines[0].title}"`);
@@ -413,13 +500,79 @@ async function main() {
     if (dryRun) continue;
 
     try {
-      const draft = await generateArticleWithGemini(category, headlines, existingTitles);
-      let slug = slugify(draft.slug || draft.title || `${category.slug}-${today}`);
-      if (existingSlugs.has(slug)) {
-        slug = `${slug}-${today}`.slice(0, 80);
+      const existingInCategory = existingArticles.filter(
+        (a) => a.category.toLowerCase() === category.name.toLowerCase()
+      );
+      const draft = await generateArticleWithGemini(category, headlines, existingInCategory, existingTitles);
+      const action = String(draft.action || 'create').toLowerCase();
+      console.log(`Decision: ${action.toUpperCase()} — ${draft.reason || ''}`);
+
+      if (action === 'skip') {
+        skippedCategories.push(`${category.slug} (${draft.reason || 'already covered'})`);
+        continue;
       }
+
+      if (action === 'update' && draft.targetSlug && bySlug.has(String(draft.targetSlug).toLowerCase())) {
+        const targetSlug = String(draft.targetSlug).toLowerCase();
+        const existing = bySlug.get(targetSlug);
+        const origData = existing.data;
+
+        const cleanedBody = stripExternalLinks(String(draft.markdownBody || '').trim());
+        const safeTitle = String(draft.title || existing.title).slice(0, 118).trim();
+        const safeDesc = String(draft.description || existing.description).slice(0, 215).trim();
+        const safeType = ['news', 'guide', 'tutorial', 'article'].includes(draft.articleType)
+          ? draft.articleType
+          : origData.articleType || 'guide';
+        const mergedTags = Array.from(
+          new Set([
+            ...(Array.isArray(origData.tags) ? origData.tags : []),
+            ...(Array.isArray(draft.tags) ? draft.tags.map((t) => String(t).trim()).filter(Boolean) : []),
+          ])
+        ).slice(0, 6);
+
+        // Preserve existing cover/thumbnail & publishedAt so URLs and metadata stay stable
+        const updatedMd = `---
+title: ${yamlStr(safeTitle)}
+description: ${yamlStr(safeDesc)}
+category: ${yamlStr(origData.category || category.name)}
+tags:
+${mergedTags.map((t) => `  - ${yamlStr(t)}`).join('\n')}
+author: ${yamlStr(origData.author || 'Madhav')}
+publishedAt: ${origData.publishedAt || today}
+updatedAt: ${today}
+featured: ${origData.featured === true}
+trending: ${origData.trending === true}
+breaking: ${origData.breaking === true}
+draft: false
+articleType: ${yamlStr(safeType)}
+coverImage: ${yamlStr(origData.coverImage || `/images/articles/${targetSlug}.webp`)}
+${origData.thumbnail ? `thumbnail: ${yamlStr(origData.thumbnail)}\n` : ''}coverImageAlt: ${yamlStr(origData.coverImageAlt || safeTitle)}
+coverImageCaption: ${yamlStr(origData.coverImageCaption || 'Original editorial artwork — ItsMadhav')}
+---
+
+${cleanedBody}
+`;
+
+        fs.writeFileSync(existing.filePath, updatedMd, 'utf8');
+        updatedFiles.push(path.relative(ROOT, existing.filePath).replace(/\\/g, '/'));
+        console.log(`Updated existing: ${path.relative(ROOT, existing.filePath)}`);
+        await new Promise((r) => setTimeout(r, 2000));
+        continue;
+      }
+
+      // action === 'create' — guard against duplicate slugs and near-duplicate titles
+      const safeTitle = String(draft.title || '').slice(0, 118).trim();
+      const nearDup = isNearDuplicateTitle(safeTitle, existingTitles);
+      if (nearDup) {
+        console.warn(`Skipping near-duplicate title "${safeTitle}" (matches existing "${nearDup}").`);
+        skippedCategories.push(`${category.slug} (near-duplicate of "${nearDup}")`);
+        continue;
+      }
+
+      let slug = slugify(draft.slug || safeTitle || `${category.slug}-${today}`);
       if (existingSlugs.has(slug)) {
-        console.warn(`Slug "${slug}" already exists; skipping.`);
+        console.warn(`Slug "${slug}" already exists; skipping to prevent duplicate.`);
+        skippedCategories.push(`${category.slug} (duplicate slug "${slug}")`);
         continue;
       }
 
@@ -428,11 +581,10 @@ async function main() {
       const bodyWithRefImg = injectBodyReferenceImage(
         cleanedBody,
         imgs.bodyImage,
-        draft.bodyImageAlt || draft.title,
+        draft.bodyImageAlt || safeTitle,
         draft.bodyImageCaption || imgs.caption
       );
 
-      const safeTitle = String(draft.title || '').slice(0, 118).trim();
       const safeDesc = String(draft.description || '').slice(0, 215).trim();
       const safeType = ['news', 'guide', 'tutorial', 'article'].includes(draft.articleType)
         ? draft.articleType
@@ -480,10 +632,9 @@ ${bodyWithRefImg}
     }
   }
 
-  console.log(`\nDone. Created ${createdFiles.length} draft article(s).`);
-  if (!dryRun && createdFiles.length === 0) {
-    console.error('No articles were created.');
-    process.exit(1);
+  console.log(`\nDone. Created: ${createdFiles.length}, Updated: ${updatedFiles.length}, Skipped: ${skippedCategories.length}`);
+  if (!dryRun && createdFiles.length === 0 && updatedFiles.length === 0) {
+    console.log('No new articles or updates were needed today.');
   }
 }
 
