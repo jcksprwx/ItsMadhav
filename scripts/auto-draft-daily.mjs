@@ -15,6 +15,7 @@ fs.mkdirSync(BODY_IMG_DIR, { recursive: true });
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const PEXELS_API_KEY = process.env.PEXELS_API_KEY || '';
+const PIXABAY_API_KEY = process.env.PIXABAY_API_KEY || '';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -361,6 +362,38 @@ async function fetchStockPhotoBuffer(query, categoryName) {
     query.split(/\s+/).slice(0, 2).join(' '),
     categoryName.split(/[&,]/)[0].trim(),
   ].filter((q, i, arr) => q && q.length >= 3 && arr.indexOf(q) === i);
+
+  // 0. Try Pixabay API if key is configured (crisp, non-copyrighted stock photos)
+  if (PIXABAY_API_KEY) {
+    for (const q of queries) {
+      try {
+        const pbUrl = `https://pixabay.com/api/?key=${encodeURIComponent(PIXABAY_API_KEY)}&q=${encodeURIComponent(q)}&image_type=photo&orientation=horizontal&min_width=1000&safesearch=true&per_page=6`;
+        const res = await fetch(pbUrl, {
+          headers: { 'User-Agent': 'ItsMadhavBot/1.0 (+https://itsmadhav.in)' },
+          signal: AbortSignal.timeout(12000),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const hit = json.hits?.[0];
+          const imgUrl = hit?.largeImageURL || hit?.webformatURL;
+          if (imgUrl) {
+            const imgRes = await fetch(imgUrl, { signal: AbortSignal.timeout(15000) });
+            if (imgRes.ok) {
+              console.log(`  Image source: Pixabay ("${q}")`);
+              return {
+                buffer: Buffer.from(await imgRes.arrayBuffer()),
+                caption: `Photo by ${hit.user || 'contributor'} via Pixabay`,
+              };
+            }
+          }
+        } else {
+          console.warn(`  Pixabay HTTP ${res.status} for "${q}"`);
+        }
+      } catch (e) {
+        console.warn(`  Pixabay lookup failed for "${q}":`, e.message);
+      }
+    }
+  }
 
   // 1. Try Pexels API if key is configured
   if (PEXELS_API_KEY) {
