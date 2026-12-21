@@ -357,7 +357,7 @@ Return STRICT JSON matching this exact shape:
   }
 }
 
-async function fetchStockPhotoBuffer(query, categoryName) {
+async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()) {
   const queries = [
     query,
     query.split(/\s+/).slice(0, 2).join(' '),
@@ -368,7 +368,7 @@ async function fetchStockPhotoBuffer(query, categoryName) {
   if (UNSPLASH_ACCESS_KEY) {
     for (const q of queries) {
       try {
-        const uUrl = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&orientation=landscape&per_page=5`;
+        const uUrl = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&orientation=landscape&per_page=10`;
         const res = await fetch(uUrl, {
           headers: {
             Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}`,
@@ -378,12 +378,15 @@ async function fetchStockPhotoBuffer(query, categoryName) {
         });
         if (res.ok) {
           const json = await res.json();
-          const photo = json.results?.[0];
-          const imgUrl = photo?.urls?.regular || photo?.urls?.full;
-          if (imgUrl) {
+          for (const photo of json.results || []) {
+            const photoId = `unsplash:${photo.id}`;
+            if (excludeIds.has(photoId)) continue;
+            const imgUrl = photo?.urls?.regular || photo?.urls?.full;
+            if (!imgUrl) continue;
             const imgRes = await fetch(imgUrl, { signal: AbortSignal.timeout(15000) });
             if (imgRes.ok) {
-              console.log(`  Image source: Unsplash ("${q}")`);
+              excludeIds.add(photoId);
+              console.log(`  Image source: Unsplash ("${q}") [${photoId}]`);
               return {
                 buffer: Buffer.from(await imgRes.arrayBuffer()),
                 caption: `Photo by ${photo.user?.name || 'Unsplash contributor'} on Unsplash`,
@@ -403,19 +406,22 @@ async function fetchStockPhotoBuffer(query, categoryName) {
   if (PIXABAY_API_KEY) {
     for (const q of queries) {
       try {
-        const pbUrl = `https://pixabay.com/api/?key=${encodeURIComponent(PIXABAY_API_KEY)}&q=${encodeURIComponent(q)}&image_type=photo&orientation=horizontal&min_width=1000&safesearch=true&per_page=6`;
+        const pbUrl = `https://pixabay.com/api/?key=${encodeURIComponent(PIXABAY_API_KEY)}&q=${encodeURIComponent(q)}&image_type=photo&orientation=horizontal&min_width=1000&safesearch=true&per_page=12`;
         const res = await fetch(pbUrl, {
           headers: { 'User-Agent': 'ItsMadhavBot/1.0 (+https://itsmadhav.in)' },
           signal: AbortSignal.timeout(12000),
         });
         if (res.ok) {
           const json = await res.json();
-          const hit = json.hits?.[0];
-          const imgUrl = hit?.largeImageURL || hit?.webformatURL;
-          if (imgUrl) {
+          for (const hit of json.hits || []) {
+            const photoId = `pixabay:${hit.id}`;
+            if (excludeIds.has(photoId)) continue;
+            const imgUrl = hit?.largeImageURL || hit?.webformatURL;
+            if (!imgUrl) continue;
             const imgRes = await fetch(imgUrl, { signal: AbortSignal.timeout(15000) });
             if (imgRes.ok) {
-              console.log(`  Image source: Pixabay ("${q}")`);
+              excludeIds.add(photoId);
+              console.log(`  Image source: Pixabay ("${q}") [${photoId}]`);
               return {
                 buffer: Buffer.from(await imgRes.arrayBuffer()),
                 caption: `Photo by ${hit.user || 'contributor'} via Pixabay`,
@@ -435,19 +441,22 @@ async function fetchStockPhotoBuffer(query, categoryName) {
   if (PEXELS_API_KEY) {
     for (const q of queries) {
       try {
-        const pexelsUrl = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=5`;
+        const pexelsUrl = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=10`;
         const res = await fetch(pexelsUrl, {
           headers: { Authorization: PEXELS_API_KEY },
           signal: AbortSignal.timeout(12000),
         });
         if (res.ok) {
           const json = await res.json();
-          const photo = json.photos?.[0];
-          const imgUrl = photo?.src?.large2x || photo?.src?.large;
-          if (imgUrl) {
+          for (const photo of json.photos || []) {
+            const photoId = `pexels:${photo.id}`;
+            if (excludeIds.has(photoId)) continue;
+            const imgUrl = photo?.src?.large2x || photo?.src?.large;
+            if (!imgUrl) continue;
             const imgRes = await fetch(imgUrl, { signal: AbortSignal.timeout(15000) });
             if (imgRes.ok) {
-              console.log(`  Image source: Pexels ("${q}")`);
+              excludeIds.add(photoId);
+              console.log(`  Image source: Pexels ("${q}") [${photoId}]`);
               return {
                 buffer: Buffer.from(await imgRes.arrayBuffer()),
                 caption: `Photo by ${photo.photographer} via Pexels`,
@@ -464,7 +473,7 @@ async function fetchStockPhotoBuffer(query, categoryName) {
   // 2. Try Openverse API (free, no key — searches Wikimedia, Flickr CC, etc. with license filtering)
   for (const q of queries) {
     try {
-      const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&size=large&aspect_ratio=wide&page_size=8`;
+      const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&size=large&aspect_ratio=wide&page_size=10`;
       const res = await fetch(ovUrl, {
         headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
         signal: AbortSignal.timeout(12000),
@@ -472,6 +481,8 @@ async function fetchStockPhotoBuffer(query, categoryName) {
       if (res.ok) {
         const json = await res.json();
         for (const item of json.results || []) {
+          const photoId = `openverse:${item.id || item.url}`;
+          if (excludeIds.has(photoId)) continue;
           if (!item.url || (item.width && item.width < 800)) continue;
           try {
             const imgRes = await fetch(item.url, {
@@ -480,6 +491,7 @@ async function fetchStockPhotoBuffer(query, categoryName) {
             });
             const ct = imgRes.headers.get('content-type') || '';
             if (imgRes.ok && /image\/(jpeg|png|webp)/i.test(ct)) {
+              excludeIds.add(photoId);
               const creator = (item.creator || 'Openverse contributor').slice(0, 50);
               const license = (item.license || 'CC').toUpperCase();
               console.log(`  Image source: Openverse/${item.source || 'cc'} ("${q}")`);
@@ -503,7 +515,7 @@ async function fetchStockPhotoBuffer(query, categoryName) {
   // 3. Try Wikimedia Commons API directly
   for (const q of queries) {
     try {
-      const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
+      const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
       const res = await fetch(wikiUrl, {
         headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
         signal: AbortSignal.timeout(12000),
@@ -512,6 +524,8 @@ async function fetchStockPhotoBuffer(query, categoryName) {
         const json = await res.json();
         const pages = Object.values(json.query?.pages || {});
         for (const page of pages) {
+          const photoId = `wikimedia:${page.pageid || page.title}`;
+          if (excludeIds.has(photoId)) continue;
           const info = page.imageinfo?.[0];
           if (!info || info.width < 800 || info.width <= info.height) continue;
           if (!/image\/(jpeg|png)/i.test(info.mime || '')) continue;
@@ -523,6 +537,7 @@ async function fetchStockPhotoBuffer(query, categoryName) {
             signal: AbortSignal.timeout(15000),
           });
           if (imgRes.ok) {
+            excludeIds.add(photoId);
             const artist = (info.extmetadata?.Artist?.value || 'Wikimedia contributor')
               .replace(/<[^>]+>/g, '')
               .replace(/\s+/g, ' ')
@@ -569,24 +584,33 @@ async function generateFallbackSvgBuffer(category) {
   return Buffer.from(svg);
 }
 
+const usedPhotoIds = new Set();
+
 async function saveArticleImages(slug, category, imageQuery) {
   const coverOut = path.join(IMG_DIR, `${slug}.webp`);
   const thumbOut = path.join(THUMB_DIR, `${slug}.webp`);
   const bodyOut = path.join(BODY_IMG_DIR, `${slug}-ref.webp`);
 
-  const fetched = await fetchStockPhotoBuffer(imageQuery, category.name);
-  const srcBuffer = fetched?.buffer || (await generateFallbackSvgBuffer(category));
-  const caption = fetched?.caption || 'Original editorial artwork — ItsMadhav';
+  // Fetch two distinct non-copyrighted photos (one for cover/thumbnail, a different one for article body)
+  const coverFetched = await fetchStockPhotoBuffer(imageQuery, category.name, usedPhotoIds);
+  const bodyFetched = await fetchStockPhotoBuffer(category.name.split(/[&,]/)[0].trim(), category.name, usedPhotoIds);
 
-  await sharp(srcBuffer).resize(1200, 675, { fit: 'cover', position: 'center' }).webp({ quality: 84 }).toFile(coverOut);
-  await sharp(srcBuffer).resize(640, 360, { fit: 'cover', position: 'center' }).webp({ quality: 80 }).toFile(thumbOut);
-  await sharp(srcBuffer).resize(1000, 562, { fit: 'cover', position: 'center' }).webp({ quality: 82 }).toFile(bodyOut);
+  const fallbackBuf = await generateFallbackSvgBuffer(category);
+  const coverSrc = coverFetched?.buffer || fallbackBuf;
+  const bodySrc = bodyFetched?.buffer || coverSrc;
+  const coverCaption = coverFetched?.caption || 'Original editorial artwork — ItsMadhav';
+  const bodyCaption = bodyFetched?.caption || coverCaption;
+
+  await sharp(coverSrc).resize(1200, 675, { fit: 'cover', position: 'center' }).webp({ quality: 84 }).toFile(coverOut);
+  await sharp(coverSrc).resize(640, 360, { fit: 'cover', position: 'center' }).webp({ quality: 80 }).toFile(thumbOut);
+  await sharp(bodySrc).resize(1000, 562, { fit: 'cover', position: 'center' }).webp({ quality: 82 }).toFile(bodyOut);
 
   return {
     coverImage: `/images/articles/${slug}.webp`,
     thumbnail: `/images/articles/thumbnails/${slug}.webp`,
     bodyImage: `/images/articles/body/${slug}-ref.webp`,
-    caption,
+    caption: coverCaption,
+    bodyCaption,
   };
 }
 
@@ -719,7 +743,7 @@ ${cleanedBody}
         cleanedBody,
         imgs.bodyImage,
         draft.bodyImageAlt || safeTitle,
-        draft.bodyImageCaption || imgs.caption
+        imgs.bodyCaption
       );
 
       const safeDesc = String(draft.description || '').slice(0, 215).trim();
