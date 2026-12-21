@@ -33,7 +33,7 @@ export function buildOrganizationJsonLd() {
       '@type': 'ImageObject',
       url: `${siteConfig.url}/logos/itsmadhav-logo-light.svg`,
     },
-    sameAs: [siteConfig.social.github, siteConfig.social.x].filter(Boolean),
+    sameAs: [siteConfig.social.x].filter(Boolean),
   };
 }
 
