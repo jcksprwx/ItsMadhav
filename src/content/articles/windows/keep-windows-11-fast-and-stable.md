@@ -16,7 +16,7 @@ articleType: "tutorial"
 coverImage: "/images/articles/keep-windows-11-fast-and-stable.webp"
 thumbnail: "/images/articles/thumbnails/keep-windows-11-fast-and-stable.webp"
 coverImageAlt: "Clean minimalist desktop workspace with a widescreen monitor displaying calm sky-blue abstract geometry"
-coverImageCaption: "Original editorial artwork â€” ItsMadhav"
+coverImageCaption: "Original editorial artwork — ItsMadhav"
 ---
 
 Most Windows 11 slowdowns do not require registry hacks or aggressive "debloater" scripts. Over time, background startup apps, full drives, and pending updates account for the majority of sluggish behavior.
@@ -33,9 +33,9 @@ Open **Task Manager** (`Ctrl + Shift + Esc`) and select the **Startup apps** tab
 
 ## Keep Free Space Available on Your System Drive
 
-Solid-state drives perform best with breathing room for temporary files, updates, and wear leveling. Aim to keep at least **15â€“20% free space** on `C:`.
+Solid-state drives perform best with breathing room for temporary files, updates, and wear leveling. Aim to keep at least **15–20% free space** on `C:`.
 
-Use **Settings â†’ System â†’ Storage â†’ Cleanup recommendations** to safely remove temporary files and old installer caches without touching personal documents.
+Use **Settings → System → Storage → Cleanup recommendations** to safely remove temporary files and old installer caches without touching personal documents.
 
 ## Verify System Files When Errors Appear
 

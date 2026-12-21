@@ -16,10 +16,10 @@ articleType: "guide"
 coverImage: "/images/articles/choosing-cross-platform-productivity-software.webp"
 thumbnail: "/images/articles/thumbnails/choosing-cross-platform-productivity-software.webp"
 coverImageAlt: "Overhead flat-lay studio photo of an unbranded laptop, tablet with stylus, and smartphone on a neutral limestone desk"
-coverImageCaption: "Original editorial artwork â€” ItsMadhav"
+coverImageCaption: "Original editorial artwork — ItsMadhav"
 ---
 
-Switching computers or phones is easyâ€”until years of notes, bookmarks, or documents are trapped inside a proprietary app format. Before adopting a new tool for long-term work, a quick portability check saves hours of frustration later.
+Switching computers or phones is easy—until years of notes, bookmarks, or documents are trapped inside a proprietary app format. Before adopting a new tool for long-term work, a quick portability check saves hours of frustration later.
 
 ## Prefer Standard, Exportable Formats
 
@@ -41,4 +41,4 @@ Before moving an entire workflow to a new app, test four questions:
 
 ## Combining Convenience with Ownership
 
-You do not need to abandon cloud sync to avoid lock-in. Tools that sync ordinary folders of Markdown filesâ€”or support one-click full exportsâ€”give you everyday convenience while keeping your archive future-proof.
+You do not need to abandon cloud sync to avoid lock-in. Tools that sync ordinary folders of Markdown files—or support one-click full exports—give you everyday convenience while keeping your archive future-proof.

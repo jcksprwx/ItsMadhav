@@ -16,12 +16,12 @@ articleType: "tutorial"
 coverImage: "/images/articles/android-privacy-security-checklist.webp"
 thumbnail: "/images/articles/thumbnails/android-privacy-security-checklist.webp"
 coverImageAlt: "Modern bezel-less smartphone on a dark slate desk with emerald ambient lighting and a reflected padlock silhouette"
-coverImageCaption: "Original editorial artwork â€” ItsMadhav"
+coverImageCaption: "Original editorial artwork — ItsMadhav"
 ---
 
 Modern Android ships with strong built-in privacy and security controls, but default settings are tuned for convenience. Spending ten minutes reviewing a few key toggles can meaningfully reduce unnecessary data sharing and protect your account if a device is lost.
 
-Exact menu names vary slightly between Google Pixel, Samsung Galaxy, and other Android skins, though the underlying controls live in **Settings â†’ Security & privacy**.
+Exact menu names vary slightly between Google Pixel, Samsung Galaxy, and other Android skins, though the underlying controls live in **Settings → Security & privacy**.
 
 ## 1. Audit High-Risk App Permissions
 
@@ -45,14 +45,14 @@ Android delivers important background fixes through two separate paths:
 
 | Update Channel | Where to Check |
 | :--- | :--- |
-| Monthly OS Security Update | Settings â†’ System â†’ Software update |
-| Google Play System Update | Settings â†’ Security & privacy â†’ System & updates |
+| Monthly OS Security Update | Settings → System → Software update |
+| Google Play System Update | Settings → Security & privacy → System & updates |
 
 Checking both every few weeks ensures core components stay patched even on devices with slower manufacturer OS updates.
 
 ## 4. Limit Lock Screen Exposure
 
-In **Settings â†’ Display â†’ Lock screen**, consider hiding sensitive notification content while locked. That prevents one-time login codes or private messages from appearing over a locked screen.
+In **Settings → Display → Lock screen**, consider hiding sensitive notification content while locked. That prevents one-time login codes or private messages from appearing over a locked screen.
 
 ## Quick Recap
 

@@ -16,7 +16,7 @@ articleType: "tutorial"
 coverImage: "/images/articles/publishing-with-git-and-markdown.webp"
 thumbnail: "/images/articles/thumbnails/publishing-with-git-and-markdown.webp"
 coverImageAlt: "Branching translucent metallic lines resembling Git commit branches alongside glowing abstract document cards"
-coverImageCaption: "Original editorial artwork â€” ItsMadhav"
+coverImageCaption: "Original editorial artwork — ItsMadhav"
 ---
 
 Not every publication needs a heavy database, plugin marketplace, or fragile admin dashboard. Storing articles as plain **Markdown** files inside a **Git** repository turns publishing into a clean, auditable workflow.
