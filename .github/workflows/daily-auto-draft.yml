@@ -1,0 +1,80 @@
+name: Daily Auto-Draft (12 Categories PR)
+
+on:
+  schedule:
+    # Runs daily at 03:30 UTC (09:00 AM IST)
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+    inputs:
+      category:
+        description: 'Optional single category slug (leave empty for all 12 categories)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft-and-open-pr:
+    name: Generate 12 Daily Drafts & Open PR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate daily articles and WebP images via Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.category }}" ]; then
+            node scripts/auto-draft-daily.mjs --category "${{ inputs.category }}"
+          else
+            node scripts/auto-draft-daily.mjs
+          fi
+
+      - name: Validate content, types, build, and tests
+        run: |
+          npm run validate:content
+          npm run check
+          npm run build
+          npm test
+
+      - name: Commit draft branch and open Pull Request for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          BRANCH="daily-drafts/${DATE}"
+          git config user.name "ItsMadhav Auto-Draft Bot"
+          git config user.email "bot@itsmadhav.in"
+          git checkout -B "$BRANCH"
+          git add src/content/articles public/images/articles
+          if git diff --cached --quiet; then
+            echo "No new articles to commit."
+            exit 0
+          fi
+          git commit -m "Daily drafts (${DATE}): 12 category articles for review"
+          git push -f origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Daily Drafts (${DATE}) — Review & Merge to Publish" \
+            --body "Automated daily draft batch generated with Gemini API across categories (1 article per category). All validation, type checks, production build, Pagefind index, and tests passed. Review the articles and images below, then click **Merge pull request** to publish live via Cloudflare Pages." \
+            || echo "PR already exists for $BRANCH"
