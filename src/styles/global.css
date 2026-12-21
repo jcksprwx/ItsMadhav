@@ -5,6 +5,7 @@
 
 @theme inline {
   --font-display: var(--font-display);
+  --font-title: var(--font-title);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
