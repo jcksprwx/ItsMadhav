@@ -228,13 +228,13 @@ const jsonLd = [
         <!-- Author Bio Card -->
         <section class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-6 shadow-[var(--shadow-xs)]" aria-label="About the author" data-pagefind-ignore>
           <div class="flex items-start gap-4">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--color-invert-bg)] font-display text-lg font-bold text-[var(--color-invert-fg)]" aria-hidden="true">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--color-invert-bg)] text-lg font-semibold italic text-[var(--color-invert-fg)]" style="font-family: 'Playfair Display', Georgia, serif;" aria-hidden="true">
               {author.name.charAt(0)}
             </div>
             <div>
               <p class="section-kicker">{author.role}</p>
-              <h2 class="mt-0.5 font-display text-xl font-bold tracking-tight text-[var(--color-text-strong)]">{author.name}</h2>
-              <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">{author.bio}</p>
+              <h2 class="mt-0.5 text-[1.6rem] font-bold italic leading-tight tracking-tight text-[var(--color-text-strong)]" style="font-family: 'Playfair Display', Georgia, serif;">{author.name}</h2>
+              <p class="mt-1.5 text-[0.95rem] italic leading-relaxed text-[var(--color-text-secondary)]" style="font-family: 'Lora', Georgia, serif;">{author.bio}</p>
             </div>
           </div>
         </section>
