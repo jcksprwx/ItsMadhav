@@ -5,4 +5,5 @@ Allow: /
 Disallow: /search?
 
 # Sitemaps
+Sitemap: https://itsmadhav.in/sitemap.xml
 Sitemap: https://itsmadhav.in/sitemap-index.xml

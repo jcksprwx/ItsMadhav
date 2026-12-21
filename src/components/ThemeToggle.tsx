@@ -34,7 +34,7 @@ export default function ThemeToggle() {
       aria-label={mounted ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode` : 'Toggle color theme'}
       aria-pressed={mounted ? theme === 'dark' : undefined}
       title={mounted ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode` : 'Toggle color theme'}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] cursor-pointer"
+      className="inline-flex h-[var(--header-height)] w-12 items-center justify-center border-l border-[var(--color-border)] bg-transparent text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text)] cursor-pointer"
     >
       {mounted && theme === 'dark' ? (
         <Sun className="h-4 w-4" aria-hidden="true" />

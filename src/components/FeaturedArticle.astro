@@ -1,102 +1,129 @@
 ---
 import type { EnrichedArticle } from '@/lib/content';
 import { formatDate, getArticleUrl } from '@/lib/articles';
-import { getCategorySlug } from '@/lib/categories';
+import { getCategoryByName, getCategorySlug } from '@/lib/categories';
 
 interface Props {
   article: EnrichedArticle;
   primary?: boolean;
+  index?: number;
 }
 
-const { article, primary = false } = Astro.props;
+const { article, primary = false, index } = Astro.props;
 const url = getArticleUrl(article.slug);
+const cat = getCategoryByName(article.category);
 const catSlug = getCategorySlug(article.category);
+const accent = cat?.accentColor || 'var(--color-accent-bright)';
 const cover = primary
   ? article.coverImage || `/images/covers/${catSlug}.svg`
   : article.thumbnail || article.coverImage || `/images/covers/${catSlug}.svg`;
 const alt = article.coverImageAlt || `${article.title} featured cover illustration`;
+const indexLabel = typeof index === 'number' ? String(index + 1).padStart(2, '0') : '01';
 ---
 
 {
   primary ? (
-    <article class="editorial-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
-      <a href={url} class="block aspect-[16/9] overflow-hidden bg-[var(--color-bg-subtle)]">
+    <article
+      class="editorial-card group flex h-full flex-col bg-[var(--color-bg)]"
+      style={`--card-accent: ${accent};`}
+    >
+      <div class="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-2.5">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="inline-flex h-5 w-5 items-center justify-center font-mono text-[10px] font-bold text-white"
+            style={`background-color: ${accent};`}
+          >
+            {indexLabel}
+          </span>
+          <a
+            href={`/category/${catSlug}`}
+            class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-text)] hover:text-[var(--color-accent)]"
+          >
+            {article.category}
+          </a>
+        </div>
+        <time datetime={article.publishedAt.toISOString()} class="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
+          {formatDate(article.publishedAt, 'long')}
+        </time>
+      </div>
+
+      <a href={url} class="block aspect-[16/9] overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
         <img
           src={cover}
           alt={alt}
           width="1200"
-          height="630"
+          height="675"
           loading="eager"
           decoding="async"
           fetchpriority="high"
           class="card-img h-full w-full object-cover"
         />
       </a>
-      <div class="flex flex-1 flex-col p-6 sm:p-7">
-        <div class="flex flex-wrap items-center gap-2.5 text-xs">
-          <a
-            href={`/category/${catSlug}`}
-            class="rounded-full bg-[var(--color-accent-soft)] px-2.5 py-0.5 font-bold uppercase tracking-wider text-[var(--color-accent-text)] hover:opacity-90"
-          >
-            {article.category}
-          </a>
-          <time datetime={article.publishedAt.toISOString()} class="text-[var(--color-text-muted)]">
-            {formatDate(article.publishedAt, 'long')}
-          </time>
-          <span aria-hidden="true" class="text-[var(--color-border-strong)]">·</span>
-          <span class="text-[var(--color-text-muted)]">{article.readingTimeLabel}</span>
-        </div>
 
-        <h1 class="mt-3 font-serif text-2xl font-bold leading-[1.15] tracking-tight text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors sm:text-3xl lg:text-[2.2rem]">
+      <div class="flex flex-1 flex-col p-6 sm:p-8">
+        <h2 class="font-display text-[clamp(1.65rem,1.35rem+1.25vw,2.4rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--color-text-strong)] group-hover:text-[var(--color-accent)] transition-colors">
           <a href={url}>{article.title}</a>
-        </h1>
+        </h2>
 
-        <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--color-text-secondary)]">
+        <p class="mt-3.5 max-w-2xl text-base leading-relaxed text-[var(--color-text-secondary)]">
           {article.description}
         </p>
 
-        <div class="mt-auto pt-5 flex items-center justify-between text-sm">
-          <span class="font-medium text-[var(--color-text)]">{article.author}</span>
-          <a href={url} class="font-semibold text-[var(--color-accent)] hover:underline">
-            Read story →
+        <div class="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-5 mt-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="draft-tag">{article.articleType}</span>
+            <span class="draft-tag">{article.readingTimeLabel}</span>
+          </div>
+          <a href={url} class="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-strong)] group-hover:text-[var(--color-accent)]">
+            Read featured story ↗
           </a>
         </div>
       </div>
     </article>
   ) : (
-    <article class="editorial-card group grid grid-cols-12 gap-3.5 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-3">
+    <article
+      class="editorial-card group grid grid-cols-12 gap-0 bg-[var(--color-bg)]"
+      style={`--card-accent: ${accent};`}
+    >
       <a
         href={url}
-        class="col-span-4 block aspect-[16/10] overflow-hidden rounded-lg bg-[var(--color-bg-subtle)] sm:aspect-[4/3]"
+        class="col-span-4 block aspect-[16/10] overflow-hidden border-r border-[var(--color-border)] bg-[var(--color-bg-subtle)] sm:aspect-auto"
         tabindex="-1"
         aria-hidden="true"
       >
         <img
           src={cover}
           alt={alt}
-          width="1200"
-          height="630"
+          width="640"
+          height="360"
           loading="eager"
           decoding="async"
           class="card-img h-full w-full object-cover"
         />
       </a>
-      <div class="col-span-8 flex flex-col justify-between">
+      <div class="col-span-8 flex flex-col justify-between p-4">
         <div>
-          <a
-            href={`/category/${catSlug}`}
-            class="text-[11px] font-bold uppercase tracking-wider text-[var(--color-accent)] hover:underline"
-          >
-            {article.category}
-          </a>
-          <h2 class="mt-1 font-serif text-base font-bold leading-snug text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors sm:text-[1.08rem]">
+          <div class="flex items-center gap-2">
+            <span
+              class="inline-flex h-4 w-4 items-center justify-center font-mono text-[9px] font-bold text-white"
+              style={`background-color: ${accent};`}
+            >
+              {indexLabel}
+            </span>
+            <a
+              href={`/category/${catSlug}`}
+              class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-accent)] hover:underline"
+            >
+              {article.category}
+            </a>
+          </div>
+          <h3 class="mt-2 font-display text-[1.02rem] font-medium leading-[1.2] tracking-[-0.02em] text-[var(--color-text-strong)] group-hover:text-[var(--color-accent)] transition-colors">
             <a href={url}>{article.title}</a>
-          </h2>
+          </h3>
         </div>
-        <div class="mt-2 flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
+        <div class="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
           <time datetime={article.publishedAt.toISOString()}>{formatDate(article.publishedAt)}</time>
-          <span aria-hidden="true">·</span>
-          <span>{article.readingTimeLabel}</span>
+          <span class="group-hover:text-[var(--color-accent)]">↗</span>
         </div>
       </div>
     </article>

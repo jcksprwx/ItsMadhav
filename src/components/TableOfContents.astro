@@ -17,20 +17,28 @@ const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   filtered.length > 0 && (
     <nav
       aria-label="Table of contents"
-      class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5"
+      class="border border-[var(--color-border)] bg-[var(--color-bg)]"
     >
-      <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-        On this page
-      </h2>
-      <ul class="mt-3 space-y-2 text-sm">
-        {filtered.map((heading) => (
-          <li class={heading.depth === 3 ? 'pl-3.5' : ''}>
+      <div class="border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2">
+        <h2 class="mono-label text-[var(--color-text-muted)]">On this page</h2>
+      </div>
+      <ul class="divide-y divide-[var(--color-border)] text-sm">
+        {filtered.map((heading, idx) => (
+          <li>
             <a
               href={`#${heading.slug}`}
               data-toc-link={heading.slug}
-              class="block leading-snug text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
+              class:list={[
+                'flex items-start gap-2.5 px-4 py-2.5 leading-snug text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-accent)]',
+                heading.depth === 3 ? 'pl-8 text-xs' : 'text-[13px]',
+              ]}
             >
-              {heading.text}
+              {heading.depth === 2 && (
+                <span class="mt-0.5 font-mono text-[10px] text-[var(--color-text-muted)]">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+              )}
+              <span>{heading.text}</span>
             </a>
           </li>
         ))}
@@ -53,10 +61,10 @@ const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
         for (const entry of entries) {
           if (entry.isIntersecting) {
             links.forEach((l) => {
-              l.classList.remove('text-[var(--color-accent)]', 'font-semibold');
+              l.classList.remove('text-[var(--color-accent)]', 'bg-[var(--color-bg-elevated)]', 'font-medium');
             });
             const active = map.get(entry.target.id);
-            active?.classList.add('text-[var(--color-accent)]', 'font-semibold');
+            active?.classList.add('text-[var(--color-accent)]', 'bg-[var(--color-bg-elevated)]', 'font-medium');
           }
         }
       },

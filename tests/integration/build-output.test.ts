@@ -15,6 +15,7 @@ describe.skipIf(!hasDist)('production build output verification', () => {
       'category/index.html',
       'rss.xml',
       'atom.xml',
+      'sitemap.xml',
       'sitemap-index.xml',
       'robots.txt',
       '_headers',
@@ -58,10 +59,14 @@ describe.skipIf(!hasDist)('production build output verification', () => {
 
     const rss = fs.readFileSync(path.join(DIST_DIR, 'rss.xml'), 'utf8');
     const atom = fs.readFileSync(path.join(DIST_DIR, 'atom.xml'), 'utf8');
+    const sitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
     expect(rss).not.toContain('draft-example-android-update');
     expect(rss).not.toContain('future-scheduled-editorial-note');
     expect(atom).not.toContain('draft-example-android-update');
     expect(atom).not.toContain('future-scheduled-editorial-note');
+    expect(sitemap).not.toContain('draft-example-android-update');
+    expect(sitemap).not.toContain('future-scheduled-editorial-note');
+    expect(sitemap).toContain('https://itsmadhav.in/articles/how-modern-os-updates-work');
   });
 
   it('includes valid SEO tags and JSON-LD on homepage and article pages', () => {

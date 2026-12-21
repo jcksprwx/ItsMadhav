@@ -14,18 +14,18 @@ const { article } = Astro.props;
     <div
       id="breaking-strip"
       data-breaking-slug={article.slug}
-      class="border-b border-[var(--color-border)] bg-[var(--color-bg-elevated)]"
+      class="border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)]"
       role="region"
       aria-label="Featured bulletin"
     >
-      <div class="container-editorial flex items-center justify-between gap-3 py-2 text-xs sm:text-sm">
-        <div class="flex min-w-0 items-center gap-2.5">
-          <span class="shrink-0 rounded bg-[var(--color-breaking)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+      <div class="mx-auto flex max-w-[var(--container-max)] items-center justify-between gap-3 border-x border-[var(--color-border)] px-4 py-1.5">
+        <div class="flex min-w-0 items-center gap-3">
+          <span class="shrink-0 bg-[var(--color-accent-bright)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white">
             Featured
           </span>
           <a
             href={getArticleUrl(article.slug)}
-            class="truncate font-medium text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
+            class="truncate font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
           >
             {article.title}
           </a>
@@ -34,9 +34,9 @@ const { article } = Astro.props;
           type="button"
           id="dismiss-breaking"
           aria-label="Dismiss featured strip"
-          class="shrink-0 rounded px-1.5 py-0.5 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text)] cursor-pointer"
+          class="shrink-0 px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer"
         >
-          ✕
+          [×]
         </button>
       </div>
     </div>
