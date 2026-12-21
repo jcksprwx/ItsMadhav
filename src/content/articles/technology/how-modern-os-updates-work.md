@@ -6,7 +6,7 @@ tags:
   - Security Updates
   - Operating Systems
   - Software Lifecycle
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2026-12-10
 updatedAt: 2026-12-18
 featured: true
@@ -17,7 +17,7 @@ articleType: "guide"
 coverImage: "/images/articles/how-modern-os-updates-work.webp"
 thumbnail: "/images/articles/thumbnails/how-modern-os-updates-work.webp"
 coverImageAlt: "Minimalist metallic laptop on a dark desk displaying a glowing blue security shield and update ring"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Original editorial artwork â€” ItsMadhav"
 ---
 
 Keeping a phone, laptop, or desktop up to date is one of the highest-impact steps you can take for reliability and security. Yet software updates often feel confusing because manufacturers bundle feature changes, bug fixes, and security patches together.
@@ -26,7 +26,7 @@ This guide breaks down how modern operating system updates work, why updates arr
 
 ## The Three Types of Software Updates
 
-Most major platforms—including Android, Windows, macOS, and Linux distributions—group updates into three broad categories:
+Most major platformsâ€”including Android, Windows, macOS, and Linux distributionsâ€”group updates into three broad categories:
 
 - **Security patches** close known vulnerabilities or weaken attack paths. They are usually small and high-priority.
 - **Maintenance and reliability updates** fix crashes, battery drain, driver conflicts, or display bugs discovered after a release.
@@ -43,7 +43,7 @@ When a platform ships an update to hundreds of millions of devices, releasing it
 3. **Health monitoring** watches crash reports, compatibility holds, and support feedback.
 4. **Broad availability** expands once stability metrics look healthy.
 
-> A device not seeing an update on day one usually means the rollout is still progressing—not that your hardware is broken or unsupported.
+> A device not seeing an update on day one usually means the rollout is still progressingâ€”not that your hardware is broken or unsupported.
 
 ## Firmware, Drivers, and the OS Layer
 

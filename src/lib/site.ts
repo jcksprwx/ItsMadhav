@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
   url: (env.PUBLIC_SITE_URL || 'https://itsmadhav.in').replace(/\/$/, ''),
   locale: 'en_US',
   language: 'en',
-  defaultAuthor: 'ItsMadhav Editorial Team',
+  defaultAuthor: 'Madhav',
   contactEmailPlaceholder: 'editorial@itsmadhav.in (placeholder — update before launch)',
   social: {
     github: 'https://github.com/itsmadhav',
@@ -83,16 +83,16 @@ export interface AuthorProfile {
 }
 
 export const AUTHORS: Record<string, AuthorProfile> = {
-  'ItsMadhav Editorial Team': {
-    name: 'ItsMadhav Editorial Team',
-    role: 'Technology Editorial Desk',
-    bio: 'The ItsMadhav editorial desk writes, fact-checks, and updates explainers, tutorials, and technology coverage with a focus on primary sources and practical clarity.',
+  Madhav: {
+    name: 'Madhav',
+    role: 'Founder, Author & Site Manager',
+    bio: 'Madhav writes, fact-checks, publishes articles, and manages ItsMadhav—covering Android, Windows, AI, software workflows, cybersecurity, web engineering, and open-source tools.',
     url: '/about',
   },
-  'Madhav': {
+  'ItsMadhav Editorial Team': {
     name: 'Madhav',
-    role: 'Founder & Editor',
-    bio: 'Founder and editor of ItsMadhav, covering consumer operating systems, software workflows, web engineering, and open-source tools.',
+    role: 'Founder, Author & Site Manager',
+    bio: 'Madhav writes, fact-checks, publishes articles, and manages ItsMadhav—covering Android, Windows, AI, software workflows, cybersecurity, web engineering, and open-source tools.',
     url: '/about',
   },
 };

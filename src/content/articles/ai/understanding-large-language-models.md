@@ -7,7 +7,7 @@ tags:
   - LLMs
   - Generative AI
   - Explainers
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2026-12-12
 featured: true
 trending: true
@@ -16,16 +16,16 @@ articleType: "guide"
 coverImage: "/images/articles/understanding-large-language-models.webp"
 thumbnail: "/images/articles/thumbnails/understanding-large-language-models.webp"
 coverImageAlt: "Ordered translucent glass blocks connected by glowing indigo-blue optical filaments representing language model tokens"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Original editorial artwork â€” ItsMadhav"
 ---
 
 Large language models (LLMs) are now built into search engines, code editors, writing apps, and operating systems. Despite how fluent their answers sound, they work very differently from human reasoning or traditional databases.
 
-Understanding the basic mechanics helps you get far better results—and avoid trusting outputs that look confident but are wrong.
+Understanding the basic mechanics helps you get far better resultsâ€”and avoid trusting outputs that look confident but are wrong.
 
 ## Tokens, Not Words
 
-An LLM does not read sentences word-for-word the way you do. Instead, text is split into **tokens**—common words, word fragments, punctuation marks, or spaces.
+An LLM does not read sentences word-for-word the way you do. Instead, text is split into **tokens**â€”common words, word fragments, punctuation marks, or spaces.
 
 Every request you send and every response you receive is measured against a **context window**, which is the maximum number of tokens the model can attend to at once.
 
@@ -41,7 +41,7 @@ At their core, LLMs generate text one token at a time by estimating the most pro
 - **Strengths:** Summarizing long notes, drafting outlines, translating phrasing, explaining unfamiliar code, and brainstorming structured options.
 - **Weaknesses:** Fabricating plausible-sounding citations ("hallucinations"), struggling with exact arithmetic without tools, and relying on outdated training knowledge unless connected to live search.
 
-> Treat an LLM like a fast, knowledgeable drafting assistant—not an infallible source of record.
+> Treat an LLM like a fast, knowledgeable drafting assistantâ€”not an infallible source of record.
 
 ## What Makes a Good Prompt?
 

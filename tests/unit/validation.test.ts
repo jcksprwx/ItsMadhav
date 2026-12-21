@@ -8,7 +8,7 @@ describe('articleFrontmatterSchema', () => {
       description: 'A detailed description that satisfies the minimum length requirement.',
       category: 'Android',
       tags: ['Android', 'Privacy'],
-      author: 'ItsMadhav Editorial Team',
+      author: 'Madhav',
       publishedAt: '2026-12-15',
       draft: false,
     });
@@ -28,7 +28,7 @@ describe('articleFrontmatterSchema', () => {
       title: 'Valid Technology Explainer Headline',
       description: 'A detailed description that satisfies the minimum length requirement.',
       category: 'Unknown Category',
-      author: 'ItsMadhav Editorial Team',
+      author: 'Madhav',
       publishedAt: '2026-12-15',
     });
     expect(result.success).toBe(false);
@@ -39,7 +39,7 @@ describe('articleFrontmatterSchema', () => {
       title: 'Valid Technology Explainer Headline',
       description: 'A detailed description that satisfies the minimum length requirement.',
       category: 'Windows',
-      author: 'ItsMadhav Editorial Team',
+      author: 'Madhav',
       publishedAt: '2026-12-15',
       canonicalURL: 'not-a-valid-url',
     });

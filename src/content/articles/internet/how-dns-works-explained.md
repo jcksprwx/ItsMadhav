@@ -7,7 +7,7 @@ tags:
   - Web Fundamentals
   - Networking
   - HTTPS
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2026-12-02
 featured: false
 trending: false

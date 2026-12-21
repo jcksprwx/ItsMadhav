@@ -7,7 +7,7 @@ tags:
   - Frame Time
   - VRR
   - Display Tech
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2026-11-28
 featured: false
 trending: false
@@ -16,7 +16,7 @@ articleType: "guide"
 coverImage: "/images/articles/frame-rate-frame-time-and-vrr.webp"
 thumbnail: "/images/articles/thumbnails/frame-rate-frame-time-and-vrr.webp"
 coverImageAlt: "Angled curved PC gaming monitor glowing with smooth abstract violet and cyan motion light waves"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Original editorial artwork â€” ItsMadhav"
 ---
 
 Two PCs can report the exact same average frames per second (FPS) yet feel completely different to play. The difference usually comes down to **frame time consistency** and how your display synchronizes incoming frames.

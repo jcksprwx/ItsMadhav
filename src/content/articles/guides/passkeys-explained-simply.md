@@ -7,7 +7,7 @@ tags:
   - Authentication
   - Security
   - Explainers
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2026-12-04
 featured: false
 trending: true
@@ -16,7 +16,7 @@ articleType: "guide"
 coverImage: "/images/articles/passkeys-explained-simply.webp"
 thumbnail: "/images/articles/thumbnails/passkeys-explained-simply.webp"
 coverImageAlt: "Modern smartphone beside a sleek metallic hardware security key on a dark slate surface with blue rim lighting"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Original editorial artwork â€” ItsMadhav"
 ---
 
 Passkeys are gradually replacing passwords across major email, banking, and developer platforms. Instead of inventing and remembering a string of characters, your device uses cryptography to prove you are the account owner.

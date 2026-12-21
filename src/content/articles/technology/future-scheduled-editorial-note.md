@@ -5,7 +5,7 @@ category: "Technology"
 tags:
   - Scheduled
   - Internal
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2099-01-01
 featured: false
 trending: false

@@ -7,7 +7,7 @@ tags:
   - Data Protection
   - How-To
   - Storage
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2026-12-05
 featured: false
 trending: false

@@ -5,7 +5,7 @@ category: "Android"
 tags:
   - Draft
   - Internal
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2026-12-20
 featured: true
 trending: true

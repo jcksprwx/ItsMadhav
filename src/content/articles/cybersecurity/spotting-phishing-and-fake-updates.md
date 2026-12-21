@@ -1,13 +1,13 @@
 ---
 title: "Spotting Phishing Emails, Fake Updates, and Account Takeover Tricks"
-description: "Learn the practical warning signs of phishing messages, fraudulent browser prompts, and social engineering attacks—and what to do next."
+description: "Learn the practical warning signs of phishing messages, fraudulent browser prompts, and social engineering attacksâ€”and what to do next."
 category: "Cybersecurity & Privacy"
 tags:
   - Phishing
   - Cybersecurity
   - Online Safety
   - Privacy
-author: "ItsMadhav Editorial Team"
+author: "Madhav"
 publishedAt: 2026-12-03
 featured: false
 trending: false
@@ -16,10 +16,10 @@ articleType: "guide"
 coverImage: "/images/articles/spotting-phishing-and-fake-updates.webp"
 thumbnail: "/images/articles/thumbnails/spotting-phishing-and-fake-updates.webp"
 coverImageAlt: "Translucent dark glass envelope illuminated by a subtle crimson-and-blue optical scanner beam representing phishing detection"
-coverImageCaption: "Original editorial artwork — ItsMadhav"
+coverImageCaption: "Original editorial artwork â€” ItsMadhav"
 ---
 
-Most everyday account compromises do not start with Hollywood-style hacking—they start with a rushed click on a convincing message. Learning a few repeatable checks neutralizes the vast majority of phishing attempts.
+Most everyday account compromises do not start with Hollywood-style hackingâ€”they start with a rushed click on a convincing message. Learning a few repeatable checks neutralizes the vast majority of phishing attempts.
 
 ## Common Warning Signs
 
