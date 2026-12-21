@@ -20,7 +20,7 @@ Go to **Settings → Actions → General → Workflow permissions**:
 
 ## 3. Schedule & Manual Runs
 
-- **Automatic schedule:** Daily at `03:30 UTC` (**09:00 AM IST**).
+- **Automatic schedule:** Daily at `01:47 UTC` (**07:17 AM IST**).
 - **Manual run:** Go to the **Actions** tab → **Daily Auto-Publish (12 Categories)** → **Run workflow**. Leave `category` blank for all 12 categories, or pass a single slug like `android` or `windows`.
 
 ## 4. Duplicate Prevention & Updates

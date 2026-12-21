@@ -2,8 +2,8 @@ name: Daily Auto-Publish (12 Categories)
 
 on:
   schedule:
-    # Runs daily at 03:30 UTC (09:00 AM IST)
-    - cron: '30 3 * * *'
+    # Runs daily at 01:47 UTC (07:17 AM IST)
+    - cron: '47 1 * * *'
   workflow_dispatch:
     inputs:
       category:
