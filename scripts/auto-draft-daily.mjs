@@ -315,18 +315,23 @@ Return STRICT JSON matching this exact shape:
   "markdownBody": "Full Markdown body"
 }`;
 
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.55,
-        responseMimeType: 'application/json',
-      },
-    }),
-    signal: AbortSignal.timeout(90000),
-  });
+  let res;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.55,
+          responseMimeType: 'application/json',
+        },
+      }),
+      signal: AbortSignal.timeout(90000),
+    });
+    if (res.ok || (res.status !== 503 && res.status !== 429) || attempt === 2) break;
+    await new Promise((r) => setTimeout(r, 3500));
+  }
 
   if (!res.ok) {
     const errText = await res.text();
@@ -338,75 +343,138 @@ Return STRICT JSON matching this exact shape:
   if (!text) {
     throw new Error('Gemini API returned empty content.');
   }
-  return JSON.parse(text);
+  const cleaned = text.replace(/^```json\s*/i, '').replace(/\s*```$/, '').trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    // Strip unescaped ASCII control characters that occasionally appear inside long markdownBody strings
+    const sanitized = cleaned.replace(/[\u0000-\u001F\u007F]/g, (ch) =>
+      ch === '\n' || ch === '\r' || ch === '\t' ? ' ' : ''
+    );
+    return JSON.parse(sanitized);
+  }
 }
 
-async function fetchStockPhotoBuffer(query) {
+async function fetchStockPhotoBuffer(query, categoryName) {
+  const queries = [
+    query,
+    query.split(/\s+/).slice(0, 2).join(' '),
+    categoryName.split(/[&,]/)[0].trim(),
+  ].filter((q, i, arr) => q && q.length >= 3 && arr.indexOf(q) === i);
+
   // 1. Try Pexels API if key is configured
   if (PEXELS_API_KEY) {
+    for (const q of queries) {
+      try {
+        const pexelsUrl = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=5`;
+        const res = await fetch(pexelsUrl, {
+          headers: { Authorization: PEXELS_API_KEY },
+          signal: AbortSignal.timeout(12000),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const photo = json.photos?.[0];
+          const imgUrl = photo?.src?.large2x || photo?.src?.large;
+          if (imgUrl) {
+            const imgRes = await fetch(imgUrl, { signal: AbortSignal.timeout(15000) });
+            if (imgRes.ok) {
+              console.log(`  Image source: Pexels ("${q}")`);
+              return {
+                buffer: Buffer.from(await imgRes.arrayBuffer()),
+                caption: `Photo by ${photo.photographer} via Pexels`,
+              };
+            }
+          }
+        }
+      } catch (e) {
+        console.warn(`  Pexels lookup failed for "${q}":`, e.message);
+      }
+    }
+  }
+
+  // 2. Try Openverse API (free, no key — searches Wikimedia, Flickr CC, etc. with license filtering)
+  for (const q of queries) {
     try {
-      const pexelsUrl = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&orientation=landscape&per_page=5`;
-      const res = await fetch(pexelsUrl, {
-        headers: { Authorization: PEXELS_API_KEY },
+      const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&size=large&aspect_ratio=wide&page_size=8`;
+      const res = await fetch(ovUrl, {
+        headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
         signal: AbortSignal.timeout(12000),
       });
       if (res.ok) {
         const json = await res.json();
-        const photo = json.photos?.[0];
-        const imgUrl = photo?.src?.large2x || photo?.src?.large;
-        if (imgUrl) {
-          const imgRes = await fetch(imgUrl, { signal: AbortSignal.timeout(15000) });
+        for (const item of json.results || []) {
+          if (!item.url || (item.width && item.width < 800)) continue;
+          try {
+            const imgRes = await fetch(item.url, {
+              headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
+              signal: AbortSignal.timeout(12000),
+            });
+            const ct = imgRes.headers.get('content-type') || '';
+            if (imgRes.ok && /image\/(jpeg|png|webp)/i.test(ct)) {
+              const creator = (item.creator || 'Openverse contributor').slice(0, 50);
+              const license = (item.license || 'CC').toUpperCase();
+              console.log(`  Image source: Openverse/${item.source || 'cc'} ("${q}")`);
+              return {
+                buffer: Buffer.from(await imgRes.arrayBuffer()),
+                caption: `Photo: ${creator} (${license} via ${item.source || 'Openverse'})`,
+              };
+            }
+          } catch {
+            // Try next candidate
+          }
+        }
+      } else {
+        console.warn(`  Openverse HTTP ${res.status} for "${q}"`);
+      }
+    } catch (e) {
+      console.warn(`  Openverse lookup failed for "${q}":`, e.message);
+    }
+  }
+
+  // 3. Try Wikimedia Commons API directly
+  for (const q of queries) {
+    try {
+      const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
+      const res = await fetch(wikiUrl, {
+        headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
+        signal: AbortSignal.timeout(12000),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const pages = Object.values(json.query?.pages || {});
+        for (const page of pages) {
+          const info = page.imageinfo?.[0];
+          if (!info || info.width < 800 || info.width <= info.height) continue;
+          if (!/image\/(jpeg|png)/i.test(info.mime || '')) continue;
+          const license = info.extmetadata?.LicenseShortName?.value || '';
+          if (!/(public domain|cc0|cc by)/i.test(license)) continue;
+          const imgUrl = info.thumburl || info.url;
+          const imgRes = await fetch(imgUrl, {
+            headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; editorial@itsmadhav.in)' },
+            signal: AbortSignal.timeout(15000),
+          });
           if (imgRes.ok) {
+            const artist = (info.extmetadata?.Artist?.value || 'Wikimedia contributor')
+              .replace(/<[^>]+>/g, '')
+              .replace(/\s+/g, ' ')
+              .trim()
+              .slice(0, 50);
+            console.log(`  Image source: Wikimedia Commons ("${q}")`);
             return {
               buffer: Buffer.from(await imgRes.arrayBuffer()),
-              caption: `Photo by ${photo.photographer} via Pexels`,
+              caption: `Photo: ${artist} (${license} via Wikimedia Commons)`,
             };
           }
         }
+      } else {
+        console.warn(`  Wikimedia HTTP ${res.status} for "${q}"`);
       }
-    } catch {
-      // Fall through to Wikimedia Commons
+    } catch (e) {
+      console.warn(`  Wikimedia lookup failed for "${q}":`, e.message);
     }
   }
 
-  // 2. Try Wikimedia Commons (Public Domain / CC-BY / CC-BY-SA)
-  try {
-    const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(query)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
-    const res = await fetch(wikiUrl, {
-      headers: { 'User-Agent': 'ItsMadhavAutoDraft/1.0 (+https://itsmadhav.in)' },
-      signal: AbortSignal.timeout(12000),
-    });
-    if (res.ok) {
-      const json = await res.json();
-      const pages = Object.values(json.query?.pages || {});
-      for (const page of pages) {
-        const info = page.imageinfo?.[0];
-        if (!info || info.width < 900 || info.width <= info.height) continue;
-        if (!/image\/(jpeg|png)/i.test(info.mime || '')) continue;
-        const license = info.extmetadata?.LicenseShortName?.value || '';
-        if (!/(public domain|cc0|cc by)/i.test(license)) continue;
-        const imgUrl = info.thumburl || info.url;
-        const imgRes = await fetch(imgUrl, {
-          headers: { 'User-Agent': 'ItsMadhavAutoDraft/1.0 (+https://itsmadhav.in)' },
-          signal: AbortSignal.timeout(15000),
-        });
-        if (imgRes.ok) {
-          const artist = (info.extmetadata?.Artist?.value || 'Wikimedia contributor')
-            .replace(/<[^>]+>/g, '')
-            .replace(/\s+/g, ' ')
-            .trim()
-            .slice(0, 50);
-          return {
-            buffer: Buffer.from(await imgRes.arrayBuffer()),
-            caption: `Photo: ${artist} (${license} via Wikimedia Commons)`,
-          };
-        }
-      }
-    }
-  } catch {
-    // Fall through to branded fallback
-  }
-
+  console.warn(`  No stock/wiki image found for "${query}"; using branded artwork fallback.`);
   return null;
 }
 
@@ -437,7 +505,7 @@ async function saveArticleImages(slug, category, imageQuery) {
   const thumbOut = path.join(THUMB_DIR, `${slug}.webp`);
   const bodyOut = path.join(BODY_IMG_DIR, `${slug}-ref.webp`);
 
-  const fetched = await fetchStockPhotoBuffer(imageQuery);
+  const fetched = await fetchStockPhotoBuffer(imageQuery, category.name);
   const srcBuffer = fetched?.buffer || (await generateFallbackSvgBuffer(category));
   const caption = fetched?.caption || 'Original editorial artwork — ItsMadhav';
 
