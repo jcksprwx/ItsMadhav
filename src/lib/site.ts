@@ -88,14 +88,14 @@ export const AUTHORS: Record<string, AuthorProfile> = {
     name: 'Madhav',
     role: 'Author',
     bio: 'Madhav writes, fact-checks, publishes articles, and manages ItsMadhav—covering Android, Windows, AI, software workflows, cybersecurity, web engineering, and open-source tools.',
-    avatar: '/images/author-madhav.webp',
+    avatar: '/images/author-madhav.webp?v=2',
     url: '/about',
   },
   'ItsMadhav Editorial Team': {
     name: 'Madhav',
     role: 'Author',
     bio: 'Madhav writes, fact-checks, publishes articles, and manages ItsMadhav—covering Android, Windows, AI, software workflows, cybersecurity, web engineering, and open-source tools.',
-    avatar: '/images/author-madhav.webp',
+    avatar: '/images/author-madhav.webp?v=2',
     url: '/about',
   },
 };
