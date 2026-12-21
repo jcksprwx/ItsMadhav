@@ -211,10 +211,10 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
 
       {/* Expand-to-left inline live search bar */}
       <div
-        className={`absolute right-0 top-0 z-50 flex h-9 items-center gap-2 overflow-hidden rounded-full border bg-[var(--color-bg-elevated)] px-3 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`z-50 flex h-9 items-center gap-2 overflow-hidden rounded-full border bg-[var(--color-bg-elevated)] px-3 shadow-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open
-            ? 'w-[min(420px,calc(100vw-6rem))] border-[var(--color-accent)] opacity-100 ring-2 ring-blue-500/20'
-            : 'pointer-events-none w-9 border-transparent opacity-0'
+            ? 'fixed left-3 right-3 top-[14px] border-[var(--color-accent)] opacity-100 ring-2 ring-blue-500/20 sm:absolute sm:left-auto sm:right-0 sm:top-0 sm:w-[420px]'
+            : 'pointer-events-none absolute right-0 top-0 w-9 border-transparent opacity-0'
         }`}
         aria-hidden={!open}
       >
@@ -256,9 +256,10 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
             triggerRef.current?.focus();
           }}
           aria-label="Close search"
-          className="inline-flex h-6 shrink-0 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-1.5 font-mono text-[10px] font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)] cursor-pointer"
+          className="inline-flex h-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-1.5 font-mono text-[10px] font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)] cursor-pointer"
         >
-          Esc
+          <span className="hidden sm:inline">Esc</span>
+          <X className="h-3.5 w-3.5 sm:hidden" aria-hidden="true" />
         </button>
       </div>
 
