@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { getAllPublishedArticles, type EnrichedArticle } from '@/lib/content';
+import { siteConfig } from '@/lib/site';
+
+export async function getStaticPaths() {
+  const allArticles = await getAllPublishedArticles();
+  const perPage = siteConfig.postsPerPage;
+  const totalPages = Math.ceil(allArticles.length / perPage);
+
+  const paths = [];
+  for (let page = 2; page <= totalPages; page++) {
+    const start = (page - 1) * perPage;
+    paths.push({
+      params: { page: String(page) },
+      props: {
+        pageNumber: page,
+        totalPages,
+        articles: allArticles.slice(start, start + perPage),
+      },
+    });
+  }
+  return paths;
+}
+
+interface Props {
+  pageNumber: number;
+  totalPages: number;
+  articles: EnrichedArticle[];
+}
+
+const { pageNumber, totalPages, articles } = Astro.props;
+const prevUrl = pageNumber === 2 ? '/news' : `/news/${pageNumber - 1}`;
+const nextUrl = pageNumber < totalPages ? `/news/${pageNumber + 1}` : null;
+---
+
+<BaseLayout
+  title={`Latest Articles — Page ${pageNumber}`}
+  description={`Archive page ${pageNumber} of technology articles and guides on ItsMadhav.`}
+>
+  <div class="container-editorial py-10 sm:py-14">
+    <header class="border-b border-[var(--color-border)] pb-8">
+      <p class="section-kicker">Archive · Page {pageNumber}</p>
+      <h1 class="mt-2 font-serif text-3xl font-bold sm:text-4xl">
+        Latest News &amp; Articles
+      </h1>
+    </header>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article) => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+
+    <nav aria-label="Pagination" class="mt-12 flex items-center justify-center gap-3">
+      <a
+        href={prevUrl}
+        class="rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] px-4 py-2 text-sm font-semibold hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+      >
+        ← Previous
+      </a>
+      <span class="text-sm text-[var(--color-text-muted)]">
+        Page {pageNumber} of {totalPages}
+      </span>
+      {nextUrl && (
+        <a
+          href={nextUrl}
+          class="rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] px-4 py-2 text-sm font-semibold hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+        >
+          Next →
+        </a>
+      )}
+    </nav>
+  </div>
+</BaseLayout>

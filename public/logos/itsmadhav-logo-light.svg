@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" fill="none">
+  <rect x="0" y="6" width="44" height="44" rx="10" fill="#0F172A"/>
+  <path d="M9 39V17h5.2L22 29.8 29.8 17H35v22h-4.9V25.6L24.2 35h-4.4l-5.9-9.4V39H9z" fill="#F8FAFC"/>
+  <rect x="9" y="17" width="5.2" height="4.5" rx="0.8" fill="#2563EB"/>
+  <rect x="29.8" y="34.5" width="5.2" height="4.5" rx="0.8" fill="#3B82F6"/>
+  <text x="56" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" letter-spacing="-0.8" fill="#0F172A">Its<tspan fill="#2563EB">Madhav</tspan></text>
+</svg>

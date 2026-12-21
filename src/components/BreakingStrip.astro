@@ -1,0 +1,67 @@
+---
+import type { EnrichedArticle } from '@/lib/content';
+import { getArticleUrl } from '@/lib/articles';
+
+interface Props {
+  article?: EnrichedArticle;
+}
+
+const { article } = Astro.props;
+---
+
+{
+  article && (
+    <div
+      id="breaking-strip"
+      data-breaking-slug={article.slug}
+      class="border-b border-[var(--color-border)] bg-[var(--color-bg-elevated)]"
+      role="region"
+      aria-label="Featured bulletin"
+    >
+      <div class="container-editorial flex items-center justify-between gap-3 py-2 text-xs sm:text-sm">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span class="shrink-0 rounded bg-[var(--color-breaking)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+            Featured
+          </span>
+          <a
+            href={getArticleUrl(article.slug)}
+            class="truncate font-medium text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
+          >
+            {article.title}
+          </a>
+        </div>
+        <button
+          type="button"
+          id="dismiss-breaking"
+          aria-label="Dismiss featured strip"
+          class="shrink-0 rounded px-1.5 py-0.5 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text)] cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  const strip = document.getElementById('breaking-strip');
+  const dismiss = document.getElementById('dismiss-breaking');
+  if (strip) {
+    const slug = strip.getAttribute('data-breaking-slug') || '';
+    try {
+      if (sessionStorage.getItem(`dismiss-breaking-${slug}`) === '1') {
+        strip.classList.add('hidden');
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    dismiss?.addEventListener('click', () => {
+      strip.classList.add('hidden');
+      try {
+        sessionStorage.setItem(`dismiss-breaking-${slug}`, '1');
+      } catch {
+        // Ignore
+      }
+    });
+  }
+</script>

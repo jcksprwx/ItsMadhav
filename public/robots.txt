@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Disallow search query parameter crawl traps
+Disallow: /search?
+
+# Sitemaps
+Sitemap: https://itsmadhav.in/sitemap-index.xml

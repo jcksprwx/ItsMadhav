@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CATEGORIES } from '@/lib/categories';
+---
+
+<BaseLayout
+  title="Page Not Found — ItsMadhav"
+  description="The page you requested could not be found on ItsMadhav."
+  noindex={true}
+>
+  <div class="container-editorial py-20 text-center">
+    <p class="font-mono text-sm font-semibold text-[var(--color-accent)]">404</p>
+    <h1 class="mt-2 font-serif text-4xl font-bold sm:text-5xl">Page not found</h1>
+    <p class="mx-auto mt-4 max-w-md text-base text-[var(--color-text-secondary)]">
+      The article or page you are looking for may have been moved, renamed, or does not exist.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-lg bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-accent-hover)]"
+      >
+        Back to home
+      </a>
+      <a
+        href="/search"
+        class="rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+      >
+        Search articles
+      </a>
+    </div>
+
+    <div class="mx-auto mt-14 max-w-2xl border-t border-[var(--color-border)] pt-8">
+      <p class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+        Browse popular categories
+      </p>
+      <div class="mt-4 flex flex-wrap justify-center gap-2">
+        {CATEGORIES.slice(0, 8).map((cat) => (
+          <a
+            href={`/category/${cat.slug}`}
+            class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1 text-xs font-medium text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          >
+            {cat.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

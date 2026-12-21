@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="WINDOWS editorial cover">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071826"/>
+      <stop offset="100%" stop-color="#0C2D48"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#071826" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g transform="translate(971, 347)" opacity="0.9">
+    <circle r="190" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
+    <circle r="135" fill="none" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="10 8"/>
+    <rect x="-86" y="-86" width="172" height="172" rx="28" fill="#0284C7" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2" transform="rotate(33)"/>
+    <rect x="-46" y="-46" width="92" height="92" rx="16" fill="#38BDF8" fill-opacity="0.28" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5" transform="rotate(0)"/>
+    <circle r="14" fill="#38BDF8"/>
+  </g>
+  <line x1="80" y1="88" x2="180" y2="88" stroke="#38BDF8" stroke-width="4"/>
+  <text x="80" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#38BDF8">WINDOWS</text>
+  <g transform="translate(80, 496)">
+    <rect width="40" height="40" rx="8" fill="#FFFFFF" fill-opacity="0.1"/>
+    <path d="M9 30V10h4.5L20 21.2 26.5 10H31v20h-4.2V18.2L21.8 26h-3.6l-5-7.8V30H9z" fill="#F8FAFC"/>
+    <text x="56" y="29" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#F8FAFC">Its<tspan fill="#38BDF8">Madhav</tspan></text>
+  </g>
+</svg>

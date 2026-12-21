@@ -1,0 +1,33 @@
+---
+import { siteConfig } from '@/lib/site';
+
+interface Props {
+  slotId?: string;
+  label?: string;
+}
+
+const { slotId = '', label = 'Advertisement' } = Astro.props;
+const clientId = siteConfig.ads.clientId;
+const isEnabled = Boolean(clientId && slotId);
+---
+
+{/* Renders nothing when advertising is disabled — no empty ad spaces */}
+{
+  isEnabled && (
+    <aside
+      class="my-8 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-3 text-center"
+      aria-label={label}
+    >
+      <p class="mb-1 text-[10px] font-semibold uppercase tracking-widest text-[var(--color-text-muted)]">
+        {label}
+      </p>
+      <ins
+        class="adsbygoogle block"
+        data-ad-client={clientId}
+        data-ad-slot={slotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </aside>
+  )
+}

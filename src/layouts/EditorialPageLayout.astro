@@ -1,0 +1,50 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  kicker?: string;
+  lastUpdated?: string;
+}
+
+const {
+  title,
+  description,
+  kicker = 'Publication',
+  lastUpdated = 'December 21, 2026',
+} = Astro.props;
+
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: 'Home', url: '/' },
+    { name: title, url: Astro.url.pathname },
+  ]),
+];
+---
+
+<BaseLayout title={`${title} — ItsMadhav`} description={description} jsonLd={jsonLd}>
+  <article class="container-editorial py-10 sm:py-16">
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[var(--color-text-muted)]">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-[var(--color-accent)] hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-[var(--color-text-secondary)]">{title}</li>
+      </ol>
+    </nav>
+
+    <header class="max-w-3xl border-b border-[var(--color-border)] pb-8">
+      <p class="section-kicker">{kicker}</p>
+      <h1 class="mt-2 font-serif text-[clamp(2rem,1.6rem+1.8vw,3rem)] font-bold">
+        {title}
+      </h1>
+      <p class="mt-3 text-base text-[var(--color-text-secondary)] sm:text-lg">{description}</p>
+      <p class="mt-4 text-xs text-[var(--color-text-muted)]">Last updated: {lastUpdated}</p>
+    </header>
+
+    <div class="article-prose mt-10">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

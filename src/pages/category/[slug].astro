@@ -1,0 +1,25 @@
+---
+import CategoryLayout from '@/layouts/CategoryLayout.astro';
+import { CATEGORIES, getCategorySlug, type CategoryDefinition } from '@/lib/categories';
+import { getAllPublishedArticles, type EnrichedArticle } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const allArticles = await getAllPublishedArticles();
+  return CATEGORIES.map((category) => ({
+    params: { slug: category.slug },
+    props: {
+      category,
+      articles: allArticles.filter((a) => getCategorySlug(a.category) === category.slug),
+    },
+  }));
+}
+
+interface Props {
+  category: CategoryDefinition;
+  articles: EnrichedArticle[];
+}
+
+const { category, articles } = Astro.props;
+---
+
+<CategoryLayout category={category} articles={articles} />

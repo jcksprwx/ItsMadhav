@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-build:
+    name: Validate, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate article frontmatter and images
+        run: npm run validate:content
+
+      - name: Run Astro & TypeScript checks
+        run: npm run check
+
+      - name: Run unit tests
+        run: npm run test
+
+      - name: Build production site and Pagefind search index
+        run: npm run build
+
+      - name: Run integration checks on built output
+        run: npx vitest run tests/integration/build-output.test.ts
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: itsmadhav-dist
+          path: dist
+          retention-days: 7

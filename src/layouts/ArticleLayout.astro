@@ -1,0 +1,333 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TableOfContents, { type HeadingItem } from '@/components/TableOfContents.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import GiscusComments from '@/components/GiscusComments.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import type { EnrichedArticle } from '@/lib/content';
+import { formatDate, getArticleUrl } from '@/lib/articles';
+import { getCategorySlug } from '@/lib/categories';
+import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo';
+import { getAuthorProfile, siteConfig } from '@/lib/site';
+
+interface Props {
+  article: EnrichedArticle;
+  headings: HeadingItem[];
+  relatedArticles: EnrichedArticle[];
+}
+
+const { article, headings, relatedArticles } = Astro.props;
+const catSlug = getCategorySlug(article.category);
+const author = getAuthorProfile(article.author);
+const cover = article.coverImage || `/images/covers/${catSlug}.svg`;
+const coverAlt = article.coverImageAlt || `${article.title} cover illustration`;
+const articleUrl = `${siteConfig.url}${getArticleUrl(article.slug)}`;
+const shareTitle = encodeURIComponent(article.title);
+const shareUrl = encodeURIComponent(articleUrl);
+
+const showUpdated =
+  article.updatedAt &&
+  article.updatedAt.getTime() > article.publishedAt.getTime();
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: article.category, url: `/category/${catSlug}` },
+  { name: article.title, url: getArticleUrl(article.slug) },
+];
+
+const jsonLd = [
+  buildArticleJsonLd({
+    title: article.title,
+    description: article.description,
+    url: article.canonicalURL || articleUrl,
+    author: article.author,
+    publishedAt: article.publishedAt,
+    updatedAt: article.updatedAt,
+    image: cover,
+    category: article.category,
+    tags: article.tags,
+    articleType: article.articleType,
+  }),
+  buildBreadcrumbJsonLd(breadcrumbs),
+];
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.description}
+  image={cover}
+  canonicalURL={article.canonicalURL}
+  ogType="article"
+  publishedTime={article.publishedAt.toISOString()}
+  modifiedTime={(article.updatedAt || article.publishedAt).toISOString()}
+  author={article.author}
+  jsonLd={jsonLd}
+>
+  <div id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <article class="container-editorial py-8 sm:py-12" data-pagefind-body>
+    <!-- Hidden metadata for Pagefind filtering -->
+    <span class="sr-only" data-pagefind-filter="category">{article.category}</span>
+    <span class="sr-only" data-pagefind-meta="title">{article.title}</span>
+    <span class="sr-only" data-pagefind-meta="category">{article.category}</span>
+
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="mb-6 text-xs text-[var(--color-text-muted)]" data-pagefind-ignore>
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-[var(--color-accent)] hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a href={`/category/${catSlug}`} class="hover:text-[var(--color-accent)] hover:underline">
+            {article.category}
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="truncate max-w-[260px] sm:max-w-md text-[var(--color-text-secondary)]" aria-current="page">
+          {article.title}
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <a
+          href={`/category/${catSlug}`}
+          class="rounded-full bg-[var(--color-accent-soft)] px-3 py-1 font-bold uppercase tracking-wider text-[var(--color-accent-text)] hover:opacity-90"
+        >
+          {article.category}
+        </a>
+        <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-0.5 font-medium capitalize text-[var(--color-text-secondary)]">
+          {article.articleType}
+        </span>
+      </div>
+
+      <h1 class="mt-4 font-serif text-[clamp(2rem,1.6rem+2vw,3.15rem)] font-bold leading-[1.12] tracking-tight text-[var(--color-text)]">
+        {article.title}
+      </h1>
+
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-text-secondary)] sm:text-xl">
+        {article.description}
+      </p>
+
+      <!-- Byline & Dates -->
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[var(--color-border)] py-3.5 text-sm text-[var(--color-text-secondary)]">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-accent)] text-xs font-bold text-white" aria-hidden="true">
+            {author.name.charAt(0)}
+          </span>
+          <a href={author.url} class="font-semibold text-[var(--color-text)] hover:text-[var(--color-accent)]">
+            {author.name}
+          </a>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[var(--color-text-muted)]">
+          <span>
+            Published{' '}
+            <time datetime={article.publishedAt.toISOString()} class="font-medium text-[var(--color-text-secondary)]">
+              {formatDate(article.publishedAt, 'long')}
+            </time>
+          </span>
+          {showUpdated && article.updatedAt && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Updated{' '}
+                <time datetime={article.updatedAt.toISOString()} class="font-medium text-[var(--color-text-secondary)]">
+                  {formatDate(article.updatedAt, 'long')}
+                </time>
+              </span>
+            </>
+          )}
+          <span aria-hidden="true">·</span>
+          <span>{article.readingTimeLabel}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Featured Cover Image -->
+    <figure class="mt-8 max-w-5xl">
+      <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+        <img
+          src={cover}
+          alt={coverAlt}
+          width="1200"
+          height="630"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="aspect-[16/9] w-full object-cover"
+        />
+      </div>
+      {article.coverImageCaption && (
+        <figcaption class="mt-2 text-xs text-[var(--color-text-muted)]">
+          {article.coverImageCaption}
+        </figcaption>
+      )}
+    </figure>
+
+    <!-- Main Body + Sidebar TOC -->
+    <div class="mt-10 grid gap-10 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-8">
+        <!-- Mobile collapsible Table of Contents -->
+        {headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0 && (
+          <details class="mb-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 lg:hidden" data-pagefind-ignore>
+            <summary class="cursor-pointer text-sm font-semibold text-[var(--color-text)]">
+              Table of contents
+            </summary>
+            <ul class="mt-3 space-y-1.5 text-sm">
+              {headings
+                .filter((h) => h.depth >= 2 && h.depth <= 3)
+                .map((h) => (
+                  <li class={h.depth === 3 ? 'pl-4' : ''}>
+                    <a href={`#${h.slug}`} class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </details>
+        )}
+
+        <div class="article-prose" id="article-body">
+          <slot />
+        </div>
+
+        <AdSlot slotId="article-bottom" />
+
+        <!-- Tags -->
+        {article.tags.length > 0 && (
+          <div class="mt-10 flex flex-wrap items-center gap-2 border-t border-[var(--color-border)] pt-6" data-pagefind-ignore>
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Tags:</span>
+            {article.tags.map((tag) => (
+              <a
+                href={`/search?q=${encodeURIComponent(tag)}`}
+                class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+              >
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )}
+
+        <!-- Share Controls -->
+        <div class="mt-6 flex flex-wrap items-center gap-2" data-pagefind-ignore>
+          <span class="mr-1 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Share:</span>
+          <a
+            href={`https://x.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          >
+            Share on X
+          </a>
+          <a
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          >
+            LinkedIn
+          </a>
+          <button
+            type="button"
+            id="copy-article-link"
+            data-url={articleUrl}
+            class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] cursor-pointer"
+          >
+            Copy link
+          </button>
+        </div>
+
+        <!-- Author Bio -->
+        <section class="mt-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-6" aria-label="About the author" data-pagefind-ignore>
+          <div class="flex items-start gap-4">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] font-serif text-lg font-bold text-white" aria-hidden="true">
+              {author.name.charAt(0)}
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">{author.role}</p>
+              <h2 class="mt-0.5 font-serif text-xl font-bold text-[var(--color-text)]">{author.name}</h2>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">{author.bio}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Optional Giscus Discussion -->
+        <GiscusComments />
+      </div>
+
+      <!-- Sticky Desktop Sidebar -->
+      <aside class="hidden lg:block lg:col-span-4" data-pagefind-ignore>
+        <div class="sticky top-[calc(var(--header-height)+1.5rem)] space-y-6">
+          <TableOfContents headings={headings} />
+
+          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5">
+            <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+              Editorial Standards
+            </h2>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+              ItsMadhav prioritizes primary sources, verified facts, and clear corrections.
+            </p>
+            <a href="/editorial-policy" class="mt-3 inline-block text-xs font-semibold text-[var(--color-accent)] hover:underline">
+              Read our editorial policy →
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Articles -->
+    {relatedArticles.length > 0 && (
+      <section class="mt-16 border-t border-[var(--color-border)] pt-10" aria-labelledby="related-heading" data-pagefind-ignore>
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <p class="section-kicker">Keep Reading</p>
+            <h2 id="related-heading" class="mt-1 font-serif text-2xl font-bold sm:text-3xl">
+              Related Articles
+            </h2>
+          </div>
+          <a href={`/category/${catSlug}`} class="text-sm font-semibold text-[var(--color-accent)] hover:underline">
+            More in {article.category} →
+          </a>
+        </div>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedArticles.map((related) => (
+            <ArticleCard article={related} />
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <script>
+    const progress = document.getElementById('reading-progress');
+    const bodyEl = document.getElementById('article-body');
+    if (progress && bodyEl) {
+      const updateProgress = () => {
+        const rect = bodyEl.getBoundingClientRect();
+        const total = bodyEl.offsetHeight - window.innerHeight * 0.45;
+        const scrolled = -rect.top;
+        const pct = Math.min(100, Math.max(0, total > 0 ? (scrolled / total) * 100 : 100));
+        progress.style.width = `${pct}%`;
+        progress.setAttribute('aria-valuenow', String(Math.round(pct)));
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    }
+
+    const copyBtn = document.getElementById('copy-article-link');
+    copyBtn?.addEventListener('click', async () => {
+      const url = copyBtn.getAttribute('data-url') || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      } catch {
+        copyBtn.textContent = 'Copy failed';
+      }
+    });
+  </script>
+</BaseLayout>

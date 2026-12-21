@@ -1,0 +1,13 @@
+# Cloudflare Pages redirects
+# Canonical redirect for common category aliases
+/category/tech/* /category/technology/:splat 301
+/category/tech /category/technology 301
+/category/open-source /category/github 301
+/category/security /category/cybersecurity 301
+/privacy /privacy-policy 301
+/terms-and-conditions /terms 301
+/editorial /editorial-policy 301
+/corrections /corrections-policy 301
+/rss /rss.xml 301
+/feed /rss.xml 301
+/sitemap.xml /sitemap-index.xml 301

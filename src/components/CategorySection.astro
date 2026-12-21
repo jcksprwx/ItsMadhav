@@ -1,0 +1,40 @@
+---
+import type { EnrichedArticle } from '@/lib/content';
+import type { CategoryDefinition } from '@/lib/categories';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+  category: CategoryDefinition;
+  articles: EnrichedArticle[];
+  kicker?: string;
+}
+
+const { category, articles, kicker } = Astro.props;
+---
+
+{
+  articles.length > 0 && (
+    <section class="mt-14" aria-labelledby={`section-${category.slug}`}>
+      <div class="section-rule flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="section-kicker">{kicker || category.name}</p>
+          <h2 id={`section-${category.slug}`} class="mt-1 font-serif text-2xl font-bold sm:text-3xl">
+            {category.homepageSectionTitle}
+          </h2>
+        </div>
+        <a
+          href={`/category/${category.slug}`}
+          class="text-sm font-semibold text-[var(--color-accent)] hover:underline"
+        >
+          View all {category.shortName} →
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {articles.slice(0, 3).map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    </section>
+  )
+}

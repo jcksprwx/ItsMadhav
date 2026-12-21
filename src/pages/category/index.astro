@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CATEGORIES, getCategorySlug } from '@/lib/categories';
+import { getAllPublishedArticles } from '@/lib/content';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
+
+const allArticles = await getAllPublishedArticles();
+const counts = new Map<string, number>();
+for (const article of allArticles) {
+  const slug = getCategorySlug(article.category);
+  counts.set(slug, (counts.get(slug) || 0) + 1);
+}
+
+const jsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: 'Home', url: '/' },
+    { name: 'Categories', url: '/category' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="All Categories — ItsMadhav"
+  description="Explore all 12 technology categories on ItsMadhav: Android, Windows, AI, software, cybersecurity, gadgets, guides, tutorials, and open source."
+  jsonLd={jsonLd}
+>
+  <div class="container-editorial py-10 sm:py-14">
+    <header class="border-b border-[var(--color-border)] pb-8">
+      <p class="section-kicker">Directory</p>
+      <h1 class="mt-2 font-serif text-[clamp(2rem,1.6rem+1.8vw,3rem)] font-bold">
+        All Categories
+      </h1>
+      <p class="mt-3 max-w-2xl text-base text-[var(--color-text-secondary)] sm:text-lg">
+        Browse every editorial desk on ItsMadhav—from operating system updates and AI explainers to practical tutorials and open-source software.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {CATEGORIES.map((cat) => {
+        const count = counts.get(cat.slug) || 0;
+        return (
+          <a
+            href={`/category/${cat.slug}`}
+            class="editorial-card group flex flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-6"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="h-2.5 w-2.5 rounded-full"
+                style={`background-color: ${cat.accentColor}`}
+                aria-hidden="true"
+              />
+              <span class="text-xs font-semibold text-[var(--color-text-muted)]">
+                {count} {count === 1 ? 'article' : 'articles'}
+              </span>
+            </div>
+            <h2 class="mt-4 font-serif text-xl font-bold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+              {cat.name}
+            </h2>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+              {cat.description}
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {cat.subtopics.slice(0, 3).map((topic) => (
+                <span class="rounded bg-[var(--color-bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--color-text-muted)]">
+                  {topic}
+                </span>
+              ))}
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import { siteConfig } from '@/lib/site';
+
+const endpoint = siteConfig.newsletter.endpoint;
+const isConfigured = Boolean(endpoint && endpoint.trim().length > 0);
+---
+
+<section
+  class="mt-16 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-6 sm:p-10"
+  aria-labelledby="newsletter-heading"
+>
+  <div class="grid items-center gap-6 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <p class="section-kicker">Editorial Dispatch</p>
+      <h2 id="newsletter-heading" class="mt-1.5 font-serif text-2xl font-bold sm:text-3xl">
+        Technology explained, delivered cleanly.
+      </h2>
+      <p class="mt-2 max-w-xl text-sm leading-relaxed text-[var(--color-text-secondary)] sm:text-base">
+        Get thoughtful summaries of major Android, Windows, AI, and open-source developments—no spam, no clickbait.
+      </p>
+    </div>
+
+    <div class="lg:col-span-5">
+      {
+        isConfigured ? (
+          <form action={endpoint} method="post" class="space-y-3" novalidate>
+            <div class="flex flex-col gap-2 sm:flex-row">
+              <label for="newsletter-email" class="sr-only">
+                Email address
+              </label>
+              <input
+                id="newsletter-email"
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                autocomplete="email"
+                class="w-full flex-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3.5 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="shrink-0 rounded-lg bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] cursor-pointer"
+              >
+                Subscribe
+              </button>
+            </div>
+            <p class="text-xs text-[var(--color-text-muted)]">
+              By subscribing you agree to our{' '}
+              <a href="/privacy-policy" class="underline hover:text-[var(--color-accent)]">
+                Privacy Policy
+              </a>
+              . Unsubscribe anytime.
+            </p>
+          </form>
+        ) : (
+          <div class="rounded-xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg-subtle)] p-4 text-sm text-[var(--color-text-secondary)]">
+            <p class="font-semibold text-[var(--color-text)]">Newsletter sign-up is not yet active.</p>
+            <p class="mt-1 text-xs leading-relaxed">
+              In the meantime, follow new articles via our{' '}
+              <a href="/rss.xml" class="font-medium text-[var(--color-accent)] underline">
+                RSS feed
+              </a>{' '}
+              or{' '}
+              <a href="/atom.xml" class="font-medium text-[var(--color-accent)] underline">
+                Atom feed
+              </a>
+              . (Configure <code class="font-mono text-[11px]">PUBLIC_NEWSLETTER_ENDPOINT</code> to enable.)
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
