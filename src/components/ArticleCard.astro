@@ -22,7 +22,7 @@ const alt = article.coverImageAlt || `${article.title} cover illustration`;
 {
   variant === 'standard' && (
     <article class="editorial-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[var(--shadow-xs)]">
-      <a href={url} class="block aspect-[16/10] overflow-hidden bg-[var(--color-bg-subtle)]" tabindex="-1" aria-hidden="true">
+      <a href={url} class="block overflow-hidden bg-[var(--color-bg-subtle)]" tabindex="-1" aria-hidden="true">
         <img
           src={cover}
           alt={alt}
@@ -30,7 +30,7 @@ const alt = article.coverImageAlt || `${article.title} cover illustration`;
           height="360"
           loading="lazy"
           decoding="async"
-          class="card-img h-full w-full object-cover"
+          class="card-img aspect-[16/9] max-h-[155px] w-full object-cover"
         />
       </a>
       <div class="flex flex-1 flex-col p-5">
@@ -67,10 +67,10 @@ const alt = article.coverImageAlt || `${article.title} cover illustration`;
 
 {
   variant === 'horizontal' && (
-    <article class="editorial-card group grid gap-4 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-3.5 shadow-[var(--shadow-xs)] sm:grid-cols-12 sm:p-4">
+    <article class="editorial-card group flex flex-col gap-4 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-3.5 shadow-[var(--shadow-xs)] sm:flex-row sm:items-center sm:p-4">
       <a
         href={url}
-        class="block aspect-[16/10] overflow-hidden rounded-xl bg-[var(--color-bg-subtle)] sm:col-span-4"
+        class="block aspect-[16/9] w-full shrink-0 overflow-hidden rounded-xl bg-[var(--color-bg-subtle)] sm:h-[112px] sm:w-[184px]"
         tabindex="-1"
         aria-hidden="true"
       >
@@ -84,7 +84,7 @@ const alt = article.coverImageAlt || `${article.title} cover illustration`;
           class="card-img h-full w-full object-cover"
         />
       </a>
-      <div class="flex flex-col justify-between py-0.5 sm:col-span-8">
+      <div class="flex min-w-0 flex-1 flex-col justify-between py-0.5">
         <div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <a

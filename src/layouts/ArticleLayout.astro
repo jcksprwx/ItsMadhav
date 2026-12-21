@@ -151,8 +151,8 @@ const jsonLd = [
     </header>
 
     <!-- Featured Cover Image -->
-    <figure class="mt-8 max-w-5xl">
-      <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-[var(--shadow-sm)]">
+    <figure class="mt-6 max-w-2xl">
+      <div class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-[var(--shadow-xs)]">
         <img
           src={cover}
           alt={coverAlt}
@@ -161,11 +161,11 @@ const jsonLd = [
           loading="eager"
           decoding="async"
           fetchpriority="high"
-          class="aspect-[16/9] w-full object-cover"
+          class="aspect-[16/9] max-h-[340px] w-full object-cover"
         />
       </div>
       {article.coverImageCaption && (
-        <figcaption class="mt-2.5 text-xs italic text-[var(--color-text-muted)]">
+        <figcaption class="mt-2 text-xs italic text-[var(--color-text-muted)]">
           {article.coverImageCaption}
         </figcaption>
       )}

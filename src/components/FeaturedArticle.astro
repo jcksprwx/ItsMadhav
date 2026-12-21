@@ -23,7 +23,7 @@ const alt = article.coverImageAlt || `${article.title} featured cover illustrati
 {
   primary ? (
     <article class="editorial-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[var(--shadow-sm)]">
-      <a href={url} class="block aspect-[16/9] overflow-hidden bg-[var(--color-bg-subtle)]">
+      <a href={url} class="block overflow-hidden bg-[var(--color-bg-subtle)]">
         <img
           src={cover}
           alt={alt}
@@ -32,7 +32,7 @@ const alt = article.coverImageAlt || `${article.title} featured cover illustrati
           loading="eager"
           decoding="async"
           fetchpriority="high"
-          class="card-img h-full w-full object-cover"
+          class="card-img aspect-[2/1] max-h-[290px] w-full object-cover"
         />
       </a>
       <div class="flex flex-1 flex-col p-6 sm:p-8">
@@ -72,10 +72,10 @@ const alt = article.coverImageAlt || `${article.title} featured cover illustrati
       </div>
     </article>
   ) : (
-    <article class="editorial-card group grid grid-cols-12 gap-3.5 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-3 shadow-[var(--shadow-xs)]">
+    <article class="editorial-card group flex items-center gap-3.5 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-3 shadow-[var(--shadow-xs)]">
       <a
         href={url}
-        class="col-span-4 block aspect-[16/10] overflow-hidden rounded-xl bg-[var(--color-bg-subtle)] sm:aspect-[4/3]"
+        class="block h-[76px] w-[112px] shrink-0 overflow-hidden rounded-lg bg-[var(--color-bg-subtle)]"
         tabindex="-1"
         aria-hidden="true"
       >
@@ -89,7 +89,7 @@ const alt = article.coverImageAlt || `${article.title} featured cover illustrati
           class="card-img h-full w-full object-cover"
         />
       </a>
-      <div class="col-span-8 flex flex-col justify-between py-0.5">
+      <div class="flex min-w-0 flex-1 flex-col justify-between">
         <div>
           <a
             href={`/category/${catSlug}`}
