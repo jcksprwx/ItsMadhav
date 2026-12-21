@@ -176,17 +176,18 @@ function parseSimpleFrontmatter(raw) {
 }
 
 function tokenizeTitle(str) {
-  const stop = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'your', 'about', 'what', 'when', 'how', 'why', 'are', 'new', 'more', 'all']);
+  const stop = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'into', 'your', 'about', 'what', 'when', 'how', 'why', 'are', 'new', 'more', 'all', 'year', 'guide']);
   return new Set(
     String(str)
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, ' ')
       .split(/\s+/)
       .filter((w) => w.length >= 3 && !stop.has(w))
+      .map((w) => (w.length > 4 && w.endsWith('s') ? w.slice(0, -1) : w))
   );
 }
 
-function isNearDuplicateTitle(candidateTitle, existingTitles, threshold = 0.62) {
+function isNearDuplicateTitle(candidateTitle, existingTitles, threshold = 0.5) {
   const candTokens = tokenizeTitle(candidateTitle);
   if (candTokens.size === 0) return null;
   for (const existing of existingTitles) {
@@ -195,8 +196,23 @@ function isNearDuplicateTitle(candidateTitle, existingTitles, threshold = 0.62) 
     let overlap = 0;
     for (const t of candTokens) if (exTokens.has(t)) overlap++;
     const union = new Set([...candTokens, ...exTokens]).size;
-    if (union > 0 && overlap / union >= threshold) {
+    const minSize = Math.min(candTokens.size, exTokens.size);
+    if (
+      (union > 0 && overlap / union >= threshold) ||
+      (minSize >= 3 && overlap / minSize >= 0.72)
+    ) {
       return existing;
+    }
+  }
+  return null;
+}
+
+function findOverlappingSlug(candidateSlug, existingSlugs) {
+  for (const ex of existingSlugs) {
+    if (ex === candidateSlug) return ex;
+    const shorter = Math.min(ex.length, candidateSlug.length);
+    if (shorter >= 18 && (candidateSlug.startsWith(`${ex}-`) || ex.startsWith(`${candidateSlug}-`))) {
+      return ex;
     }
   }
   return null;
@@ -791,9 +807,10 @@ ${cleanedBody}
       }
 
       let slug = slugify(draft.slug || safeTitle || `${category.slug}-${today}`);
-      if (existingSlugs.has(slug)) {
-        console.warn(`Slug "${slug}" already exists; skipping to prevent duplicate.`);
-        skippedCategories.push(`${category.slug} (duplicate slug "${slug}")`);
+      const overlapSlug = findOverlappingSlug(slug, existingSlugs);
+      if (overlapSlug) {
+        console.warn(`Slug "${slug}" duplicates/overlaps existing "${overlapSlug}"; skipping to prevent duplicate.`);
+        skippedCategories.push(`${category.slug} (overlapping slug "${overlapSlug}")`);
         continue;
       }
 

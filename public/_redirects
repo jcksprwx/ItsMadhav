@@ -13,3 +13,5 @@
 /news /topics 301
 /news/* /topics/:splat 301
 /sitemap-index.xml /sitemap.xml 301
+/articles/upcoming-smartphones-january-2027-releases /articles/upcoming-smartphones-january-2027/ 301
+/articles/upcoming-smartphones-january-2027-releases/ /articles/upcoming-smartphones-january-2027/ 301
