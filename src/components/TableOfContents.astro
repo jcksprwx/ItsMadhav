@@ -17,28 +17,21 @@ const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   filtered.length > 0 && (
     <nav
       aria-label="Table of contents"
-      class="border border-[var(--color-border)] bg-[var(--color-bg)]"
+      class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 shadow-[var(--shadow-xs)]"
     >
-      <div class="border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2">
-        <h2 class="mono-label text-[var(--color-text-muted)]">On this page</h2>
-      </div>
-      <ul class="divide-y divide-[var(--color-border)] text-sm">
-        {filtered.map((heading, idx) => (
+      <h2 class="section-kicker text-[var(--color-text-muted)]">On this page</h2>
+      <ul class="mt-3.5 space-y-1 border-l border-[var(--color-border)] text-sm">
+        {filtered.map((heading) => (
           <li>
             <a
               href={`#${heading.slug}`}
               data-toc-link={heading.slug}
               class:list={[
-                'flex items-start gap-2.5 px-4 py-2.5 leading-snug text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-accent)]',
-                heading.depth === 3 ? 'pl-8 text-xs' : 'text-[13px]',
+                '-ml-px block border-l-2 border-transparent py-1.5 leading-snug text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-strong)]',
+                heading.depth === 3 ? 'pl-6 text-[13px]' : 'pl-3.5',
               ]}
             >
-              {heading.depth === 2 && (
-                <span class="mt-0.5 font-mono text-[10px] text-[var(--color-text-muted)]">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-              )}
-              <span>{heading.text}</span>
+              {heading.text}
             </a>
           </li>
         ))}
@@ -61,10 +54,12 @@ const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
         for (const entry of entries) {
           if (entry.isIntersecting) {
             links.forEach((l) => {
-              l.classList.remove('text-[var(--color-accent)]', 'bg-[var(--color-bg-elevated)]', 'font-medium');
+              l.classList.remove('border-[var(--color-accent-bright)]', 'text-[var(--color-accent)]', 'font-semibold');
+              l.classList.add('border-transparent');
             });
             const active = map.get(entry.target.id);
-            active?.classList.add('text-[var(--color-accent)]', 'bg-[var(--color-bg-elevated)]', 'font-medium');
+            active?.classList.remove('border-transparent');
+            active?.classList.add('border-[var(--color-accent-bright)]', 'text-[var(--color-accent)]', 'font-semibold');
           }
         }
       },

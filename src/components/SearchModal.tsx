@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 
 interface PagefindResultItem {
   url: string;
@@ -123,18 +123,18 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search articles (Ctrl+K)"
-        className="inline-flex h-[var(--header-height)] items-center gap-2 border-l border-[var(--color-border)] bg-[var(--color-invert-bg)] px-4 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-invert-fg)] transition-opacity hover:opacity-85 cursor-pointer"
+        className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 text-sm text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-strong)] cursor-pointer"
       >
-        <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden border border-current/25 px-1 py-0.5 text-[10px] font-normal opacity-75 xl:inline">
+        <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span className="hidden lg:inline">Search</span>
+        <kbd className="hidden rounded bg-[var(--color-bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text-muted)] xl:inline">
           ⌘K
         </kbd>
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-16 backdrop-blur-[2px] sm:pt-24"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-16 backdrop-blur-[2px] sm:pt-24"
           role="dialog"
           aria-modal="true"
           aria-label="Search ItsMadhav"
@@ -145,9 +145,9 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
             }
           }}
         >
-          <div className="w-full max-w-2xl overflow-hidden border border-[var(--color-border-strong)] bg-[var(--color-bg)]">
-            <div className="flex items-center gap-3 border-b border-[var(--color-border)] px-4 py-3">
-              <Search className="h-4 w-4 shrink-0 text-[var(--color-text-muted)]" aria-hidden="true" />
+          <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] shadow-2xl">
+            <div className="flex items-center gap-3 border-b border-[var(--color-border)] px-4 py-3.5">
+              <Search className="h-5 w-5 shrink-0 text-[var(--color-text-muted)]" aria-hidden="true" />
               <label htmlFor="modal-search-input" className="sr-only">
                 Search articles, guides, and tutorials
               </label>
@@ -157,8 +157,8 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="SEARCH ARTICLES, ANDROID, WINDOWS, AI..."
-                className="w-full bg-transparent font-mono text-xs tracking-wide text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none sm:text-sm"
+                placeholder="Search articles, Android, Windows, AI..."
+                className="w-full bg-transparent text-base text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
                 autoComplete="off"
               />
               <button
@@ -168,23 +168,23 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
                   triggerRef.current?.focus();
                 }}
                 aria-label="Close search"
-                className="inline-flex h-8 w-8 items-center justify-center border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text)] cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text)] cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             {categories.length > 0 && (
-              <div className="flex gap-1.5 overflow-x-auto border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2">
+              <div className="flex gap-1.5 overflow-x-auto border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2.5">
                 {['All', ...categories].map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`shrink-0 border px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                       activeCategory === cat
-                        ? 'border-[var(--color-invert-bg)] bg-[var(--color-invert-bg)] text-[var(--color-invert-fg)]'
-                        : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] hover:border-[var(--color-text)]'
+                        ? 'bg-[var(--color-accent-bright)] text-white'
+                        : 'border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text)]'
                     }`}
                   >
                     {cat}
@@ -195,69 +195,61 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
 
             <div className="max-h-[60vh] overflow-y-auto p-4">
               {!query.trim() && (
-                <div className="py-8 text-center">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-                    Static full-text index — zero latency
+                <div className="py-8 text-center text-sm text-[var(--color-text-muted)]">
+                  <p className="font-medium text-[var(--color-text-secondary)]">
+                    Search across all articles, guides, and tutorials.
                   </p>
-                  <p className="mt-3 text-sm text-[var(--color-text-secondary)]">
-                    Try:{' '}
-                    <button type="button" onClick={() => setQuery('Android')} className="underline hover:text-[var(--color-accent)] cursor-pointer">
-                      Android
-                    </button>
-                    {' · '}
-                    <button type="button" onClick={() => setQuery('Windows 11')} className="underline hover:text-[var(--color-accent)] cursor-pointer">
+                  <p className="mt-2">
+                    Try{' '}
+                    <button type="button" onClick={() => setQuery('Windows 11')} className="text-[var(--color-accent)] underline cursor-pointer">
                       Windows 11
                     </button>
-                    {' · '}
-                    <button type="button" onClick={() => setQuery('passkeys')} className="underline hover:text-[var(--color-accent)] cursor-pointer">
+                    ,{' '}
+                    <button type="button" onClick={() => setQuery('Android')} className="text-[var(--color-accent)] underline cursor-pointer">
+                      Android
+                    </button>
+                    , or{' '}
+                    <button type="button" onClick={() => setQuery('passkeys')} className="text-[var(--color-accent)] underline cursor-pointer">
                       passkeys
                     </button>
+                    .
                   </p>
                 </div>
               )}
 
               {loading && (
-                <p className="py-8 text-center font-mono text-xs uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-                  Searching…
-                </p>
+                <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">Searching…</p>
               )}
 
               {!loading && unavailable && query.trim() && (
-                <div className="border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-4 text-sm text-[var(--color-text-secondary)]">
-                  <p className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-text)]">
-                    Index unavailable in dev mode
-                  </p>
-                  <p className="mt-1">
-                    Run <code className="border border-[var(--color-border)] bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">npm run build</code> to generate Pagefind.
-                  </p>
+                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-4 text-sm text-[var(--color-text-secondary)]">
+                  Run <code className="rounded bg-[var(--color-bg-muted)] px-1.5 py-0.5 font-mono text-xs">npm run build</code> to generate the Pagefind search index.
                 </div>
               )}
 
               {!loading && !unavailable && query.trim() && results.length === 0 && (
                 <div className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-                  <p className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--color-text)]">
-                    No results for “{query}”
-                  </p>
+                  No results found for “{query}”.
                 </div>
               )}
 
               {!loading && results.length > 0 && (
-                <ul className="divide-y divide-[var(--color-border)] border border-[var(--color-border)]" role="listbox" aria-label="Search results">
+                <ul className="space-y-1.5" role="listbox" aria-label="Search results">
                   {results.map((item) => (
                     <li key={item.url}>
                       <a
                         href={item.url}
-                        className="group block bg-[var(--color-bg)] p-3.5 transition-colors hover:bg-[var(--color-bg-elevated)]"
+                        className="group block rounded-xl p-3.5 transition-colors hover:bg-[var(--color-bg-subtle)]"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-display text-base font-medium tracking-tight text-[var(--color-text-strong)] group-hover:text-[var(--color-accent)]">
+                          <h3 className="font-display text-base font-semibold text-[var(--color-text-strong)] group-hover:text-[var(--color-accent)]">
                             {item.meta?.title || item.url}
                           </h3>
-                          <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)]" />
+                          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)]" />
                         </div>
                         {item.excerpt && (
                           <p
-                            className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--color-text-secondary)] [&_mark]:bg-[var(--color-accent-soft)] [&_mark]:px-0.5 [&_mark]:text-[var(--color-accent)]"
+                            className="mt-1 line-clamp-2 text-sm text-[var(--color-text-secondary)] [&_mark]:rounded [&_mark]:bg-[var(--color-accent-soft)] [&_mark]:px-0.5 [&_mark]:text-[var(--color-accent-text)]"
                             dangerouslySetInnerHTML={{ __html: item.excerpt }}
                           />
                         )}
@@ -268,13 +260,13 @@ export default function SearchModal({ categories = [] }: SearchModalProps) {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-              <span>Pagefind index</span>
+            <div className="flex items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2.5 text-xs text-[var(--color-text-muted)]">
+              <span>Powered by Pagefind</span>
               <a
                 href={`/search${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`}
-                className="font-bold text-[var(--color-text)] hover:text-[var(--color-accent)]"
+                className="font-semibold text-[var(--color-accent)] hover:underline"
               >
-                Full search ↗
+                Open full search →
               </a>
             </div>
           </div>

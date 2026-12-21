@@ -3,11 +3,9 @@ import { CATEGORIES } from '@/lib/categories';
 import { siteConfig } from '@/lib/site';
 
 const year = new Date().getFullYear();
-const deskCol1 = CATEGORIES.slice(0, 6);
-const deskCol2 = CATEGORIES.slice(6, 12);
-const standardsLinks = [
-  { label: 'About ItsMadhav', href: '/about' },
-  { label: 'Contact Desk', href: '/contact' },
+const legalLinks = [
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
   { label: 'Editorial Policy', href: '/editorial-policy' },
   { label: 'Corrections Policy', href: '/corrections-policy' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -17,39 +15,41 @@ const standardsLinks = [
 ];
 ---
 
-<footer class="mt-20 border-t border-[var(--color-border)] bg-[var(--color-bg)]">
-  <div class="mx-auto max-w-[var(--container-max)] border-x border-[var(--color-border)]">
-    <!-- Top Identity Band -->
-    <div class="flex flex-col justify-between gap-6 border-b border-[var(--color-border)] px-6 py-10 sm:flex-row sm:items-end sm:px-8">
-      <div>
+<footer class="mt-20 border-t border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+  <div class="container-editorial py-14">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
         <a href="/" class="inline-flex items-center gap-2.5" aria-label="ItsMadhav home">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" class="h-7 w-7" aria-hidden="true">
-            <rect width="36" height="36" class="fill-[var(--color-invert-bg)]" />
-            <path d="M7 27V9h4.2L18 19.6 24.8 9H29v18h-4V16l-5.3 8h-3.4L11 16v11H7z" class="fill-[var(--color-invert-fg)]" />
-            <rect x="7" y="9" width="4.2" height="3.8" fill="#2d81ff" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="h-8 w-8" aria-hidden="true">
+            <rect width="40" height="40" rx="10" class="fill-[var(--color-invert-bg)]" />
+            <path d="M8.5 30V10h4.6L20 21.6 26.9 10h4.6v20h-4.3V17.8L21.8 26.4h-3.6l-5.4-8.6V30H8.5z" class="fill-[var(--color-invert-fg)]" />
+            <rect x="8.5" y="10" width="4.6" height="4.2" rx="1" fill="#2563eb" />
           </svg>
-          <span class="font-display text-lg font-bold uppercase tracking-[0.06em] text-[var(--color-text-strong)]">
+          <span class="font-display text-lg font-extrabold tracking-tight text-[var(--color-text-strong)]">
             Its<span class="text-[var(--color-accent)]">Madhav</span>
           </span>
         </a>
-        <p class="mt-3 max-w-md text-sm text-[var(--color-text-secondary)]">
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-[var(--color-text-secondary)]">
           {siteConfig.description}
         </p>
+        <p class="mt-3 text-xs font-medium text-[var(--color-text-muted)]">
+          Written &amp; managed by <span class="font-semibold text-[var(--color-text)]">Madhav</span>.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <a href="/rss.xml" class="draft-tag hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">RSS</a>
+          <a href="/atom.xml" class="draft-tag hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">Atom</a>
+          <a href="/sitemap.xml" class="draft-tag hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">Sitemap</a>
+          <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer" class="draft-tag hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">GitHub</a>
+          <a href={siteConfig.social.x} target="_blank" rel="noopener noreferrer" class="draft-tag hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">X</a>
+        </div>
       </div>
-      <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-        <span class="text-[var(--color-text)]">{siteConfig.tagline}</span>
-        <div class="mt-1">EDITORIAL@ITSMADHAV.IN</div>
-      </div>
-    </div>
 
-    <!-- 4-Column Exposed Hairline Grid -->
-    <div class="grid gap-px bg-[var(--color-border)] sm:grid-cols-2 lg:grid-cols-4">
-      <div class="bg-[var(--color-bg)] p-6 sm:p-8">
-        <h2 class="mono-label text-[var(--color-text-muted)]">Desks 01–06</h2>
-        <ul class="mt-4 space-y-2.5 text-sm">
-          {deskCol1.map((cat) => (
+      <div class="md:col-span-5">
+        <h2 class="section-kicker">Categories</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+          {CATEGORIES.map((cat) => (
             <li>
-              <a href={`/category/${cat.slug}`} class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
+              <a href={`/category/${cat.slug}`} class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]">
                 {cat.name}
               </a>
             </li>
@@ -57,57 +57,23 @@ const standardsLinks = [
         </ul>
       </div>
 
-      <div class="bg-[var(--color-bg)] p-6 sm:p-8">
-        <h2 class="mono-label text-[var(--color-text-muted)]">Desks 07–12</h2>
+      <div class="md:col-span-3">
+        <h2 class="section-kicker">Publication</h2>
         <ul class="mt-4 space-y-2.5 text-sm">
-          {deskCol2.map((cat) => (
+          {legalLinks.map((link) => (
             <li>
-              <a href={`/category/${cat.slug}`} class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
-                {cat.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="bg-[var(--color-bg)] p-6 sm:p-8">
-        <h2 class="mono-label text-[var(--color-text-muted)]">Standards &amp; Legal</h2>
-        <ul class="mt-4 space-y-2.5 text-sm">
-          {standardsLinks.map((link) => (
-            <li>
-              <a href={link.href} class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
+              <a href={link.href} class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]">
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
       </div>
-
-      <div class="bg-[var(--color-bg)] p-6 sm:p-8">
-        <h2 class="mono-label text-[var(--color-text-muted)]">Feeds &amp; Channels</h2>
-        <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="/rss.xml" class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">RSS Feed ↗</a></li>
-          <li><a href="/atom.xml" class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">Atom Feed ↗</a></li>
-          <li><a href="/sitemap.xml" class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">Sitemap XML ↗</a></li>
-          <li><a href="/search" class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">Full-Text Search ↗</a></li>
-          <li>
-            <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer" class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
-              GitHub ↗
-            </a>
-          </li>
-          <li>
-            <a href={siteConfig.social.x} target="_blank" rel="noopener noreferrer" class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
-              X / Twitter ↗
-            </a>
-          </li>
-        </ul>
-      </div>
     </div>
 
-    <!-- Bottom Legal Strip -->
-    <div class="flex flex-col items-start justify-between gap-2 border-t border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-6 py-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:px-8">
-      <p>© {year} {siteConfig.name} · Static-first technology publication</p>
-      <p>Built with Astro · Tailwind · Pagefind · Cloudflare Pages</p>
+    <div class="mt-12 flex flex-col items-start justify-between gap-2 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-text-muted)] sm:flex-row sm:items-center">
+      <p>© {year} {siteConfig.name} · All rights reserved</p>
+      <p>{siteConfig.tagline}</p>
     </div>
   </div>
 </footer>

@@ -9,34 +9,30 @@ interface Props {
   sectionNumber?: string;
 }
 
-const { category, articles, sectionNumber } = Astro.props;
+const { category, articles } = Astro.props;
 ---
 
 {
   articles.length > 0 && (
-    <section class="mt-14" aria-labelledby={`section-${category.slug}`}>
-      <div class="section-bar px-4 sm:px-6">
-        <div class="flex items-center gap-3">
-          {sectionNumber && (
-            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-              {sectionNumber} /
-            </span>
-          )}
-          <h2 id={`section-${category.slug}`} class="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-strong)]">
+    <section class="mt-16" aria-labelledby={`section-${category.slug}`}>
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--color-border)] pb-4">
+        <div>
+          <p class="section-kicker">{category.name}</p>
+          <h2 id={`section-${category.slug}`} class="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
             {category.homepageSectionTitle}
           </h2>
         </div>
         <a
           href={`/category/${category.slug}`}
-          class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"
+          class="text-sm font-semibold text-[var(--color-accent)] hover:underline"
         >
-          View all {category.shortName} ↗
+          View all {category.shortName} →
         </a>
       </div>
 
-      <div class="hairline-grid border-t-0 sm:grid-cols-2 lg:grid-cols-3">
-        {articles.slice(0, 3).map((article, idx) => (
-          <ArticleCard article={article} index={idx} />
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {articles.slice(0, 3).map((article) => (
+          <ArticleCard article={article} />
         ))}
       </div>
     </section>

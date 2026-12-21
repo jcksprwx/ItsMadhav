@@ -6,7 +6,7 @@ import GiscusComments from '@/components/GiscusComments.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import type { EnrichedArticle } from '@/lib/content';
 import { formatDate, getArticleUrl } from '@/lib/articles';
-import { getCategorySlug } from '@/lib/categories';
+import { getCategoryByName, getCategorySlug } from '@/lib/categories';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo';
 import { getAuthorProfile, siteConfig } from '@/lib/site';
 
@@ -17,7 +17,9 @@ interface Props {
 }
 
 const { article, headings, relatedArticles } = Astro.props;
+const cat = getCategoryByName(article.category);
 const catSlug = getCategorySlug(article.category);
+const accent = cat?.accentColor || 'var(--color-accent-bright)';
 const author = getAuthorProfile(article.author);
 const cover = article.coverImage || `/images/covers/${catSlug}.svg`;
 const coverAlt = article.coverImageAlt || `${article.title} cover illustration`;
@@ -66,7 +68,7 @@ const jsonLd = [
   <div id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 
   <article class="container-editorial py-8 sm:py-12" data-pagefind-body>
-    <!-- Hidden metadata for Pagefind filtering -->
+    <!-- Hidden metadata for Pagefind -->
     <span class="sr-only" data-pagefind-filter="category">{article.category}</span>
     <span class="sr-only" data-pagefind-meta="title">{article.title}</span>
     <span class="sr-only" data-pagefind-meta="category">{article.category}</span>
@@ -82,7 +84,7 @@ const jsonLd = [
           </a>
         </li>
         <li aria-hidden="true">/</li>
-        <li class="truncate max-w-[260px] sm:max-w-md text-[var(--color-text-secondary)]" aria-current="page">
+        <li class="max-w-[260px] truncate text-[var(--color-text-secondary)] sm:max-w-md" aria-current="page">
           {article.title}
         </li>
       </ol>
@@ -93,8 +95,9 @@ const jsonLd = [
       <div class="flex flex-wrap items-center gap-2.5 text-xs">
         <a
           href={`/category/${catSlug}`}
-          class="rounded-full bg-[var(--color-accent-soft)] px-3 py-1 font-bold uppercase tracking-wider text-[var(--color-accent-text)] hover:opacity-90"
+          class="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-soft)] px-3 py-1 font-semibold text-[var(--color-accent-text)] hover:opacity-90"
         >
+          <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${accent};`} aria-hidden="true" />
           {article.category}
         </a>
         <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-0.5 font-medium capitalize text-[var(--color-text-secondary)]">
@@ -102,27 +105,30 @@ const jsonLd = [
         </span>
       </div>
 
-      <h1 class="mt-4 font-display text-[clamp(2rem,1.6rem+2vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--color-text-strong)]">
+      <h1 class="mt-4 font-display text-[clamp(1.95rem,1.5rem+2vw,3rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-[var(--color-text-strong)]">
         {article.title}
       </h1>
 
-      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-text-secondary)] sm:text-xl">
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-text-secondary)] sm:text-[1.2rem]">
         {article.description}
       </p>
 
-      <!-- Byline & Dates -->
-      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[var(--color-border)] py-3.5 text-sm text-[var(--color-text-secondary)]">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-accent)] text-xs font-bold text-white" aria-hidden="true">
+      <!-- Clean Byline Strip -->
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-[var(--color-border)] py-3.5 text-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-invert-bg)] text-xs font-bold text-[var(--color-invert-fg)]" aria-hidden="true">
             {author.name.charAt(0)}
           </span>
-          <a href={author.url} class="font-semibold text-[var(--color-text)] hover:text-[var(--color-accent)]">
-            {author.name}
-          </a>
+          <div class="leading-tight">
+            <a href={author.url} class="font-semibold text-[var(--color-text-strong)] hover:text-[var(--color-accent)]">
+              {author.name}
+            </a>
+            <p class="text-[11px] text-[var(--color-text-muted)]">{author.role}</p>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[var(--color-text-muted)]">
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--color-text-muted)] sm:text-sm">
           <span>
-            Published{' '}
             <time datetime={article.publishedAt.toISOString()} class="font-medium text-[var(--color-text-secondary)]">
               {formatDate(article.publishedAt, 'long')}
             </time>
@@ -146,12 +152,12 @@ const jsonLd = [
 
     <!-- Featured Cover Image -->
     <figure class="mt-8 max-w-5xl">
-      <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+      <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-[var(--shadow-sm)]">
         <img
           src={cover}
           alt={coverAlt}
           width="1200"
-          height="630"
+          height="675"
           loading="eager"
           decoding="async"
           fetchpriority="high"
@@ -159,26 +165,26 @@ const jsonLd = [
         />
       </div>
       {article.coverImageCaption && (
-        <figcaption class="mt-2 text-xs text-[var(--color-text-muted)]">
+        <figcaption class="mt-2.5 text-xs italic text-[var(--color-text-muted)]">
           {article.coverImageCaption}
         </figcaption>
       )}
     </figure>
 
-    <!-- Main Body + Sidebar TOC -->
-    <div class="mt-10 grid gap-10 lg:grid-cols-12">
+    <!-- Main Reading Area + Sticky TOC Sidebar -->
+    <div class="mt-10 grid gap-12 lg:grid-cols-12">
       <div class="min-w-0 lg:col-span-8">
-        <!-- Mobile collapsible Table of Contents -->
+        <!-- Mobile Collapsible TOC -->
         {headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0 && (
-          <details class="mb-8 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 lg:hidden" data-pagefind-ignore>
-            <summary class="cursor-pointer text-sm font-semibold text-[var(--color-text)]">
-              Table of contents
+          <details class="mb-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 lg:hidden" data-pagefind-ignore>
+            <summary class="cursor-pointer font-display text-sm font-semibold text-[var(--color-text-strong)]">
+              On this page
             </summary>
-            <ul class="mt-3 space-y-1.5 text-sm">
+            <ul class="mt-3 space-y-1.5 border-l border-[var(--color-border)] pl-3.5 text-sm">
               {headings
                 .filter((h) => h.depth >= 2 && h.depth <= 3)
                 .map((h) => (
-                  <li class={h.depth === 3 ? 'pl-4' : ''}>
+                  <li class={h.depth === 3 ? 'pl-3' : ''}>
                     <a href={`#${h.slug}`} class="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]">
                       {h.text}
                     </a>
@@ -194,82 +200,82 @@ const jsonLd = [
 
         <AdSlot slotId="article-bottom" />
 
-        <!-- Tags -->
-        {article.tags.length > 0 && (
-          <div class="mt-10 flex flex-wrap items-center gap-2 border-t border-[var(--color-border)] pt-6" data-pagefind-ignore>
-            <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Tags:</span>
-            {article.tags.map((tag) => (
-              <a
-                href={`/search?q=${encodeURIComponent(tag)}`}
-                class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              >
-                #{tag}
-              </a>
-            ))}
-          </div>
-        )}
+        <!-- Tags & Share Card -->
+        <div class="mt-12 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5 sm:p-6" data-pagefind-ignore>
+          {article.tags.length > 0 && (
+            <div class="flex flex-wrap items-center gap-2 pb-4 border-b border-[var(--color-border)]">
+              <span class="mr-1 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Topics:</span>
+              {article.tags.map((tag) => (
+                <a
+                  href={`/search?q=${encodeURIComponent(tag)}`}
+                  class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          )}
 
-        <!-- Share Controls -->
-        <div class="mt-6 flex flex-wrap items-center gap-2" data-pagefind-ignore>
-          <span class="mr-1 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Share:</span>
-          <a
-            href={`https://x.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-          >
-            Share on X
-          </a>
-          <a
-            href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-          >
-            LinkedIn
-          </a>
-          <button
-            type="button"
-            id="copy-article-link"
-            data-url={articleUrl}
-            class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] cursor-pointer"
-          >
-            Copy link
-          </button>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Share this article</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href={`https://x.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+              >
+                X / Twitter
+              </a>
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+              >
+                LinkedIn
+              </a>
+              <button
+                type="button"
+                id="copy-article-link"
+                data-url={articleUrl}
+                class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] cursor-pointer"
+              >
+                Copy link
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- Author Bio -->
-        <section class="mt-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-6" aria-label="About the author" data-pagefind-ignore>
+        <!-- Author Bio Card -->
+        <section class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-6 shadow-[var(--shadow-xs)]" aria-label="About the author" data-pagefind-ignore>
           <div class="flex items-start gap-4">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center bg-[var(--color-invert-bg)] font-mono text-base font-bold text-[var(--color-invert-fg)]" aria-hidden="true">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--color-invert-bg)] font-display text-lg font-bold text-[var(--color-invert-fg)]" aria-hidden="true">
               {author.name.charAt(0)}
             </div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">{author.role}</p>
-              <h2 class="mt-0.5 font-display text-xl font-medium tracking-[-0.02em] text-[var(--color-text-strong)]">{author.name}</h2>
+              <p class="section-kicker">{author.role}</p>
+              <h2 class="mt-0.5 font-display text-xl font-bold tracking-tight text-[var(--color-text-strong)]">{author.name}</h2>
               <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">{author.bio}</p>
             </div>
           </div>
         </section>
 
-        <!-- Optional Giscus Discussion -->
         <GiscusComments />
       </div>
 
       <!-- Sticky Desktop Sidebar -->
       <aside class="hidden lg:block lg:col-span-4" data-pagefind-ignore>
-        <div class="sticky top-[calc(var(--header-height)+1.5rem)] space-y-6">
+        <div class="sticky top-[calc(var(--header-height)+1.5rem)] space-y-5">
           <TableOfContents headings={headings} />
 
-          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5">
-            <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-              Editorial Standards
-            </h2>
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5">
+            <h2 class="section-kicker text-[var(--color-text-muted)]">About ItsMadhav</h2>
             <p class="mt-2 text-xs leading-relaxed text-[var(--color-text-secondary)]">
-              ItsMadhav prioritizes primary sources, verified facts, and clear corrections.
+              Clear, well-organized guides and technology updates written and managed by Madhav.
             </p>
             <a href="/editorial-policy" class="mt-3 inline-block text-xs font-semibold text-[var(--color-accent)] hover:underline">
-              Read our editorial policy →
+              Editorial standards →
             </a>
           </div>
         </div>
@@ -278,11 +284,11 @@ const jsonLd = [
 
     <!-- Related Articles -->
     {relatedArticles.length > 0 && (
-      <section class="mt-16 border-t border-[var(--color-border)] pt-10" aria-labelledby="related-heading" data-pagefind-ignore>
-        <div class="flex items-end justify-between gap-3">
+      <section class="mt-20 border-t border-[var(--color-border)] pt-12" aria-labelledby="related-heading" data-pagefind-ignore>
+        <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p class="section-kicker">Keep Reading</p>
-            <h2 id="related-heading" class="mt-1 font-display text-2xl font-medium tracking-[-0.025em] sm:text-3xl">
+            <h2 id="related-heading" class="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
               Related Articles
             </h2>
           </div>

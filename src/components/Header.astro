@@ -26,45 +26,41 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg)]/95 backdrop-blur-sm">
-  <div class="mx-auto flex h-[var(--header-height)] w-full max-w-[var(--container-max)] items-center justify-between border-x border-[var(--color-border)]">
-    <!-- Brand Mark Cell -->
-    <a
-      href="/"
-      class="flex h-full shrink-0 items-center gap-2.5 border-r border-[var(--color-border)] px-4 transition-colors hover:bg-[var(--color-bg-subtle)]"
-      aria-label="ItsMadhav home"
-    >
+<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-md">
+  <div class="container-editorial flex h-[var(--header-height)] items-center justify-between gap-4">
+    <!-- Brand -->
+    <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="ItsMadhav home">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 36 36"
+        viewBox="0 0 40 40"
         fill="none"
-        class="h-7 w-7 shrink-0"
+        class="h-8 w-8 shrink-0"
         aria-hidden="true"
       >
-        <rect width="36" height="36" class="fill-[var(--color-invert-bg)]" />
+        <rect width="40" height="40" rx="10" class="fill-[var(--color-invert-bg)]" />
         <path
-          d="M7 27V9h4.2L18 19.6 24.8 9H29v18h-4V16l-5.3 8h-3.4L11 16v11H7z"
+          d="M8.5 30V10h4.6L20 21.6 26.9 10h4.6v20h-4.3V17.8L21.8 26.4h-3.6l-5.4-8.6V30H8.5z"
           class="fill-[var(--color-invert-fg)]"
         />
-        <rect x="7" y="9" width="4.2" height="3.8" fill="#2d81ff" />
+        <rect x="8.5" y="10" width="4.6" height="4.2" rx="1" fill="#2563eb" />
       </svg>
-      <span class="font-display text-[1.02rem] font-bold uppercase tracking-[0.06em] text-[var(--color-text-strong)]">
+      <span class="font-display text-lg font-extrabold tracking-tight text-[var(--color-text-strong)]">
         Its<span class="text-[var(--color-accent)]">Madhav</span>
       </span>
     </a>
 
-    <!-- Desktop Hairline-Divided Navigation -->
-    <nav class="hidden h-full flex-1 items-center md:flex" aria-label="Primary navigation">
+    <!-- Clean Desktop Nav -->
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
       {
         primaryCategories.map((item) => (
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'flex h-full items-center border-r border-[var(--color-border)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.11em] transition-colors',
+              'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
               isActive(item.href)
-                ? 'bg-[var(--color-invert-bg)] text-[var(--color-invert-fg)] font-bold'
-                : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text)]',
+                ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent-text)] font-semibold'
+                : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-strong)]',
             ]}
           >
             {item.label}
@@ -73,16 +69,16 @@ function isActive(href: string): boolean {
       }
 
       <!-- More Categories Dropdown -->
-      <div class="relative h-full" data-dropdown>
+      <div class="relative" data-dropdown>
         <button
           type="button"
           id="more-categories-btn"
           aria-expanded="false"
           aria-controls="more-categories-menu"
-          class="flex h-full items-center gap-1 border-r border-[var(--color-border)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text)] cursor-pointer"
+          class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-strong)] cursor-pointer"
         >
           More
-          <svg class="h-3 w-3 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg class="h-3.5 w-3.5 opacity-75" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path
               fill-rule="evenodd"
               d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
@@ -93,60 +89,53 @@ function isActive(href: string): boolean {
 
         <div
           id="more-categories-menu"
-          class="invisible absolute left-0 top-full w-72 border border-[var(--color-border-strong)] bg-[var(--color-bg)] opacity-0 transition-opacity duration-150"
+          class="invisible absolute right-0 top-full mt-2 w-72 overflow-hidden rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] p-2 opacity-0 shadow-[var(--shadow-md)] transition-all duration-150"
           role="menu"
           aria-labelledby="more-categories-btn"
         >
-          <div class="border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-            07 More Desks
+          <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+            More Categories
           </div>
-          <div class="divide-y divide-[var(--color-border)]">
-            {
-              moreCategories.map((cat) => (
-                <a
-                  href={`/category/${cat.slug}`}
-                  role="menuitem"
-                  class="flex items-center justify-between px-3 py-2.5 transition-colors hover:bg-[var(--color-bg-elevated)]"
-                >
-                  <span class="font-display text-sm font-medium text-[var(--color-text-strong)]">{cat.name}</span>
-                  <span class="font-mono text-[10px] text-[var(--color-text-muted)]">↗</span>
-                </a>
-              ))
-            }
+          {
+            moreCategories.map((cat) => (
+              <a
+                href={`/category/${cat.slug}`}
+                role="menuitem"
+                class="block rounded-lg px-3 py-2 transition-colors hover:bg-[var(--color-bg-subtle)]"
+              >
+                <div class="text-sm font-semibold text-[var(--color-text-strong)]">{cat.name}</div>
+                <div class="line-clamp-1 text-xs text-[var(--color-text-muted)]">{cat.subtopics.slice(0, 3).join(' · ')}</div>
+              </a>
+            ))
+          }
+          <div class="mt-1 border-t border-[var(--color-border)] pt-1">
+            <a
+              href="/category"
+              role="menuitem"
+              class="block rounded-lg px-3 py-2 text-xs font-semibold text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]"
+            >
+              Browse all 12 categories →
+            </a>
           </div>
-          <a
-            href="/category"
-            role="menuitem"
-            class="block border-t border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-3 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)] hover:bg-[var(--color-bg-muted)]"
-          >
-            Browse all 12 categories ↗
-          </a>
         </div>
       </div>
     </nav>
 
-    <!-- Right Actions Strip -->
-    <div class="flex h-full items-center">
-      <a
-        href="/rss.xml"
-        class="hidden h-full items-center border-l border-[var(--color-border)] px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text)] lg:flex"
-      >
-        RSS
-      </a>
-      <ThemeToggle client:load />
+    <!-- Actions -->
+    <div class="flex items-center gap-2">
       <SearchModal client:idle categories={searchCategoryNames} />
+      <ThemeToggle client:load />
 
-      <!-- Mobile Menu Toggle -->
       <button
         type="button"
         id="mobile-menu-toggle"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex h-full w-12 items-center justify-center border-l border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-bg-subtle)] md:hidden cursor-pointer"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text)] hover:bg-[var(--color-bg-subtle)] md:hidden cursor-pointer"
       >
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" />
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </div>
@@ -161,56 +150,54 @@ function isActive(href: string): boolean {
   aria-modal="true"
   aria-label="Mobile navigation"
 >
-  <div class="fixed inset-0 bg-black/55 backdrop-blur-[2px]" data-drawer-backdrop></div>
-  <div class="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-[var(--color-border-strong)] bg-[var(--color-bg)]">
-    <div class="flex h-[var(--header-height)] items-center justify-between border-b border-[var(--color-border)] px-4">
-      <span class="font-display text-sm font-bold uppercase tracking-[0.08em] text-[var(--color-text-strong)]">
+  <div class="fixed inset-0 bg-black/45 backdrop-blur-[2px]" data-drawer-backdrop></div>
+  <div class="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-2xl">
+    <div class="flex h-[var(--header-height)] items-center justify-between border-b border-[var(--color-border)] px-5">
+      <span class="font-display text-lg font-extrabold tracking-tight text-[var(--color-text-strong)]">
         Its<span class="text-[var(--color-accent)]">Madhav</span>
       </span>
       <button
         type="button"
         id="mobile-menu-close"
         aria-label="Close navigation menu"
-        class="inline-flex h-9 w-9 items-center justify-center border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-bg-subtle)] cursor-pointer"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-bg-subtle)] cursor-pointer"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M6 18L18 6M6 6l12 12" />
+          <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
 
-    <nav class="flex-1 overflow-y-auto" aria-label="Mobile menu links">
-      <div class="divide-y divide-[var(--color-border)] border-b border-[var(--color-border)]">
-        <a href="/" class="block px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] hover:bg-[var(--color-bg-subtle)]">Home</a>
-        <a href="/news" class="block px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] hover:bg-[var(--color-bg-subtle)]">Latest News</a>
-        <a href="/search" class="block px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] hover:bg-[var(--color-bg-subtle)]">Search</a>
+    <nav class="flex-1 overflow-y-auto px-4 py-4" aria-label="Mobile menu links">
+      <div class="space-y-1">
+        <a href="/" class="block rounded-lg px-3 py-2 text-sm font-semibold text-[var(--color-text-strong)] hover:bg-[var(--color-bg-subtle)]">Home</a>
+        <a href="/news" class="block rounded-lg px-3 py-2 text-sm font-semibold text-[var(--color-text-strong)] hover:bg-[var(--color-bg-subtle)]">Latest News</a>
+        <a href="/search" class="block rounded-lg px-3 py-2 text-sm font-semibold text-[var(--color-text-strong)] hover:bg-[var(--color-bg-subtle)]">Search</a>
       </div>
 
-      <div class="border-b border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
-        Categories (12)
-      </div>
-      <div class="divide-y divide-[var(--color-border)] border-b border-[var(--color-border)]">
-        {
-          CATEGORIES.map((cat, idx) => (
-            <a
-              href={`/category/${cat.slug}`}
-              class="flex items-center justify-between px-4 py-2.5 text-sm text-[var(--color-text)] hover:bg-[var(--color-bg-subtle)]"
-            >
-              <span class="flex items-center gap-2.5">
-                <span class="font-mono text-[10px] text-[var(--color-text-muted)]">{String(idx + 1).padStart(2, '0')}</span>
-                <span>{cat.name}</span>
-              </span>
-              <span class="font-mono text-[10px] text-[var(--color-text-muted)]">↗</span>
-            </a>
-          ))
-        }
+      <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+        <p class="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+          Categories
+        </p>
+        <div class="space-y-0.5">
+          {
+            CATEGORIES.map((cat) => (
+              <a
+                href={`/category/${cat.slug}`}
+                class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] hover:text-[var(--color-text-strong)]"
+              >
+                {cat.name}
+              </a>
+            ))
+          }
+        </div>
       </div>
 
-      <div class="divide-y divide-[var(--color-border)]">
-        <a href="/about" class="block px-4 py-2.5 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]">About</a>
-        <a href="/editorial-policy" class="block px-4 py-2.5 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]">Editorial Policy</a>
-        <a href="/contact" class="block px-4 py-2.5 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]">Contact</a>
-        <a href="/rss.xml" class="block px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]">RSS Feed ↗</a>
+      <div class="mt-5 border-t border-[var(--color-border)] pt-4 space-y-0.5">
+        <a href="/about" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]">About</a>
+        <a href="/contact" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]">Contact</a>
+        <a href="/editorial-policy" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]">Editorial Policy</a>
+        <a href="/rss.xml" class="block rounded-lg px-3 py-2 text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)]">RSS Feed</a>
       </div>
     </nav>
   </div>
