@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents, { type HeadingItem } from '@/components/TableOfContents.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
+import ShareButtons from '@/components/ShareButtons.astro';
 import GiscusComments from '@/components/GiscusComments.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import type { EnrichedArticle } from '@/lib/content';
@@ -24,8 +25,6 @@ const author = getAuthorProfile(article.author);
 const cover = withImageVersion(article.coverImage || `/images/covers/${catSlug}.svg`);
 const coverAlt = article.coverImageAlt || `${article.title} cover illustration`;
 const articleUrl = `${siteConfig.url}${getArticleUrl(article.slug)}`;
-const shareTitle = encodeURIComponent(article.title);
-const shareUrl = encodeURIComponent(articleUrl);
 
 const showUpdated =
   article.updatedAt &&
@@ -218,34 +217,9 @@ const jsonLd = [
             </div>
           )}
 
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Share this article</span>
-            <div class="flex flex-wrap items-center gap-2">
-              <a
-                href={`https://x.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              >
-                X / Twitter
-              </a>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              >
-                LinkedIn
-              </a>
-              <button
-                type="button"
-                data-copy-link
-                data-url={articleUrl}
-                class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] cursor-pointer"
-              >
-                Copy link
-              </button>
-            </div>
+          <div class="mt-4 space-y-3">
+            <span class="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Share this article</span>
+            <ShareButtons title={article.title} url={articleUrl} />
           </div>
         </div>
 
@@ -281,23 +255,8 @@ const jsonLd = [
                 class="h-full w-0 rounded-full bg-gradient-to-r from-[var(--color-accent-bright)] to-sky-400 transition-[width] duration-100"
               ></div>
             </div>
-            <div class="mt-4 flex items-center gap-2">
-              <a
-                href={`https://x.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] py-1.5 text-center text-xs font-semibold text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              >
-                Share on X
-              </a>
-              <button
-                type="button"
-                data-copy-link
-                data-url={articleUrl}
-                class="flex-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] py-1.5 text-center text-xs font-semibold text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] cursor-pointer"
-              >
-                Copy link
-              </button>
+            <div class="mt-4">
+              <ShareButtons title={article.title} url={articleUrl} compact={true} />
             </div>
           </div>
 
@@ -416,15 +375,43 @@ const jsonLd = [
     document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const url = btn.getAttribute('data-url') || window.location.href;
+        const label = btn.querySelector('span') || btn;
         try {
           await navigator.clipboard.writeText(url);
-          const orig = btn.textContent;
-          btn.textContent = 'Copied!';
+          const orig = label.textContent;
+          label.textContent = 'Copied!';
           setTimeout(() => {
-            btn.textContent = orig;
+            label.textContent = orig;
           }, 1800);
         } catch {
-          btn.textContent = 'Copy failed';
+          label.textContent = 'Failed';
+        }
+      });
+    });
+
+    // Native Phone / OS Web Share API with clean clipboard fallback
+    document.querySelectorAll<HTMLButtonElement>('[data-native-share]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const title = btn.getAttribute('data-title') || document.title;
+        const url = btn.getAttribute('data-url') || window.location.href;
+        const label = btn.querySelector('span') || btn;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title, url });
+          } catch {
+            // User canceled share sheet — ignore
+          }
+        } else {
+          try {
+            await navigator.clipboard.writeText(url);
+            const orig = label.textContent;
+            label.textContent = 'Link copied!';
+            setTimeout(() => {
+              label.textContent = orig;
+            }, 1800);
+          } catch {
+            label.textContent = 'Copy failed';
+          }
         }
       });
     });
