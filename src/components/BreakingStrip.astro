@@ -1,6 +1,7 @@
 ---
 import type { EnrichedArticle } from '@/lib/content';
 import { getArticleUrl } from '@/lib/articles';
+import { getCategoryByName } from '@/lib/categories';
 
 interface Props {
   articles?: EnrichedArticle[];
@@ -15,56 +16,87 @@ const items = articles.length > 0 ? articles.slice(0, 12) : article ? [article] 
   items.length > 0 && (
     <div
       id="breaking-strip"
-      class="border-b border-[var(--color-border)] bg-[var(--color-accent-soft)]"
+      class="relative overflow-hidden border-b border-white/10 bg-[#0f172a] text-slate-100 dark:bg-[#090d16]"
       role="region"
       aria-label="Latest headlines"
     >
-      <div class="container-editorial flex items-center justify-between gap-3 py-2 text-xs sm:text-sm">
-        <div class="flex min-w-0 flex-1 items-center gap-2.5">
-          <span class="shrink-0 rounded-full bg-[var(--color-accent-bright)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-            New
+      <div class="container-editorial flex h-10 items-center justify-between gap-3 text-xs sm:text-[13px]">
+        <!-- Left Label -->
+        <div class="flex min-w-0 flex-1 items-center gap-3">
+          <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-blue-300">
+            <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+            </span>
+            Latest
           </span>
 
-          <div class="relative min-w-0 flex-1 overflow-hidden h-5 flex items-center" id="breaking-ticker-viewport">
-            {items.map((item, idx) => (
-              <a
-                href={getArticleUrl(item.slug)}
-                data-ticker-item
-                data-index={idx}
-                aria-hidden={idx === 0 ? 'false' : 'true'}
-                tabindex={idx === 0 ? 0 : -1}
-                class:list={[
-                  'absolute inset-x-0 truncate font-medium text-[var(--color-text-strong)] transition-all duration-500 hover:text-[var(--color-accent)]',
-                  idx === 0 ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-2 pointer-events-none',
-                ]}
-              >
-                {item.title}
-              </a>
-            ))}
+          <!-- Vertical Divider -->
+          <span class="hidden h-3.5 w-px shrink-0 bg-white/15 sm:block" aria-hidden="true"></span>
+
+          <!-- Cycling Viewport -->
+          <div class="relative flex h-6 min-w-0 flex-1 items-center overflow-hidden" id="breaking-ticker-viewport">
+            {items.map((item, idx) => {
+              const cat = getCategoryByName(item.category);
+              const shortCat = cat?.shortName || item.category;
+              return (
+                <a
+                  href={getArticleUrl(item.slug)}
+                  data-ticker-item
+                  data-index={idx}
+                  aria-hidden={idx === 0 ? 'false' : 'true'}
+                  tabindex={idx === 0 ? 0 : -1}
+                  class:list={[
+                    'group absolute inset-x-0 flex min-w-0 items-center gap-2 transition-all duration-500 ease-out',
+                    idx === 0
+                      ? 'translate-y-0 opacity-100 pointer-events-auto'
+                      : 'translate-y-3 opacity-0 pointer-events-none',
+                  ]}
+                >
+                  <span class="hidden shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-300 sm:inline-block">
+                    {shortCat}
+                  </span>
+                  <span class="truncate font-medium text-slate-100 transition-colors group-hover:text-blue-300">
+                    {item.title}
+                  </span>
+                  <span class="hidden shrink-0 text-blue-400 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100 md:inline">
+                    →
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
 
-        <div class="flex shrink-0 items-center gap-1.5">
+        <!-- Right Controls -->
+        <div class="flex shrink-0 items-center gap-2">
           {items.length > 1 && (
             <div class="hidden items-center gap-1 sm:flex">
-              <span id="ticker-counter" class="mr-1 font-mono text-[10px] text-[var(--color-text-muted)]">
-                1/{items.length}
+              <span
+                id="ticker-counter"
+                class="mr-1 font-mono text-[10px] tabular-nums tracking-wider text-slate-400"
+              >
+                01 / {String(items.length).padStart(2, '0')}
               </span>
               <button
                 type="button"
                 id="ticker-prev"
-                aria-label="Previous latest post"
-                class="inline-flex h-5 w-5 items-center justify-center rounded text-xs text-[var(--color-text-muted)] hover:bg-black/5 hover:text-[var(--color-text-strong)] cursor-pointer"
+                aria-label="Previous headline"
+                class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-blue-400/50 hover:bg-blue-500/20 hover:text-white cursor-pointer"
               >
-                ‹
+                <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd" />
+                </svg>
               </button>
               <button
                 type="button"
                 id="ticker-next"
-                aria-label="Next latest post"
-                class="inline-flex h-5 w-5 items-center justify-center rounded text-xs text-[var(--color-text-muted)] hover:bg-black/5 hover:text-[var(--color-text-strong)] cursor-pointer"
+                aria-label="Next headline"
+                class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-blue-400/50 hover:bg-blue-500/20 hover:text-white cursor-pointer"
               >
-                ›
+                <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+                </svg>
               </button>
             </div>
           )}
@@ -72,12 +104,24 @@ const items = articles.length > 0 ? articles.slice(0, 12) : article ? [article] 
             type="button"
             id="dismiss-breaking"
             aria-label="Dismiss announcement bar"
-            class="rounded-md px-1.5 py-0.5 text-xs text-[var(--color-text-muted)] hover:bg-black/5 hover:text-[var(--color-text-strong)] cursor-pointer"
+            class="inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
           >
-            ✕
+            <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+            </svg>
           </button>
         </div>
       </div>
+
+      <!-- Subtle bottom progress line -->
+      {items.length > 1 && (
+        <div class="h-[2px] w-full bg-white/5" aria-hidden="true">
+          <div
+            id="ticker-progress"
+            class="h-full w-0 bg-gradient-to-r from-blue-500 via-sky-400 to-blue-400 transition-[width] duration-100 ease-linear"
+          ></div>
+        </div>
+      )}
     </div>
   )
 }
@@ -89,6 +133,7 @@ const items = articles.length > 0 ? articles.slice(0, 12) : article ? [article] 
   const counter = document.getElementById('ticker-counter');
   const prevBtn = document.getElementById('ticker-prev');
   const nextBtn = document.getElementById('ticker-next');
+  const progress = document.getElementById('ticker-progress');
 
   if (strip) {
     try {
@@ -109,9 +154,13 @@ const items = articles.length > 0 ? articles.slice(0, 12) : article ? [article] 
     });
 
     if (items.length > 1) {
+      const DURATION = 4800;
+      const STEP = 100;
       let current = 0;
+      let elapsed = 0;
       let paused = false;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const totalLabel = String(items.length).padStart(2, '0');
 
       const showIndex = (nextIdx: number) => {
         const target = (nextIdx + items.length) % items.length;
@@ -121,13 +170,15 @@ const items = articles.length > 0 ? articles.slice(0, 12) : article ? [article] 
           el.classList.toggle('translate-y-0', active);
           el.classList.toggle('pointer-events-auto', active);
           el.classList.toggle('opacity-0', !active);
-          el.classList.toggle('translate-y-2', !active);
+          el.classList.toggle('translate-y-3', !active);
           el.classList.toggle('pointer-events-none', !active);
           el.setAttribute('aria-hidden', String(!active));
           el.tabIndex = active ? 0 : -1;
         });
         current = target;
-        if (counter) counter.textContent = `${current + 1}/${items.length}`;
+        elapsed = 0;
+        if (progress) progress.style.width = '0%';
+        if (counter) counter.textContent = `${String(current + 1).padStart(2, '0')} / ${totalLabel}`;
       };
 
       prevBtn?.addEventListener('click', () => showIndex(current - 1));
@@ -140,10 +191,15 @@ const items = articles.length > 0 ? articles.slice(0, 12) : article ? [article] 
 
       if (!reducedMotion) {
         setInterval(() => {
-          if (!paused && !strip.classList.contains('hidden')) {
+          if (paused || strip.classList.contains('hidden')) return;
+          elapsed += STEP;
+          if (progress) {
+            progress.style.width = `${Math.min(100, (elapsed / DURATION) * 100)}%`;
+          }
+          if (elapsed >= DURATION) {
             showIndex(current + 1);
           }
-        }, 4500);
+        }, STEP);
       }
     }
   }
