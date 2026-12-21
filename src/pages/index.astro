@@ -128,15 +128,31 @@ const tickerArticles = allArticles.slice(0, 12);
     <!-- Latest Articles + Curated Reading Sidebar -->
     <section class="grid gap-10 lg:grid-cols-12" aria-labelledby="latest-heading">
       <div class="lg:col-span-8">
-        <div class="reveal flex flex-wrap items-end justify-between gap-3 border-b border-[var(--color-border)] pb-4">
-          <div>
-            <p class="section-kicker">Recently Published</p>
-            <h2 id="latest-heading" class="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Latest Articles
-            </h2>
+        <div
+          class="reveal flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl border border-[var(--color-border)] border-l-4 border-l-[var(--color-accent-bright)] bg-[var(--color-bg-elevated)] px-5 py-4 shadow-[var(--shadow-xs)] sm:px-6"
+        >
+          <div class="flex items-center gap-3.5">
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-accent)]"
+              aria-hidden="true"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </span>
+            <div>
+              <p class="section-kicker">Recently Published</p>
+              <h2 id="latest-heading" class="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl">
+                Latest Articles
+              </h2>
+            </div>
           </div>
-          <a href="/topics" class="group inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-accent)] hover:underline">
-            Browse all ({allArticles.length})
+          <a
+            href="/topics"
+            class="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--color-text-strong)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent-text)]"
+          >
+            <span>Browse all ({allArticles.length})</span>
             <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
           </a>
         </div>
