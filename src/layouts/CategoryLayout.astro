@@ -40,7 +40,7 @@ const jsonLd = [
     <header class="border-b border-[var(--color-border)] pb-8">
       <p class="section-kicker">Category</p>
       <div class="mt-2 flex flex-wrap items-baseline justify-between gap-3">
-        <h1 class="font-serif text-[clamp(2rem,1.6rem+1.8vw,3rem)] font-bold tracking-tight">
+        <h1 class="font-display text-[clamp(2rem,1.6rem+1.8vw,3rem)] font-medium tracking-[-0.03em]">
           {category.name}
         </h1>
         <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)]">
@@ -72,7 +72,7 @@ const jsonLd = [
       </section>
     ) : (
       <section class="mt-12 rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] p-10 text-center">
-        <h2 class="font-serif text-2xl font-bold">No published articles yet</h2>
+        <h2 class="font-display text-2xl font-medium tracking-[-0.025em]">No published articles yet</h2>
         <p class="mx-auto mt-2 max-w-md text-sm text-[var(--color-text-secondary)]">
           We are actively preparing researched coverage for {category.name}. Explore our latest published guides in the meantime.
         </p>
