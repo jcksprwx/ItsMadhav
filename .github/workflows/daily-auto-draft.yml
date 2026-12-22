@@ -1,9 +1,7 @@
 name: Daily Auto-Publish (12 Categories)
 
 on:
-  schedule:
-    # Runs daily at 01:47 UTC (07:17 AM IST)
-    - cron: '47 1 * * *'
+  # Triggered reliably via cron-job.org (GitHub workflow_dispatch API) or manually below.
   workflow_dispatch:
     inputs:
       category:
