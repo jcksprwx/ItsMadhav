@@ -72,7 +72,13 @@ export function isArticlePublished(
 export function sortArticlesByDate<T extends { publishedAt: Date; updatedAt?: Date }>(
   articles: T[]
 ): T[] {
-  return [...articles].sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+  return [...articles].sort((a, b) => {
+    const pubDiff = b.publishedAt.getTime() - a.publishedAt.getTime();
+    if (pubDiff !== 0) return pubDiff;
+    const aUpdated = a.updatedAt ? a.updatedAt.getTime() : a.publishedAt.getTime();
+    const bUpdated = b.updatedAt ? b.updatedAt.getTime() : b.publishedAt.getTime();
+    return bUpdated - aUpdated;
+  });
 }
 
 export function formatDate(date: Date, style: 'long' | 'short' = 'short'): string {

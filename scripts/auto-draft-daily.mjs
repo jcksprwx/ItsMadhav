@@ -795,6 +795,7 @@ async function main() {
           ).slice(0, 6);
 
           // Preserve existing cover/thumbnail & publishedAt so URLs and metadata stay stable
+          const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
           const updatedMd = `---
 title: ${yamlStr(safeTitle)}
 description: ${yamlStr(safeDesc)}
@@ -802,8 +803,8 @@ category: ${yamlStr(origData.category || category.name)}
 tags:
 ${mergedTags.map((t) => `  - ${yamlStr(t)}`).join('\n')}
 author: ${yamlStr(origData.author || 'Madhav')}
-publishedAt: ${origData.publishedAt || today}
-updatedAt: ${today}
+publishedAt: ${origData.publishedAt || nowIso}
+updatedAt: ${nowIso}
 featured: ${origData.featured === true}
 trending: ${origData.trending === true}
 breaking: ${origData.breaking === true}
@@ -861,6 +862,7 @@ ${cleanedBody}
           ? draft.tags.slice(0, 5).map((t) => String(t).trim()).filter(Boolean)
           : [category.name];
 
+        const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
         const md = `---
 title: ${yamlStr(safeTitle)}
 description: ${yamlStr(safeDesc)}
@@ -868,7 +870,7 @@ category: ${yamlStr(category.name)}
 tags:
 ${tags.map((t) => `  - ${yamlStr(t)}`).join('\n')}
 author: "Madhav"
-publishedAt: ${today}
+publishedAt: ${nowIso}
 featured: false
 trending: false
 breaking: false
