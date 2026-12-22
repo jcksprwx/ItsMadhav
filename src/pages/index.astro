@@ -8,7 +8,6 @@ import AdSlot from '@/components/AdSlot.astro';
 import {
   getAllPublishedArticles,
   getBreakingArticle,
-  getFeaturedArticles,
   getTrendingArticles,
 } from '@/lib/content';
 import { CATEGORIES, getCategorySlug } from '@/lib/categories';
@@ -16,7 +15,7 @@ import { siteConfig } from '@/lib/site';
 
 const allArticles = await getAllPublishedArticles();
 const breakingArticle = getBreakingArticle(allArticles);
-const featured = getFeaturedArticles(allArticles, 5);
+const featured = allArticles.slice(0, 5);
 const leadArticle = featured[0];
 const supportingArticles = featured.slice(1, 5);
 const trending = getTrendingArticles(allArticles, 5);
