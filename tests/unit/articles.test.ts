@@ -83,8 +83,9 @@ describe('article utilities', () => {
     expect(related[1].slug).toBe('shared-tag');
   });
 
-  it('formats dates deterministically in UTC', () => {
-    expect(formatDate(new Date('2026-12-21T00:00:00Z'), 'short')).toBe('Dec 21, 2026');
+  it('formats dates deterministically in IST (Asia/Kolkata)', () => {
+    expect(formatDate(new Date('2026-12-21T00:00:00Z'), 'short')).toBe('21 Dec 2026');
+    expect(formatDate(new Date('2026-12-21T20:00:00Z'), 'short')).toBe('22 Dec 2026');
   });
 });
 

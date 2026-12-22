@@ -285,8 +285,17 @@ async function fetchTrendingHeadlines(feedUrl) {
   }
 }
 
+function getIstIsoTimestamp(date = new Date()) {
+  const istMs = date.getTime() + 5.5 * 60 * 60 * 1000;
+  return new Date(istMs).toISOString().replace(/\.\d{3}Z$/, '+05:30');
+}
+
+function getIstDate(date = new Date()) {
+  return getIstIsoTimestamp(date).split('T')[0];
+}
+
 async function generateArticleWithGemini(category, headlines, existingInCategory, allExistingTitles, excludedTopics = []) {
-  const today = new Date().toISOString().split('T')[0];
+  const today = getIstDate();
 
   const existingSummary = existingInCategory
     .map((a) => `- slug: "${a.slug}" | title: "${a.title}" | summary: "${a.description}"`)
@@ -723,7 +732,7 @@ async function main() {
     process.exit(1);
   }
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = getIstDate();
   const { articles: existingArticles, slugs: existingSlugs, bySlug, titles: existingTitles } = collectExistingArticles();
   const createdFiles = [];
   const updatedFiles = [];
@@ -795,7 +804,7 @@ async function main() {
           ).slice(0, 6);
 
           // Preserve existing cover/thumbnail & publishedAt so URLs and metadata stay stable
-          const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+          const nowIso = getIstIsoTimestamp();
           const updatedMd = `---
 title: ${yamlStr(safeTitle)}
 description: ${yamlStr(safeDesc)}
@@ -862,7 +871,7 @@ ${cleanedBody}
           ? draft.tags.slice(0, 5).map((t) => String(t).trim()).filter(Boolean)
           : [category.name];
 
-        const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+        const nowIso = getIstIsoTimestamp();
         const md = `---
 title: ${yamlStr(safeTitle)}
 description: ${yamlStr(safeDesc)}

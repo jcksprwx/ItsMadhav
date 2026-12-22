@@ -82,11 +82,11 @@ export function sortArticlesByDate<T extends { publishedAt: Date; updatedAt?: Da
 }
 
 export function formatDate(date: Date, style: 'long' | 'short' = 'short'): string {
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('en-IN', {
     year: 'numeric',
     month: style === 'long' ? 'long' : 'short',
     day: 'numeric',
-    timeZone: 'UTC',
+    timeZone: 'Asia/Kolkata',
   }).format(date);
 }
 
