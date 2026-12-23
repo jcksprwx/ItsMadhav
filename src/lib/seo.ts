@@ -42,6 +42,7 @@ export function buildWebSiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteConfig.name,
+    alternateName: ['itsmadhav.in'],
     description: siteConfig.description,
     url: siteConfig.url,
     potentialAction: {
