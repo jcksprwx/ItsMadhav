@@ -191,16 +191,7 @@ const legalLinks = [
 
     <!-- Bottom Metadata Strip -->
     <div class="mt-7 flex flex-col items-start justify-between gap-3 px-1 text-xs text-[var(--color-text-muted)] sm:flex-row sm:items-center">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <p>© {year} <strong class="font-semibold text-[var(--color-text-secondary)]">{siteConfig.name}</strong> · All rights reserved</p>
-        <span aria-hidden="true" class="hidden sm:inline">·</span>
-        <a
-          href={`mailto:${siteConfig.contactEmailPlaceholder}`}
-          class="font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)] hover:underline"
-        >
-          {siteConfig.contactEmailPlaceholder}
-        </a>
-      </div>
+      <p>© {year} <strong class="font-semibold text-[var(--color-text-secondary)]">{siteConfig.name}</strong> · All rights reserved</p>
       <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1 font-medium text-[var(--color-text-secondary)] shadow-[var(--shadow-xs)]">
         <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-bright)]" aria-hidden="true"></span>
         {siteConfig.tagline}
