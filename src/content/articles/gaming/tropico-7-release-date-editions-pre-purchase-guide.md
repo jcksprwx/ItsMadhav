@@ -39,7 +39,7 @@ However, publisher and developer plans often include an early entry window for d
 Choosing the right version of *Tropico 7* depends on how deeply you want to invest in cosmetics, expansions, and early play privileges. While full pricing and bundle details roll out across digital storefronts, the general tiers mirror modern strategy game rollouts:
 
 | Edition | Release Date | Key Benefits & Content | Best For |
-|---|---|---|---|-
+|---|---|---|---|
 | **Standard Edition** | January 28, 2027 | Base game access, standard pre-order bonus item. | Casual players and budget-conscious fans. |
 | **Deluxe Edition** | January 26, 2027 (Advance Access) | 2-day early access, digital soundtrack, exclusive palace customizer, and cosmetic packs. | Dedicated fans wanting early entry and extra flair. |
 
@@ -61,11 +61,11 @@ Before dropping cash on a pre-purchase tier, keep these quick tips in mind to en
 
 ## Frequently Asked Questions
 
-### When does Tropico 7 officially release?-
+### When does Tropico 7 officially release?
 *Tropico 7* officially launches on January 28, 2027, for standard edition purchasers.
 
-### Can I play Tropico 7 early?-
+### Can I play Tropico 7 early?
 Yes, players who purchase the Deluxe Advance Access version can start playing two days early, beginning on January 26, 2027.
 
-### Which platforms will support Tropico 7 at launch?-
+### Which platforms will support Tropico 7 at launch?
 The game is slated for a multi-platform release covering modern PC and current-generation home consoles.

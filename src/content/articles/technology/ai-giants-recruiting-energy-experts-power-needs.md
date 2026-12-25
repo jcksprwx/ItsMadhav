@@ -35,7 +35,7 @@ To grasp why energy experts are suddenly in such high demand, it helps to examin
 Traditional data centers were designed to handle predictable compute cycles with standard cooling requirements. AI data centers, by contrast, feature dense server racks that generate unprecedented levels of heat and consume massive amounts of continuous baseload power. When multiple technology giants attempt to expand these high-density facilities simultaneously, local electrical grids quickly reach their limits.
 
 | Facility Type | Average Power Demand | Primary Energy Concern |
-|---|---|---|>
+|---|---|---|
 | Traditional Web Hosting | 1 to 10 Megawatts | Redundancy and fiber connectivity |
 | Standard Cloud Data Center | 10 to 50 Megawatts | Cooling efficiency and load balancing |
 | Frontier AI Training Cluster | 100 to 1000+ Megawatts | Baseload stability and transmission capacity |

@@ -711,10 +711,12 @@ function stripExternalLinks(markdown) {
 }
 
 function normalizeMarkdownTables(markdown) {
-  // Split collapsed single-line Markdown tables where rows are joined as "| |"
+  // Split collapsed single-line Markdown tables and strip stray trailing chars on separator rows & headings
   return markdown
     .replace(/\|\s+\|(?=\s*(?::?-{2,}:?|\S))/g, '|\n|')
-    .replace(/^(\s*\|[^\n]*)\s+(##+\s+)/gm, '$1\n\n$2');
+    .replace(/^(\s*\|(?:[\s:]*-+[\s:]*\|)+)[^\r\n|]+$/gm, '$1')
+    .replace(/^(\s*\|[^\n]*)\s+(##+\s+)/gm, '$1\n\n$2')
+    .replace(/^(#{2,6}\s+[^\r\n]+\?)-\s*$/gm, '$1');
 }
 
 async function main() {
