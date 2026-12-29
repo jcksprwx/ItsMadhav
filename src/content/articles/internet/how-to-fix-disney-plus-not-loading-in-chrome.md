@@ -17,7 +17,7 @@ articleType: "guide"
 coverImage: "/images/articles/how-to-fix-disney-plus-not-loading-in-chrome.webp"
 thumbnail: "/images/articles/thumbnails/how-to-fix-disney-plus-not-loading-in-chrome.webp"
 coverImageAlt: "A laptop screen displaying a web browser error page while trying to stream video content"
-coverImageCaption: "Photo by Denny Müller on Unsplash"
+coverImageCaption: "Photo: Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia C (BY-SA via wikimedia)"
 ---
 
 There are few things more frustrating than settling in for movie night, grabbing your snacks, and watching your web browser refuse to load your favorite streaming service. If you rely on Google Chrome for your daily entertainment, running into a frozen screen, an endless spinning wheel, or a sudden error code while trying to watch Disney Plus can bring your evening to a screeching halt.
@@ -26,7 +26,7 @@ Fortunately, Disney Plus streaming issues in Chrome are rarely permanent. They a
 
 
 ![A laptop screen displaying a web browser error page while trying to stream video content](/images/articles/body/how-to-fix-disney-plus-not-loading-in-chrome-ref.webp)
-*Photo by NASA on Unsplash*
+*Photo: Roger A Smith (BY-SA via wikimedia)*
 
 ## Why Does Disney Plus Fail to Load in Chrome?
 

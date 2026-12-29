@@ -17,7 +17,7 @@ articleType: "guide"
 coverImage: "/images/articles/firefox-secure-private-tweaks-guide.webp"
 thumbnail: "/images/articles/thumbnails/firefox-secure-private-tweaks-guide.webp"
 coverImageAlt: "A computer screen showing advanced security settings inside a modern web browser"
-coverImageCaption: "Photo by Denny Müller on Unsplash"
+coverImageCaption: "Photo: Negative Space (CC0 via stocksnap)"
 ---
 
 While out-of-the-box web browsers strive to balance convenience with functionality, they often leave critical privacy and security settings disabled by default to appease advertisers and third-party trackers. Among mainstream options, Mozilla Firefox stands out as an exceptionally customizable platform. Because it operates on an independent engine and a non-profit-backed foundation, Firefox allows power users and privacy advocates to lock down their browsing experience far beyond what standard commercial browsers permit.
@@ -26,7 +26,7 @@ Achieving true digital privacy requires digging beneath the standard settings me
 
 
 ![A computer screen showing advanced security settings inside a modern web browser](/images/articles/body/firefox-secure-private-tweaks-guide-ref.webp)
-*Photo by NASA on Unsplash*
+*Photo: Marc Chouinard (CC0 via stocksnap)*
 
 ## 1. Force HTTPS-Only Mode Everywhere
 
