@@ -451,7 +451,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
   if (UNSPLASH_ACCESS_KEY) {
     for (const q of queries) {
       try {
-        const uUrl = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&orientation=landscape&per_page=10`;
+        const uUrl = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&orientation=landscape&per_page=30`;
         const res = await fetch(uUrl, {
           headers: {
             Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}`,
@@ -489,7 +489,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
   if (PIXABAY_API_KEY) {
     for (const q of queries) {
       try {
-        const pbUrl = `https://pixabay.com/api/?key=${encodeURIComponent(PIXABAY_API_KEY)}&q=${encodeURIComponent(q)}&image_type=photo&orientation=horizontal&min_width=1000&safesearch=true&per_page=12`;
+        const pbUrl = `https://pixabay.com/api/?key=${encodeURIComponent(PIXABAY_API_KEY)}&q=${encodeURIComponent(q)}&image_type=photo&orientation=horizontal&min_width=1000&safesearch=true&per_page=30`;
         const res = await fetch(pbUrl, {
           headers: { 'User-Agent': 'ItsMadhavBot/1.0 (+https://itsmadhav.in)' },
           signal: AbortSignal.timeout(12000),
@@ -524,7 +524,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
   if (PEXELS_API_KEY) {
     for (const q of queries) {
       try {
-        const pexelsUrl = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=10`;
+        const pexelsUrl = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=landscape&per_page=20`;
         const res = await fetch(pexelsUrl, {
           headers: { Authorization: PEXELS_API_KEY },
           signal: AbortSignal.timeout(12000),
@@ -556,7 +556,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
   // 2. Try Openverse API (free, no key — searches Wikimedia, Flickr CC, etc. with license filtering)
   for (const q of queries) {
     try {
-      const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&size=large&aspect_ratio=wide&page_size=10`;
+      const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&size=large&aspect_ratio=wide&page_size=20`;
       const res = await fetch(ovUrl, {
         headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; admin@itsmadhav.in)' },
         signal: AbortSignal.timeout(12000),
@@ -598,7 +598,7 @@ async function fetchStockPhotoBuffer(query, categoryName, excludeIds = new Set()
   // 3. Try Wikimedia Commons API directly
   for (const q of queries) {
     try {
-      const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
+      const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
       const res = await fetch(wikiUrl, {
         headers: { 'User-Agent': 'ItsMadhavBot/1.0 (https://itsmadhav.in; admin@itsmadhav.in)' },
         signal: AbortSignal.timeout(12000),
@@ -667,16 +667,43 @@ async function generateFallbackSvgBuffer(category) {
   return Buffer.from(svg);
 }
 
-const usedPhotoIds = new Set();
+const USED_PHOTOS_FILE = path.join(ROOT, 'scripts', 'used-photo-ids.json');
+
+function loadUsedPhotoIds() {
+  try {
+    if (fs.existsSync(USED_PHOTOS_FILE)) {
+      const arr = JSON.parse(fs.readFileSync(USED_PHOTOS_FILE, 'utf8'));
+      if (Array.isArray(arr)) return new Set(arr.map(String));
+    }
+  } catch (e) {
+    console.warn('Could not load used-photo-ids.json:', e.message);
+  }
+  return new Set();
+}
+
+function saveUsedPhotoIds(ids) {
+  try {
+    // Cap at the 2,000 most recent photo IDs so the JSON file stays tiny
+    const list = Array.from(ids).slice(-2000);
+    fs.writeFileSync(USED_PHOTOS_FILE, JSON.stringify(list, null, 2) + '\n', 'utf8');
+  } catch (e) {
+    console.warn('Could not save used-photo-ids.json:', e.message);
+  }
+}
+
+const usedPhotoIds = loadUsedPhotoIds();
+console.log(`Loaded ${usedPhotoIds.size} previously used photo ID(s).`);
 
 async function saveArticleImages(slug, category, imageQuery) {
   const coverOut = path.join(IMG_DIR, `${slug}.webp`);
   const thumbOut = path.join(THUMB_DIR, `${slug}.webp`);
   const bodyOut = path.join(BODY_IMG_DIR, `${slug}-ref.webp`);
 
-  // Fetch two distinct non-copyrighted photos (one for cover/thumbnail, a different one for article body)
+  // Fetch two distinct non-copyrighted photos (never reused across runs)
   const coverFetched = await fetchStockPhotoBuffer(imageQuery, category.name, usedPhotoIds);
-  const bodyFetched = await fetchStockPhotoBuffer(category.name.split(/[&,]/)[0].trim(), category.name, usedPhotoIds);
+  const bodyQuery = `${imageQuery} ${category.name.split(/[&,]/)[0].trim()}`.trim();
+  const bodyFetched = await fetchStockPhotoBuffer(bodyQuery, category.name, usedPhotoIds);
+  saveUsedPhotoIds(usedPhotoIds);
 
   const fallbackBuf = await generateFallbackSvgBuffer(category);
   const coverSrc = coverFetched?.buffer || fallbackBuf;

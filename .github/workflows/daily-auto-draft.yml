@@ -60,7 +60,7 @@ jobs:
           DATE=$(date -u +%Y-%m-%d)
           git config user.name "ItsMadhav Auto-Publish Bot"
           git config user.email "bot@itsmadhav.in"
-          git add src/content/articles public/images/articles
+          git add src/content/articles public/images/articles scripts/used-photo-ids.json
           if git diff --cached --quiet; then
             echo "No new articles or updates to publish today."
             exit 0

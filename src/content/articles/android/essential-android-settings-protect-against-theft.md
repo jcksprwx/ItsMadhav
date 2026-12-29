@@ -17,7 +17,7 @@ articleType: "guide"
 coverImage: "/images/articles/essential-android-settings-protect-against-theft.webp"
 thumbnail: "/images/articles/thumbnails/essential-android-settings-protect-against-theft.webp"
 coverImageAlt: "Close up of a smartphone displaying a security lock screen setup menu"
-coverImageCaption: "Photo by Franck on Unsplash"
+coverImageCaption: "Photo: Joydeep (CC BY-SA 3.0 via Wikimedia Commons)"
 ---
 
 Smartphones have become the digital extension of our lives, holding everything from our banking apps and personal photos to work emails and saved passwords. Because our devices are so integral to our daily routines, losing one to theft or misplacement is more than just an expensive inconvenience—it is a massive privacy risk. While modern Android phones feature powerful baseline security tools, out-of-the-box settings often leave critical vulnerabilities exposed on the lock screen.
@@ -26,7 +26,7 @@ Thieves have grown increasingly sophisticated, often snatching phones while they
 
 
 ![Close up of a smartphone displaying a security lock screen setup menu](/images/articles/body/essential-android-settings-protect-against-theft-ref.webp)
-*Photo by Denny Müller on Unsplash*
+*Photo: Intel Free Press (CC BY 2.0 via Wikimedia Commons)*
 
 ## 1. Restrict Quick Settings Access From the Lock Screen
 
