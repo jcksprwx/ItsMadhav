@@ -49,7 +49,7 @@ export const siteConfig: SiteConfig = {
   contactEmailPlaceholder: 'admin@itsmadhav.in',
   social: {
     github: '',
-    x: 'https://x.com/itsmadhav',
+    x: '',
     rss: '/rss.xml',
   },
   analytics: {
