@@ -1,5 +1,5 @@
 ---
-title: "4GHz vs. 5GHz vs. 6GHz: Which Wi-Fi Band Should Your Gadgets Use?"
+title: "2.4GHz vs. 5GHz vs. 6GHz: Which Wi-Fi Band Should Your Gadgets Use?"
 description: "Navigate wireless network congestion by learning when to connect your gadgets to the 2.4GHz, 5GHz, or modern 6GHz Wi-Fi bands for maximum speed and stability."
 category: "Gadgets"
 tags:
